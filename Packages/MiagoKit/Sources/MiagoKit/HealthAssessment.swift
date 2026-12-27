@@ -10,6 +10,7 @@ public enum HealthAssessment {
 
         var findings: [Finding] = []
         if let symptoms = symptomFinding(input: input, options: options, now: now, calendar: calendar) { findings.append(symptoms) }
+        findings.append(medicineFinding(input: input, options: options, now: now, calendar: calendar))
         findings.append(bodyConditionFinding(input: input, weight: latestWeight))
         findings.append(weightTrendFinding(input: input, options: options, now: now, calendar: calendar))
         findings.append(treatFinding(input: input, weight: latestWeight, options: options, now: now, calendar: calendar))
@@ -269,6 +270,81 @@ public enum HealthAssessment {
         return Finding(id: id, topic: topic, status: status, evidence: evidence, method: method, references: references, actions: actions, caveats: caveats)
     }
 
+    struct DoseTally {
+        var courses = 0
+        var activeCourses = 0
+        var onTime = 0
+        var late = 0
+        var skipped = 0
+        var skippedOnVetAdvice = 0
+        var missed = 0
+        var notYetDue = 0
+        var overdueNow = 0
+        var lastGiven: Date?
+
+        var scheduled: Int { onTime + late + skipped + skippedOnVetAdvice + missed + notYetDue }
+    }
+
+    static func doseTally(kinds: [TreatmentKind], input: AssessmentInput, windowDays: Int, now: Date, calendar: Calendar) -> DoseTally {
+        let from = calendar.adding(days: -max(1, windowDays), to: calendar.startOfDay(for: now))
+        let relevant = input.treatments.filter { course in
+            kinds.contains(course.schedule.kind) && (course.schedule.isActive || course.logs.contains { $0.scheduledDate >= from })
+        }
+        var tally = DoseTally()
+        tally.courses = relevant.count
+        tally.activeCourses = relevant.filter(\.schedule.isActive).count
+        for course in relevant {
+            let summary = TreatmentScheduling.adherence(schedule: course.schedule, logs: course.logs, from: from, to: now, now: now, calendar: calendar)
+            tally.onTime += summary.givenOnTime
+            tally.late += summary.givenLate
+            tally.skipped += summary.skipped
+            tally.skippedOnVetAdvice += summary.skippedOnVetAdvice
+            tally.missed += summary.missed
+            tally.notYetDue += summary.pending
+            if let due = TreatmentScheduling.nextDue(schedule: course.schedule, logs: course.logs, now: now, calendar: calendar), due.state == .due, (due.daysOverdue ?? 0) >= 1 {
+                tally.overdueNow += 1
+            }
+        }
+        tally.lastGiven = TreatmentScheduling.lastGivenDate(logs: relevant.flatMap(\.logs))
+        return tally
+    }
+
+    static func medicineFinding(input: AssessmentInput, options: AssessmentOptions, now: Date, calendar: Calendar) -> Finding {
+        let caveats: [FindingCaveat] = [.guidanceNotDiagnosis, .basedOnOwnerEnteredSchedule, .neverDoubleADose]
+        let window = max(1, options.medicineWindowDays)
+        let tally = doseTally(kinds: [.medicine, .parasite], input: input, windowDays: window, now: now, calendar: calendar)
+        guard tally.courses > 0 else {
+            return Finding(id: .medicines, topic: .medicines, status: .notEnoughData, evidence: [DataPoint(kind: .activeSchedules, value: .count(0))], method: [.missingData(.treatmentSchedules)], references: [], actions: [.enterMedicineScheduleIfAny], caveats: caveats)
+        }
+        var evidence = [
+            DataPoint(kind: .activeSchedules, value: .count(tally.activeCourses)),
+            DataPoint(kind: .dosesScheduled, value: .count(tally.scheduled), unit: .doses),
+            DataPoint(kind: .dosesGivenOnTime, value: .count(tally.onTime), unit: .doses),
+            DataPoint(kind: .dosesGivenLate, value: .count(tally.late), unit: .doses),
+            DataPoint(kind: .dosesMissed, value: .count(tally.missed), unit: .doses),
+            DataPoint(kind: .dosesSkipped, value: .count(tally.skipped + tally.skippedOnVetAdvice), unit: .doses),
+            DataPoint(kind: .dosesOverdueNow, value: .count(tally.overdueNow), unit: .doses)
+        ]
+        if let lastGiven = tally.lastGiven { evidence.append(DataPoint(kind: .lastDoseGivenDate, value: .date(lastGiven), date: lastGiven)) }
+        let method: [MethodStep] = [
+            .dosesScheduled(courses: tally.courses, scheduled: tally.scheduled, notYetDue: tally.notYetDue, skippedOnVetAdvice: tally.skippedOnVetAdvice, windowDays: window),
+            .dosesCounted(givenOnTime: tally.onTime, givenLate: tally.late, skipped: tally.skipped, missed: tally.missed, overdueNow: tally.overdueNow, windowDays: window)
+        ]
+        let status: FindingStatus
+        let actions: [SuggestedAction]
+        if tally.missed > 0 || tally.overdueNow > 0 || tally.skipped > 0 {
+            status = .watch
+            actions = [.logDueDose, .askVetBeforeChangingDoses]
+        } else if tally.onTime + tally.late > 0 {
+            status = .onTrack
+            actions = [.keepGoing]
+        } else {
+            status = .notEnoughData
+            actions = [.logDueDose]
+        }
+        return Finding(id: .medicines, topic: .medicines, status: status, evidence: evidence, method: method, references: [], actions: actions, caveats: caveats)
+    }
+
     static func parasiteReferences(profile: PetProfile, now: Date, calendar: Calendar) -> [ReferenceID] {
         let guidance = ParasiteGuidance.guidance(for: profile, now: now, calendar: calendar)
         var references: [ReferenceID] = []
@@ -329,7 +405,7 @@ public enum HealthAssessment {
     static func symptomFinding(input: AssessmentInput, options: AssessmentOptions, now: Date, calendar: Calendar) -> Finding? {
         let from = calendar.adding(days: -max(1, options.symptomWindowDays), to: calendar.startOfDay(for: now))
         guard let latest = input.symptomChecks.filter({ $0.date >= from && $0.date <= now }).max(by: { $0.date < $1.date }) else { return nil }
-        let triage = Triage.evaluate(symptomIDs: latest.symptomIDs, duration: latest.duration, profile: input.profile, now: latest.date)
+        let triage = Triage.evaluate(symptomIDs: latest.symptomIDs, duration: latest.duration, profile: input.profile, now: latest.date, calendar: calendar)
         let urgency = max(latest.urgency, triage.urgency)
         var evidence = [
             DataPoint(kind: .symptomCheckDate, value: .date(latest.date), date: latest.date),

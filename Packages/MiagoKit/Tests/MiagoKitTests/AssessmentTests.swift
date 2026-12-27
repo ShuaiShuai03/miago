@@ -44,19 +44,27 @@ import Testing
 
     @Test func fullDataCase() throws {
         let report = HealthAssessment.run(input: fullInput(), now: now, calendar: calendar)
-        #expect(report.findings.map(\.id) == [.bodyCondition, .treats, .symptoms, .weightTrend, .vaccines, .parasites, .appetite, .water, .dental])
-        #expect(report.findings.map(\.status) == [.watch, .watch, .onTrack, .onTrack, .onTrack, .onTrack, .onTrack, .onTrack, .onTrack])
-        #expect(report.counts == AssessmentCounts(urgent: 0, watch: 2, onTrack: 7, notEnoughData: 0))
+        #expect(report.findings.map(\.id) == [.bodyCondition, .treats, .symptoms, .medicines, .weightTrend, .vaccines, .parasites, .appetite, .water, .dental])
+        #expect(report.findings.map(\.status) == [.watch, .watch, .onTrack, .onTrack, .onTrack, .onTrack, .onTrack, .onTrack, .onTrack, .onTrack])
+        #expect(report.counts == AssessmentCounts(urgent: 0, watch: 2, onTrack: 8, notEnoughData: 0))
         #expect(!report.isDiagnosis)
         #expect(report.schemaVersion == 1)
         #expect(report.lifeStage?.stage == .youngAdult)
         for finding in report.findings {
             #expect(!finding.evidence.isEmpty)
             #expect(!finding.method.isEmpty)
-            #expect(!finding.references.isEmpty)
+            #expect(finding.references.isEmpty == (finding.id == .medicines))
             #expect(!finding.actions.isEmpty)
             #expect(finding.caveats.contains(.guidanceNotDiagnosis))
         }
+        let medicines = try #require(report.finding(.medicines))
+        #expect(medicines.topic == .medicines)
+        #expect(medicines.method == [
+            .dosesScheduled(courses: 1, scheduled: 1, notYetDue: 0, skippedOnVetAdvice: 0, windowDays: 30),
+            .dosesCounted(givenOnTime: 1, givenLate: 0, skipped: 0, missed: 0, overdueNow: 0, windowDays: 30)
+        ])
+        #expect(medicines.caveats == [.guidanceNotDiagnosis, .basedOnOwnerEnteredSchedule, .neverDoubleADose])
+        #expect(medicines.actions == [.keepGoing])
 
         let body = try #require(report.finding(.bodyCondition))
         #expect(body.topic == .weight)
@@ -113,16 +121,19 @@ import Testing
 
     @Test func missingDataProducesNotEnoughDataFindings() {
         let report = HealthAssessment.run(input: AssessmentInput(profile: PetProfile(species: .cat)), now: now, calendar: calendar)
-        #expect(report.findings.map(\.id) == [.bodyCondition, .weightTrend, .treats, .vaccines, .parasites, .appetite, .water, .dental])
+        #expect(report.findings.map(\.id) == [.medicines, .bodyCondition, .weightTrend, .treats, .vaccines, .parasites, .appetite, .water, .dental])
         #expect(report.findings.allSatisfy { $0.status == .notEnoughData })
-        #expect(report.counts == AssessmentCounts(urgent: 0, watch: 0, onTrack: 0, notEnoughData: 8))
+        #expect(report.counts == AssessmentCounts(urgent: 0, watch: 0, onTrack: 0, notEnoughData: 9))
         #expect(report.lifeStage == nil)
         #expect(report.dataSources.map(\.source) == [.profile])
         for finding in report.findings {
             #expect(finding.method.contains { if case .missingData = $0 { true } else { false } })
-            #expect(!finding.references.isEmpty)
+            #expect(finding.references.isEmpty == (finding.id == .medicines))
             #expect(!finding.actions.isEmpty)
         }
+        #expect(report.finding(.medicines)?.actions == [.enterMedicineScheduleIfAny])
+        #expect(report.finding(.medicines)?.method == [.missingData(.treatmentSchedules)])
+        #expect(report.finding(.medicines)?.caveats.contains(.basedOnOwnerEnteredSchedule) == true)
         #expect(report.finding(.bodyCondition)?.actions == [.doBodyConditionCheck])
         #expect(report.finding(.treats)?.actions == [.logWeight])
         #expect(report.finding(.vaccines)?.actions.contains(.addBirthDate) == true)
@@ -241,6 +252,84 @@ import Testing
         #expect(water.alternativeRanges.isEmpty)
         #expect(report.finding(.appetite)?.status == .onTrack)
         #expect(report.finding(.appetite)?.method.first == .intakeLogsCounted(lessDays: 0, normalDays: 1, moreDays: 0, windowDays: 7))
+    }
+
+    @Test func missedMedicineDosesAreAWatchFinding() throws {
+        let medicine = TreatmentSchedule(kind: .medicine, frequency: .daily, startDate: Fixture.date(2026, 12, 20, 8), minutesOfDay: [480])
+        let logs = [
+            DoseRecord(scheduledDate: Fixture.date(2026, 12, 20, 8), status: .given, givenAt: Fixture.date(2026, 12, 20, 8, 5)),
+            DoseRecord(scheduledDate: Fixture.date(2026, 12, 21, 8), status: .given, givenAt: Fixture.date(2026, 12, 22, 7)),
+            DoseRecord(scheduledDate: Fixture.date(2026, 12, 22, 8), status: .skipped, skipReason: .vetAdvised)
+        ]
+        var input = fullInput()
+        input.treatments.append(TreatmentCourse(schedule: medicine, logs: logs))
+        let report = HealthAssessment.run(input: input, now: now, calendar: calendar)
+        let finding = try #require(report.finding(.medicines))
+        #expect(finding.status == .watch)
+        #expect(finding.references.isEmpty)
+        #expect(finding.method == [
+            .dosesScheduled(courses: 2, scheduled: 9, notYetDue: 1, skippedOnVetAdvice: 1, windowDays: 30),
+            .dosesCounted(givenOnTime: 2, givenLate: 1, skipped: 0, missed: 4, overdueNow: 0, windowDays: 30)
+        ])
+        #expect(finding.evidence.contains(DataPoint(kind: .dosesScheduled, value: .count(9), unit: .doses)))
+        #expect(finding.evidence.contains(DataPoint(kind: .dosesMissed, value: .count(4), unit: .doses)))
+        #expect(finding.evidence.contains(DataPoint(kind: .dosesGivenLate, value: .count(1), unit: .doses)))
+        #expect(finding.evidence.contains(DataPoint(kind: .dosesSkipped, value: .count(1), unit: .doses)))
+        #expect(finding.evidence.contains(DataPoint(kind: .lastDoseGivenDate, value: .date(Fixture.date(2026, 12, 22, 7)), date: Fixture.date(2026, 12, 22, 7))))
+        #expect(finding.actions == [.logDueDose, .askVetBeforeChangingDoses])
+        #expect(finding.caveats.contains(.neverDoubleADose))
+        #expect(finding.caveats.contains(.basedOnOwnerEnteredSchedule))
+        #expect(report.findings.map(\.id).prefix(3) == [.medicines, .bodyCondition, .treats])
+        #expect(report.counts.watch == 3)
+        let decoded = try AssessmentReport.decoded(from: report.encoded())
+        #expect(decoded == report)
+    }
+
+    @Test func medicineFindingStatesWithoutMisses() throws {
+        let medicine = TreatmentSchedule(kind: .medicine, frequency: Frequency(unit: .day, interval: 1, timesPerDay: 2), startDate: Fixture.date(2026, 12, 25), minutesOfDay: [480, 1200])
+        let allGiven = [
+            DoseRecord(scheduledDate: Fixture.date(2026, 12, 25, 8), status: .given),
+            DoseRecord(scheduledDate: Fixture.date(2026, 12, 25, 20), status: .given),
+            DoseRecord(scheduledDate: Fixture.date(2026, 12, 26, 8), status: .given),
+            DoseRecord(scheduledDate: Fixture.date(2026, 12, 26, 20), status: .given, givenAt: Fixture.date(2026, 12, 26, 20, 40))
+        ]
+        let profile = PetProfile(species: .dog, birthDate: Fixture.date(2020, 1, 1))
+        let given = try #require(HealthAssessment.run(input: AssessmentInput(profile: profile, treatments: [TreatmentCourse(schedule: medicine, logs: allGiven)]), now: now, calendar: calendar).finding(.medicines))
+        #expect(given.status == .onTrack)
+        #expect(given.method.last == .dosesCounted(givenOnTime: 4, givenLate: 0, skipped: 0, missed: 0, overdueNow: 0, windowDays: 30))
+        #expect(given.method.first == .dosesScheduled(courses: 1, scheduled: 5, notYetDue: 1, skippedOnVetAdvice: 0, windowDays: 30))
+
+        let future = TreatmentSchedule(kind: .medicine, frequency: .daily, startDate: Fixture.date(2026, 12, 28, 8), minutesOfDay: [480])
+        let notStarted = try #require(HealthAssessment.run(input: AssessmentInput(profile: profile, treatments: [TreatmentCourse(schedule: future)]), now: now, calendar: calendar).finding(.medicines))
+        #expect(notStarted.status == .notEnoughData)
+        #expect(notStarted.actions == [.logDueDose])
+
+        let dewormer = TreatmentSchedule(kind: .parasite, frequency: .monthly, startDate: Fixture.date(2026, 11, 17, 9), minutesOfDay: [540])
+        let dewormerLogs = [DoseRecord(scheduledDate: Fixture.date(2026, 11, 17, 9), status: .given)]
+        let overdue = try #require(HealthAssessment.run(input: AssessmentInput(profile: profile, treatments: [TreatmentCourse(schedule: dewormer, logs: dewormerLogs)]), now: now, calendar: calendar).finding(.medicines))
+        #expect(overdue.status == .watch)
+        #expect(overdue.method.last == .dosesCounted(givenOnTime: 0, givenLate: 0, skipped: 0, missed: 0, overdueNow: 1, windowDays: 30))
+
+        let visit = TreatmentSchedule(kind: .vetVisit, frequency: .once, startDate: Fixture.date(2026, 12, 10, 15), minutesOfDay: [900])
+        let visitOnly = try #require(HealthAssessment.run(input: AssessmentInput(profile: profile, treatments: [TreatmentCourse(schedule: visit)]), now: now, calendar: calendar).finding(.medicines))
+        #expect(visitOnly.status == .notEnoughData)
+        #expect(visitOnly.actions == [.enterMedicineScheduleIfAny])
+
+        var wider = AssessmentOptions.standard
+        wider.medicineWindowDays = 60
+        let widerFinding = try #require(HealthAssessment.run(input: AssessmentInput(profile: profile, treatments: [TreatmentCourse(schedule: dewormer, logs: dewormerLogs)]), options: wider, now: now, calendar: calendar).finding(.medicines))
+        #expect(widerFinding.method.last == .dosesCounted(givenOnTime: 1, givenLate: 0, skipped: 0, missed: 0, overdueNow: 1, windowDays: 60))
+        #expect(AssessmentOptions().medicineWindowDays == 30)
+    }
+
+    @Test func seniorSeizureIsUrgentInTheAssessment() throws {
+        var input = fullInput()
+        input.profile = PetProfile(species: .cat, birthDate: Fixture.date(2014, 5, 1))
+        input.symptomChecks = [SymptomCheckSample(date: Fixture.date(2026, 12, 27, 9), symptomIDs: ["seizureBrief"], duration: .today, urgency: .sameDay)]
+        let finding = try #require(HealthAssessment.run(input: input, now: now, calendar: calendar).finding(.symptoms))
+        #expect(finding.status == .urgent)
+        #expect(finding.references == [.aahaSeniorPetHandout])
+        #expect(finding.actions == [.seeVetNow])
     }
 
     @Test func leanCatIsOnTrackAndDogIdealRangeIsFourToFive() throws {

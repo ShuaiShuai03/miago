@@ -141,6 +141,54 @@ import Testing
         #expect(Triage.evaluate(symptoms: [.collapse], duration: .today, profile: dog, now: now).references == [.avmaFirstAid])
     }
 
+    @Test func anySeizureInASeniorPetIsUrgent() {
+        let calendar = Fixture.utc
+        let seniorCat = PetProfile(species: .cat, sex: .female, birthDate: Fixture.date(2014, 5, 1))
+        let seniorDog = PetProfile(species: .dog, birthDate: Fixture.date(2015, 1, 1), expectedLifespanYears: 12, breedIsVerified: true)
+        for profile in [seniorCat, seniorDog] {
+            #expect(Triage.isSenior(profile: profile, now: now, calendar: calendar))
+            for duration in SymptomDuration.allCases {
+                let result = Triage.evaluate(symptoms: [.seizureBrief], duration: duration, profile: profile, now: now, calendar: calendar)
+                #expect(result.urgency == .emergency)
+                #expect(result.drivers.first == TriageDriver(symptom: .seizureBrief, urgency: .emergency, reason: .seizureInSeniorPet, references: [.aahaSeniorPetHandout]))
+                #expect(result.references == [.aahaSeniorPetHandout])
+                #expect(result.seniorRulesApplied)
+                #expect(result.followUpAfterHours == nil)
+            }
+            #expect(Triage.evaluate(symptoms: [.itchingOrScratching, .seizureBrief, .coughing], duration: .today, profile: profile, now: now, calendar: calendar).urgency == .emergency)
+            #expect(Triage.evaluate(symptomIDs: ["seizureBrief"], duration: .today, profile: profile, now: now).urgency == .emergency)
+            #expect(SymptomCatalog.urgentSigns(for: profile.species, isSenior: true).contains(.seizureBrief))
+            #expect(!SymptomCatalog.urgentSigns(for: profile.species).contains(.seizureBrief))
+            let mild = Triage.evaluate(symptoms: [.vomiting], duration: .today, profile: profile, now: now, calendar: calendar)
+            #expect(mild.urgency == .monitor)
+            #expect(mild.escalationSigns.contains(.seizureBrief))
+        }
+    }
+
+    @Test func seizureRulesForPetsThatAreNotSenior() {
+        let calendar = Fixture.utc
+        let tenthBirthday = PetProfile(species: .cat, birthDate: Fixture.date(2016, 12, 27))
+        let oldDogWithoutLifespan = PetProfile(species: .dog, birthDate: Fixture.date(2011, 1, 1))
+        let photoBreedDog = PetProfile(species: .dog, birthDate: Fixture.date(2011, 1, 1), expectedLifespanYears: 9, breedIsVerified: false)
+        let unknownAge = PetProfile(species: .cat)
+        for profile in [maleCat, dog, tenthBirthday, oldDogWithoutLifespan, photoBreedDog, unknownAge] {
+            #expect(!Triage.isSenior(profile: profile, now: now, calendar: calendar))
+            let brief = Triage.evaluate(symptoms: [.seizureBrief], duration: .today, profile: profile, now: now, calendar: calendar)
+            #expect(brief.urgency == .sameDay)
+            #expect(brief.drivers.first?.reason == .conservativeFloor)
+            #expect(!brief.seniorRulesApplied)
+            #expect(Array(brief.escalationSigns.filter { [.seizureOverFiveMinutes, .repeatedSeizures].contains($0) }) == [.seizureOverFiveMinutes, .repeatedSeizures])
+            #expect(!brief.escalationSigns.contains(.seizureBrief))
+            #expect(brief.references.contains(.avmaFirstAid))
+            #expect(Triage.evaluate(symptoms: [.seizureOverFiveMinutes], duration: .today, profile: profile, now: now, calendar: calendar).urgency == .emergency)
+            #expect(Triage.evaluate(symptoms: [.repeatedSeizures], duration: .today, profile: profile, now: now, calendar: calendar).urgency == .emergency)
+        }
+        let dayAfter = Triage.evaluate(symptoms: [.seizureBrief], duration: .today, profile: tenthBirthday, now: Fixture.date(2026, 12, 28, 12), calendar: calendar)
+        #expect(dayAfter.urgency == .emergency)
+        #expect(SymptomRule(urgency: .emergency, reason: .seizureInSeniorPet, references: [.aahaSeniorPetHandout], seniorOnly: true).matches(species: .cat, duration: .today) == false)
+        #expect(RuleCatalog.entry(.seniorSeizure)?.status == .notInVerifiedSet)
+    }
+
     @Test func unknownIdentifiersAreReportedAndIgnored() {
         let result = Triage.evaluate(symptomIDs: ["madeUp", "vomiting", "collapse"], duration: .today, profile: dog, now: now)
         #expect(result.ignoredSymptomIDs == ["madeUp"])

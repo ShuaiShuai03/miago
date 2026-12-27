@@ -31,6 +31,7 @@ public enum RuleID: String, Codable, CaseIterable, Sendable {
     case urgentSigns
     case catNotEating
     case seizureThresholds
+    case seniorSeizure
     case conservativeSameDayFloors
     case triageEscalationDefaults
     case waterIntake
@@ -80,13 +81,14 @@ public enum RuleCatalog {
         RuleEntry(id: .urgentSigns, values: [], references: [.cornellFelineHealth, .internationalCatCareUrinary, .msdManual, .cornellCanineBloat, .aahaRespiratoryDistress, .avmaFirstAid, .aspcaPoison, .internationalCatCareLily], status: .verified, verifiedRows: ["8.1", "8.3", "8.4", "8.5", "8.6", "8.7", "8.8", "8.9", "8.10", "8.11", "8.12", "8.14", "8.19", "8.20"]),
         RuleEntry(id: .catNotEating, values: [Double(SymptomCatalog.catNotEatingEmergencyHours)], references: [.aahaSeniorPetHandout], status: .verified, verifiedRows: ["8.21"]),
         RuleEntry(id: .seizureThresholds, values: [Double(SymptomCatalog.seizureEmergencyMinutes), Double(SymptomCatalog.clusterSeizureCount), Double(SymptomCatalog.clusterSeizureHours)], references: [.avmaFirstAid, .acvimSeizures2024, .cornellSeizures], status: .conflictResolved, verifiedRows: ["8.15", "8.16", "8.17", "8.18"]),
+        RuleEntry(id: .seniorSeizure, values: [], references: [.aahaSeniorPetHandout], status: .notInVerifiedSet),
         RuleEntry(id: .conservativeSameDayFloors, values: [], references: [.aahaSeniorPetHandout], status: .notInVerifiedSet),
         RuleEntry(id: .triageEscalationDefaults, values: [Double(Triage.signsTogetherForSameDay), Double(Triage.monitorFollowUpHours)], references: [], status: .productDefault),
         RuleEntry(id: .waterIntake, values: [], references: [.aahaSeniorPetHandout], status: .conflictResolved, verifiedRows: ["9.5", "9.9", "9.10"]),
         RuleEntry(id: .toothBrushingDaily, values: [1], references: [.wsavaDental, .aaha2019Dental], status: .conflictResolved, verifiedRows: ["11.1", "11.2", "11.5", "11.9"]),
         RuleEntry(id: .litterBoxDaily, values: [1], references: [.aafpIsfmHouseSoiling], status: .conflictResolved, verifiedRows: ["11.18", "11.21"]),
         RuleEntry(id: .routineDefaults, values: [], references: [], status: .productDefault),
-        RuleEntry(id: .assessmentWindows, values: [90, 7, 180, 7, 7, 7], references: [], status: .productDefault)
+        RuleEntry(id: .assessmentWindows, values: [90, 7, 180, 7, 7, 7, 30], references: [], status: .productDefault)
     ]
 
     public static func entry(_ id: RuleID) -> RuleEntry? {

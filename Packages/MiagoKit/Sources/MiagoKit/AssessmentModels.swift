@@ -2,6 +2,7 @@ import Foundation
 
 public enum FindingID: String, Codable, CaseIterable, Sendable {
     case symptoms
+    case medicines
     case bodyCondition
     case weightTrend
     case treats
@@ -14,6 +15,7 @@ public enum FindingID: String, Codable, CaseIterable, Sendable {
 
 public enum FindingTopic: String, Codable, CaseIterable, Sendable {
     case symptoms
+    case medicines
     case weight
     case treats
     case vaccines
@@ -81,6 +83,7 @@ public enum DataPointKind: String, Codable, CaseIterable, Sendable {
     case lastVaccineDate
     case vaccineStepsDueNow
     case vaccineStepsOverdue
+    case dosesScheduled
     case dosesGivenOnTime
     case dosesGivenLate
     case dosesSkipped
@@ -154,6 +157,7 @@ public enum MethodStep: Codable, Hashable, Sendable {
     case vaccinePlanBuilt(done: Int, dueNow: Int, overdue: Int, upcoming: Int, askVet: Int)
     case parasiteGuidanceListed(source: ParasiteSource?, facts: Int)
     case dosesCounted(givenOnTime: Int, givenLate: Int, skipped: Int, missed: Int, overdueNow: Int, windowDays: Int)
+    case dosesScheduled(courses: Int, scheduled: Int, notYetDue: Int, skippedOnVetAdvice: Int, windowDays: Int)
     case latestSymptomCheck(urgency: Urgency, daysAgo: Int, signs: Int)
     case intakeLogsCounted(lessDays: Int, normalDays: Int, moreDays: Int, windowDays: Int)
     case brushingDaysCounted(days: Int, windowDays: Int, idealDays: Int)
@@ -175,6 +179,8 @@ public enum SuggestedAction: String, Codable, CaseIterable, Sendable {
     case addParasiteSchedule
     case logDueDose
     case askVetAboutMissedDoses
+    case askVetBeforeChangingDoses
+    case enterMedicineScheduleIfAny
     case runSymptomCheck
     case completeFollowUpCheck
     case keepWatching
@@ -342,6 +348,7 @@ public struct AssessmentOptions: Codable, Hashable, Sendable {
     public var weightTrendWindowDays: Int
     public var snackWindowDays: Int
     public var parasiteWindowDays: Int
+    public var medicineWindowDays: Int
     public var symptomWindowDays: Int
     public var intakeWindowDays: Int
     public var dentalWindowDays: Int
@@ -352,7 +359,8 @@ public struct AssessmentOptions: Codable, Hashable, Sendable {
         parasiteWindowDays: Int = 180,
         symptomWindowDays: Int = 7,
         intakeWindowDays: Int = 7,
-        dentalWindowDays: Int = 7
+        dentalWindowDays: Int = 7,
+        medicineWindowDays: Int = 30
     ) {
         self.weightTrendWindowDays = weightTrendWindowDays
         self.snackWindowDays = snackWindowDays
@@ -360,6 +368,7 @@ public struct AssessmentOptions: Codable, Hashable, Sendable {
         self.symptomWindowDays = symptomWindowDays
         self.intakeWindowDays = intakeWindowDays
         self.dentalWindowDays = dentalWindowDays
+        self.medicineWindowDays = medicineWindowDays
     }
 
     public static let standard = AssessmentOptions()

@@ -429,6 +429,14 @@ import Testing
         #expect(litter.frequency == .daily)
         #expect(suggestions.first { $0.kind == .play }?.reason == .indoorCat)
         #expect(suggestions.first { $0.kind == .brushing }?.frequency == .weekly)
+        #expect(cat.coatLength == nil)
+        #expect(suggestions.first { $0.kind == .brushing }?.reason == .coat(nil))
+        let shortHaired = PetProfile(species: .dog, birthDate: Fixture.date(2022, 1, 1), coatLength: .short)
+        #expect(ReminderEngine.suggestedRoutines(profile: shortHaired, now: now, calendar: calendar).first { $0.kind == .brushing }?.reason == .coat(.short))
+        let routineFromSuggestion = RoutineSchedule(kind: .brushing, frequency: .weekly, minuteOfDay: 1140, createdAt: Fixture.date(2026, 12, 27, 9), suggestionReason: .coat(nil))
+        let brushingItem = ReminderEngine.today(input: ReminderInput(profile: cat, routines: [routineFromSuggestion]), now: now, calendar: calendar).todaysCare.first
+        #expect(brushingItem?.origin == .coat(nil))
+        #expect(brushingItem?.reason == .neverLogged(kind: .brushing))
         #expect(suggestions.filter { !$0.frequencyIsGuidelineBacked }.allSatisfy { $0.kind != .toothBrushing && $0.kind != .litterBox })
 
         let longHairedSenior = PetProfile(species: .cat, birthDate: Fixture.date(2013, 1, 1), lifestyle: .outdoors, coatLength: .long)

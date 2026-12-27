@@ -21,6 +21,7 @@ struct LaunchOptions: Sendable {
 struct MiagoApp: App {
     @State private var settings: AppSettings
     @State private var syncState: SyncState
+    @Environment(\.scenePhase) private var scenePhase
     private let container: ModelContainer
     private let options: LaunchOptions
 
@@ -59,6 +60,14 @@ struct MiagoApp: App {
                 #if DEBUG
                 .debugGeometryProbe()
                 #endif
+                .task {
+                    NotificationScheduler.shared.configure(container: container, settings: settings, isEnabled: !options.inMemory)
+                }
+                .onChange(of: scenePhase) { _, phase in
+                    if phase == .active {
+                        NotificationScheduler.shared.scheduleSoon()
+                    }
+                }
         }
         .modelContainer(container)
     }

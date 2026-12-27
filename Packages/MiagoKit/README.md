@@ -73,14 +73,16 @@ Health output is guidance, never a diagnosis. Nothing here suggests a medicine o
 ### Symptom triage (`Symptoms.swift`)
 
 - `SymptomCatalog.all`, `.grouped(for:)`, `.symptoms(for:)`, `.symptom(_:)`, `.symptom(rawID:)`, `.urgentSigns(for:)`. `SymptomID` raw values are the stable ids stored in `symptomIDs`.
-- `Triage.evaluate(symptoms:duration:profile:now:)` and `evaluate(symptomIDs:...) -> TriageResult { urgency, drivers, symptoms, ignoredSymptomIDs, escalationSigns, escalationConditions, followUpAfterHours, followUpDate, references }`.
+- `Triage.evaluate(symptoms:duration:profile:now:calendar:)` and `evaluate(symptomIDs:...) -> TriageResult { urgency, drivers, symptoms, ignoredSymptomIDs, escalationSigns, escalationConditions, followUpAfterHours, followUpDate, references, seniorRulesApplied }`. Pass the calendar; the overloads without one use a fixed Gregorian GMT calendar to work out the life stage.
+- A rule can be `seniorOnly`. `Symptom.isUrgentOnItsOwn(for:isSenior:)` and `SymptomCatalog.urgentSigns(for:isSenior:)` take it into account; "senior" is `LifeStages.stage(...).stage == .senior`, so a dog without an owner-confirmed lifespan is never treated as senior.
 - The result is the highest urgency of any driver, so an urgent sign is never lowered by other answers.
 
 ### Health assessment (`AssessmentModels.swift`, `HealthAssessment.swift`)
 
 - `HealthAssessment.run(input:options:now:calendar:) -> AssessmentReport { findings, counts, dataSources, lifeStage, breedDataUsed, breedDataIgnoredAsUnverified }`; `report.encoded()` and `AssessmentReport.decoded(from:)` for `AssessmentRecord.payload`.
 - `Finding { id, topic, status, evidence: [DataPoint], method: [MethodStep], references, actions: [SuggestedAction], alternativeRanges, caveats }`.
-- Findings are ordered urgent, watch, on track, not enough data, then by `FindingID` order. `symptoms` appears only when a check exists in the window. Medicine adherence is not a finding, because it compares the owner's own schedule with the dose log and has no guideline to cite; overdue and missed medicine doses surface through `ReminderEngine.today`.
+- Findings are ordered urgent, watch, on track, not enough data, then by `FindingID` order. `symptoms` appears only when a check exists in the window.
+- `medicines` is built from the owner-entered medicine and parasite-treatment courses over `AssessmentOptions.medicineWindowDays` (30): `watch` when a dose was missed, skipped without vet advice, or is overdue; `onTrack` when every dose was given; `notEnoughData` when there is no course or no dose has come due. It is the one finding with `references: []`, because it compares the owner's own schedule with the dose log. It always carries `basedOnOwnerEnteredSchedule` and `neverDoubleADose`; its actions are `logDueDose` and `askVetBeforeChangingDoses`.
 
 ### Reminders (`Reminders.swift`, `ReminderEngine.swift`)
 
@@ -126,13 +128,14 @@ Health output is guidance, never a diagnosis. Nothing here suggests a medicine o
 | Urgent signs | Cat straining or passing little urine; dog unproductive retching or swollen belly; breathing difficulty; cat open-mouth breathing; toxin or lily exposure; heatstroke; bleeding, blood in urine or stool, pale gums, collapse | Cornell, International Cat Care, MSD, AAHA, AVMA, ASPCA | VERIFIED (8.1–8.14, 8.19, 8.20) |
 | Cat not eating | More than 24 hours is urgent | AAHA senior pet handout | VERIFIED (8.21); applied to cats of any age |
 | Seizures | Longer than 5 minutes, or 2 or more in 24 hours | AVMA, ACVIM 2024, Cornell | See conflict 10 |
-| Same-day floors | Dog straining to urinate, cat swollen belly, signs of pain, a brief seizure | AAHA senior pet handout | Read in the handout; not rows in the verified file |
+| Seizure in a senior pet | Any seizure is urgent; other pets get same-day for a single brief one, with the prolonged and repeated signs listed first as escalation signs | AAHA senior pet handout | Read in the handout; not a row in the verified file |
+| Same-day floors | Dog straining to urinate, cat swollen belly, signs of pain, a brief seizure in a pet that is not senior | AAHA senior pet handout | Read in the handout; not rows in the verified file |
 | Other triage steps | Any sign lasting beyond today, or 2 or more signs together, is same-day; a single mild sign today is monitored with a check after 24 hours | None | Product safety default |
 | Water intake | No numeric threshold; owner-reported change only | AAHA senior pet handout | See conflict 11 |
 | Tooth brushing | Daily | WSAVA 2026, AAHA 2019 | See conflict 12 |
 | Litter box | Scoop at least daily | AAFP/ISFM 2014 | See conflict 13 |
 | Other routine defaults | Play and walks twice daily, coat weekly (daily for long coats), nails every 3 weeks, weigh-in every 2 weeks, senior check-in and health check monthly, default times | None | Product default (`frequencyIsGuidelineBacked == false`) |
-| Windows and timings | Assessment windows 90, 7, 180, 7, 7, 7 days; welcome period 30 days; dose follow-up 30 minutes; vaccine notice 09:00; day diary 20:00 | None | Product default |
+| Windows and timings | Assessment windows 90, 7, 180, 7, 7, 7 days and 30 days for medicines; welcome period 30 days; dose follow-up 30 minutes; vaccine notice 09:00; day diary 20:00 | None | Product default |
 
 ### Conflicts and how each was resolved
 
@@ -157,6 +160,6 @@ Not used at all: the WSAVA dog treat table (2.9), vital-sign ranges and threshol
 - An "obese" category: no verified score split. Use `percentOverIdeal`.
 - A size-based senior age for dogs, and any size or weight banding.
 - Thresholds for weight gain or slow weight change.
-- Extra urgency for puppies, kittens or seniors, apart from the cat not-eating rule.
+- Extra urgency for puppies, kittens or seniors, apart from the cat not-eating rule and the senior seizure rule.
 - Vital-sign and water-volume rules.
 - Grooming, nail and exercise frequencies as guideline facts (they exist only as product defaults).

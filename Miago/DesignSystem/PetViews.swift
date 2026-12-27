@@ -138,9 +138,9 @@ extension Pet {
             weightKg: latestWeight?.kilograms,
             region: region,
             lifestyle: lifestyle,
-            sizeClass: nil,
-            expectedLifespanYears: nil,
-            breedIsVerified: breedSource == .owner && !breedIDs.isEmpty && !isMixedBreed
+            sizeClass: knownBreed?.sizeClass,
+            expectedLifespanYears: knownBreed?.medianLifespanYears,
+            breedIsVerified: knownBreed != nil
         )
     }
 

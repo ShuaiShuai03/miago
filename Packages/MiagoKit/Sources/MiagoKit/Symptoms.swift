@@ -60,6 +60,7 @@ public enum TriageReason: Codable, Hashable, Sendable {
     case clusterSeizures(atLeast: Int, withinHours: Int)
     case heatstroke
     case catNotEating(overHours: Int)
+    case seizureInSeniorPet
     case conservativeFloor
     case persistsBeyondToday(duration: SymptomDuration)
     case severalSignsTogether(count: Int)
@@ -72,18 +73,25 @@ public struct SymptomRule: Codable, Hashable, Sendable {
     public var urgency: Urgency
     public var reason: TriageReason
     public var references: [ReferenceID]
+    public var seniorOnly: Bool
 
-    public init(species: Species? = nil, beyondToday: Bool = false, urgency: Urgency, reason: TriageReason, references: [ReferenceID]) {
+    public init(species: Species? = nil, beyondToday: Bool = false, urgency: Urgency, reason: TriageReason, references: [ReferenceID], seniorOnly: Bool = false) {
         self.species = species
         self.beyondToday = beyondToday
         self.urgency = urgency
         self.reason = reason
         self.references = references
+        self.seniorOnly = seniorOnly
     }
 
     public func matches(species: Species, duration: SymptomDuration) -> Bool {
+        matches(species: species, duration: duration, isSenior: false)
+    }
+
+    public func matches(species: Species, duration: SymptomDuration, isSenior: Bool) -> Bool {
         if let required = self.species, required != species { return false }
         if beyondToday, duration == .today { return false }
+        if seniorOnly, !isSenior { return false }
         return true
     }
 }
@@ -106,8 +114,12 @@ public struct Symptom: Codable, Hashable, Sendable, Identifiable {
     }
 
     public func isUrgentOnItsOwn(for species: Species) -> Bool {
+        isUrgentOnItsOwn(for: species, isSenior: false)
+    }
+
+    public func isUrgentOnItsOwn(for species: Species, isSenior: Bool) -> Bool {
         guard applies(to: species) else { return false }
-        return rules.contains { $0.urgency == .emergency && !$0.beyondToday && ($0.species == nil || $0.species == species) }
+        return rules.contains { $0.urgency == .emergency && !$0.beyondToday && ($0.species == nil || $0.species == species) && (!$0.seniorOnly || isSenior) }
     }
 }
 
@@ -178,7 +190,10 @@ public enum SymptomCatalog {
         Symptom(id: .repeatedSeizures, group: .breathingAndCollapse, rules: [
             emergency(.clusterSeizures(atLeast: clusterSeizureCount, withinHours: clusterSeizureHours), [.avmaFirstAid])
         ]),
-        Symptom(id: .seizureBrief, group: .breathingAndCollapse, rules: [floor(handout)]),
+        Symptom(id: .seizureBrief, group: .breathingAndCollapse, rules: [
+            floor(handout),
+            SymptomRule(urgency: .emergency, reason: .seizureInSeniorPet, references: handout, seniorOnly: true)
+        ]),
         Symptom(id: .overheating, group: .breathingAndCollapse, rules: [emergency(.heatstroke, [.avmaFirstAid])]),
         Symptom(id: .ateSomethingToxic, group: .injuryAndToxins, rules: [emergency(.toxinExposure, [.avmaFirstAid, .aspcaPoison])]),
         Symptom(id: .lilyContact, group: .injuryAndToxins, species: [.cat], rules: [emergency(.lilyExposure, [.internationalCatCareLily], species: .cat)]),
@@ -209,6 +224,10 @@ public enum SymptomCatalog {
 
     public static func urgentSigns(for species: Species) -> [SymptomID] {
         all.filter { $0.isUrgentOnItsOwn(for: species) }.map(\.id)
+    }
+
+    public static func urgentSigns(for species: Species, isSenior: Bool) -> [SymptomID] {
+        all.filter { $0.isUrgentOnItsOwn(for: species, isSenior: isSenior) }.map(\.id)
     }
 }
 
@@ -245,8 +264,9 @@ public struct TriageResult: Codable, Hashable, Sendable {
     public var followUpDate: Date?
     public var references: [ReferenceID]
     public var isDiagnosis: Bool
+    public var seniorRulesApplied: Bool
 
-    public init(urgency: Urgency, drivers: [TriageDriver], symptoms: [SymptomID], ignoredSymptomIDs: [String], duration: SymptomDuration, escalationSigns: [SymptomID], escalationConditions: [EscalationCondition], followUpAfterHours: Int?, followUpDate: Date?, references: [ReferenceID]) {
+    public init(urgency: Urgency, drivers: [TriageDriver], symptoms: [SymptomID], ignoredSymptomIDs: [String], duration: SymptomDuration, escalationSigns: [SymptomID], escalationConditions: [EscalationCondition], followUpAfterHours: Int?, followUpDate: Date?, references: [ReferenceID], seniorRulesApplied: Bool = false) {
         self.urgency = urgency
         self.drivers = drivers
         self.symptoms = symptoms
@@ -258,6 +278,7 @@ public struct TriageResult: Codable, Hashable, Sendable {
         self.followUpDate = followUpDate
         self.references = references
         self.isDiagnosis = false
+        self.seniorRulesApplied = seniorRulesApplied
     }
 }
 
@@ -265,18 +286,37 @@ public enum Triage {
     public static let monitorFollowUpHours = 24
     public static let signsTogetherForSameDay = 2
 
+    public static let defaultCalendar: Calendar = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0) ?? calendar.timeZone
+        return calendar
+    }()
+
+    public static func isSenior(profile: PetProfile, now: Date, calendar: Calendar) -> Bool {
+        LifeStages.stage(for: profile, at: now, calendar: calendar)?.stage == .senior
+    }
+
     public static func evaluate(symptomIDs: [String], duration: SymptomDuration, profile: PetProfile, now: Date) -> TriageResult {
+        evaluate(symptomIDs: symptomIDs, duration: duration, profile: profile, now: now, calendar: defaultCalendar)
+    }
+
+    public static func evaluate(symptoms: [SymptomID], duration: SymptomDuration, profile: PetProfile, now: Date) -> TriageResult {
+        evaluate(symptoms: symptoms, duration: duration, profile: profile, now: now, calendar: defaultCalendar)
+    }
+
+    public static func evaluate(symptomIDs: [String], duration: SymptomDuration, profile: PetProfile, now: Date, calendar: Calendar) -> TriageResult {
         var known: [SymptomID] = []
         var ignored: [String] = []
         for raw in symptomIDs {
             if let id = SymptomID(rawValue: raw) { known.append(id) } else { ignored.append(raw) }
         }
-        var result = evaluate(symptoms: known, duration: duration, profile: profile, now: now)
+        var result = evaluate(symptoms: known, duration: duration, profile: profile, now: now, calendar: calendar)
         result.ignoredSymptomIDs = ignored + result.ignoredSymptomIDs
         return result
     }
 
-    public static func evaluate(symptoms: [SymptomID], duration: SymptomDuration, profile: PetProfile, now: Date) -> TriageResult {
+    public static func evaluate(symptoms: [SymptomID], duration: SymptomDuration, profile: PetProfile, now: Date, calendar: Calendar) -> TriageResult {
+        let isSenior = isSenior(profile: profile, now: now, calendar: calendar)
         var selected: [Symptom] = []
         var ignored: [String] = []
         for id in symptoms where !selected.contains(where: { $0.id == id }) {
@@ -286,7 +326,7 @@ public enum Triage {
 
         var drivers: [TriageDriver] = []
         for symptom in selected {
-            let matching = symptom.rules.filter { $0.matches(species: profile.species, duration: duration) }
+            let matching = symptom.rules.filter { $0.matches(species: profile.species, duration: duration, isSenior: isSenior) }
             if let top = matching.max(by: { $0.urgency < $1.urgency }) {
                 drivers.append(TriageDriver(symptom: symptom.id, urgency: top.urgency, reason: resolved(top.reason, profile: profile), references: top.references))
             }
@@ -310,7 +350,7 @@ public enum Triage {
 
         let selectedIDs = selected.map(\.id)
         let selectedGroups = Set(selected.map(\.group))
-        let urgent = SymptomCatalog.all.filter { $0.isUrgentOnItsOwn(for: profile.species) && !selectedIDs.contains($0.id) }
+        let urgent = SymptomCatalog.all.filter { $0.isUrgentOnItsOwn(for: profile.species, isSenior: isSenior) && !selectedIDs.contains($0.id) }
         let escalationSigns = urgency == .emergency ? [] : (urgent.filter { selectedGroups.contains($0.group) } + urgent.filter { !selectedGroups.contains($0.group) }).map(\.id)
 
         var conditions: [EscalationCondition] = []
@@ -334,7 +374,7 @@ public enum Triage {
         if urgency != .emergency {
             let escalationReferences = SymptomCatalog.all
                 .filter { escalationSigns.contains($0.id) }
-                .flatMap { $0.rules.filter { $0.urgency == .emergency }.flatMap(\.references) }
+                .flatMap { $0.rules.filter { $0.urgency == .emergency && (!$0.seniorOnly || isSenior) }.flatMap(\.references) }
             for reference in escalationReferences where !references.contains(reference) {
                 references.append(reference)
             }
@@ -350,7 +390,8 @@ public enum Triage {
             escalationConditions: conditions,
             followUpAfterHours: followUpHours,
             followUpDate: followUpHours.map { now.addingTimeInterval(Double($0) * 3600) },
-            references: references
+            references: references,
+            seniorRulesApplied: isSenior
         )
     }
 
