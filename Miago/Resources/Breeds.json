@@ -1,0 +1,2548 @@
+{
+ "source": "Wikidata (CC0)",
+ "retrieved": "2026-12-27",
+ "breeds": [
+  {
+   "id": "Q7955",
+   "species": "cat",
+   "nameEn": "Abyssinian",
+   "nameZhHans": "阿比西尼亚猫"
+  },
+  {
+   "id": "Q7957",
+   "species": "cat",
+   "nameEn": "Aegean cat",
+   "nameZhHans": "爱琴猫"
+  },
+  {
+   "id": "Q7874",
+   "species": "cat",
+   "nameEn": "American Bobtail",
+   "nameZhHans": "美国短尾猫"
+  },
+  {
+   "id": "Q7960",
+   "species": "cat",
+   "nameEn": "American Curl",
+   "nameZhHans": "美国反耳猫"
+  },
+  {
+   "id": "Q7962",
+   "species": "cat",
+   "nameEn": "American Shorthair",
+   "nameZhHans": "美国短毛猫"
+  },
+  {
+   "id": "Q7964",
+   "species": "cat",
+   "nameEn": "American Wirehair",
+   "nameZhHans": "美国硬毛猫"
+  },
+  {
+   "id": "Q5200515",
+   "species": "cat",
+   "nameEn": "Aphrodite's Giant",
+   "nameZhHans": "塞浦路斯短毛猫"
+  },
+  {
+   "id": "Q7974",
+   "species": "cat",
+   "nameEn": "Asian",
+   "nameZhHans": "亚洲猫"
+  },
+  {
+   "id": "Q7989",
+   "species": "cat",
+   "nameEn": "Australian Mist",
+   "nameZhHans": "澳大利亚雾猫"
+  },
+  {
+   "id": "Q9665",
+   "species": "cat",
+   "nameEn": "Balinese cat",
+   "nameZhHans": "巴厘猫"
+  },
+  {
+   "id": "Q9667",
+   "species": "cat",
+   "nameEn": "Bambino",
+   "nameZhHans": "巴比诺猫"
+  },
+  {
+   "id": "Q42583",
+   "species": "cat",
+   "nameEn": "Bengal cat",
+   "nameZhHans": "孟加拉猫"
+  },
+  {
+   "id": "Q42563",
+   "species": "cat",
+   "nameEn": "Birman cat",
+   "nameZhHans": "伯曼猫"
+  },
+  {
+   "id": "Q42566",
+   "species": "cat",
+   "nameEn": "Bombay",
+   "nameZhHans": "孟买猫"
+  },
+  {
+   "id": "Q29280",
+   "species": "cat",
+   "nameEn": "Brazilian Shorthair",
+   "nameZhHans": "巴西短毛猫"
+  },
+  {
+   "id": "Q29268",
+   "species": "cat",
+   "nameEn": "British Longhair",
+   "nameZhHans": "英国长毛猫"
+  },
+  {
+   "id": "Q29273",
+   "species": "cat",
+   "nameEn": "British Shorthair",
+   "nameZhHans": "英国短毛猫"
+  },
+  {
+   "id": "Q42573",
+   "species": "cat",
+   "nameEn": "Burmese",
+   "nameZhHans": "缅甸猫"
+  },
+  {
+   "id": "Q29258",
+   "species": "cat",
+   "nameEn": "Burmilla",
+   "nameZhHans": "波米拉猫"
+  },
+  {
+   "id": "Q42556",
+   "species": "cat",
+   "nameEn": "California Spangled",
+   "nameZhHans": "加州闪亮猫"
+  },
+  {
+   "id": "Q42588",
+   "species": "cat",
+   "nameEn": "Chartreux",
+   "nameZhHans": "沙特尔猫"
+  },
+  {
+   "id": "Q42546",
+   "species": "cat",
+   "nameEn": "Chausie",
+   "nameZhHans": "狮子猫"
+  },
+  {
+   "id": "Q42559",
+   "species": "cat",
+   "nameEn": "Cornish Rex",
+   "nameZhHans": "柯尼斯卷毛猫"
+  },
+  {
+   "id": "Q42578",
+   "species": "cat",
+   "nameEn": "Cymric",
+   "nameZhHans": "威尔斯猫"
+  },
+  {
+   "id": "Q42570",
+   "species": "cat",
+   "nameEn": "Devon Rex",
+   "nameZhHans": "德文帝王猫"
+  },
+  {
+   "id": "Q42549",
+   "species": "cat",
+   "nameEn": "Domestic long-haired cat",
+   "nameZhHans": "混种长毛猫"
+  },
+  {
+   "id": "Q12648",
+   "species": "cat",
+   "nameEn": "Domestic short-haired cat",
+   "nameZhHans": "混种猫"
+  },
+  {
+   "id": "Q7303",
+   "species": "cat",
+   "nameEn": "Donskoy cat",
+   "nameZhHans": "顿斯科伊猫"
+  },
+  {
+   "id": "Q7334",
+   "species": "cat",
+   "nameEn": "Dragon Li",
+   "nameZhHans": "狸花猫"
+  },
+  {
+   "id": "Q7295",
+   "species": "cat",
+   "nameEn": "Egyptian Mau",
+   "nameZhHans": "埃及猫"
+  },
+  {
+   "id": "Q20793",
+   "species": "cat",
+   "nameEn": "European Shorthair",
+   "nameZhHans": "欧洲短毛猫"
+  },
+  {
+   "id": "Q42555",
+   "species": "cat",
+   "nameEn": "Exotic Shorthair",
+   "nameZhHans": "异国短毛猫"
+  },
+  {
+   "id": "Q42727",
+   "species": "cat",
+   "nameEn": "Foreign White",
+   "nameZhHans": "外国白猫"
+  },
+  {
+   "id": "Q42551",
+   "species": "cat",
+   "nameEn": "German Rex",
+   "nameZhHans": "德国卷毛猫"
+  },
+  {
+   "id": "Q42645",
+   "species": "cat",
+   "nameEn": "Havana Brown",
+   "nameZhHans": "哈瓦那棕猫"
+  },
+  {
+   "id": "Q42959",
+   "species": "cat",
+   "nameEn": "Himalayan",
+   "nameZhHans": "喜马拉雅猫"
+  },
+  {
+   "id": "Q42673",
+   "species": "cat",
+   "nameEn": "Japanese Bobtail",
+   "nameZhHans": "日本短尾猫"
+  },
+  {
+   "id": "Q42661",
+   "species": "cat",
+   "nameEn": "Javanese",
+   "nameZhHans": "爪哇猫"
+  },
+  {
+   "id": "Q42691",
+   "species": "cat",
+   "nameEn": "Korat",
+   "nameZhHans": "科拉特猫"
+  },
+  {
+   "id": "Q7338",
+   "species": "cat",
+   "nameEn": "Kurilian Bobtail",
+   "nameZhHans": "千岛短尾猫"
+  },
+  {
+   "id": "Q42639",
+   "species": "cat",
+   "nameEn": "LaPerm",
+   "nameZhHans": "拉邦猫"
+  },
+  {
+   "id": "Q42659",
+   "species": "cat",
+   "nameEn": "Maine coon",
+   "nameZhHans": "缅因猫"
+  },
+  {
+   "id": "Q42675",
+   "species": "cat",
+   "nameEn": "Manx",
+   "nameZhHans": "马恩岛猫"
+  },
+  {
+   "id": "Q16889346",
+   "species": "cat",
+   "nameEn": "Mekong Bobtail",
+   "nameZhHans": "湄公河短尾猫"
+  },
+  {
+   "id": "Q6965006",
+   "species": "cat",
+   "nameEn": "Minuet cat",
+   "nameZhHans": "拿破仑猫"
+  },
+  {
+   "id": "Q126478118",
+   "species": "cat",
+   "nameEn": "Moggy",
+   "nameZhHans": "杂种猫"
+  },
+  {
+   "id": "Q686698",
+   "species": "cat",
+   "nameEn": "Munchkin cat",
+   "nameZhHans": "曼切堪猫"
+  },
+  {
+   "id": "Q42647",
+   "species": "cat",
+   "nameEn": "Nebelung",
+   "nameZhHans": "尼比龙猫"
+  },
+  {
+   "id": "Q42667",
+   "species": "cat",
+   "nameEn": "Norwegian Forest Cat",
+   "nameZhHans": "挪威森林猫"
+  },
+  {
+   "id": "Q42685",
+   "species": "cat",
+   "nameEn": "Ocicat",
+   "nameZhHans": "欧西猫"
+  },
+  {
+   "id": "Q42676",
+   "species": "cat",
+   "nameEn": "Oregon Rex",
+   "nameZhHans": "俄勒冈卷毛猫"
+  },
+  {
+   "id": "Q7102323",
+   "species": "cat",
+   "nameEn": "Oriental Bicolour",
+   "nameZhHans": "东方双色猫"
+  },
+  {
+   "id": "Q2099338",
+   "species": "cat",
+   "nameEn": "Oriental Longhair",
+   "nameZhHans": "东方长毛猫"
+  },
+  {
+   "id": "Q42696",
+   "species": "cat",
+   "nameEn": "Oriental Shorthair",
+   "nameZhHans": "东方短毛猫"
+  },
+  {
+   "id": "Q42610",
+   "species": "cat",
+   "nameEn": "Persian cat",
+   "nameZhHans": "波斯猫"
+  },
+  {
+   "id": "Q42663",
+   "species": "cat",
+   "nameEn": "Peterbald",
+   "nameZhHans": "彼得秃猫"
+  },
+  {
+   "id": "Q42693",
+   "species": "cat",
+   "nameEn": "Pixie-bob",
+   "nameZhHans": "北美洲短毛猫"
+  },
+  {
+   "id": "Q42637",
+   "species": "cat",
+   "nameEn": "Ragamuffin",
+   "nameZhHans": "褴褛猫"
+  },
+  {
+   "id": "Q42688",
+   "species": "cat",
+   "nameEn": "Ragdoll",
+   "nameZhHans": "布偶猫"
+  },
+  {
+   "id": "Q42654",
+   "species": "cat",
+   "nameEn": "Russian Blue",
+   "nameZhHans": "俄罗斯蓝猫"
+  },
+  {
+   "id": "Q42670",
+   "species": "cat",
+   "nameEn": "Savannah",
+   "nameZhHans": "热带草原猫"
+  },
+  {
+   "id": "Q42636",
+   "species": "cat",
+   "nameEn": "Scottish Fold",
+   "nameZhHans": "苏格兰折耳猫"
+  },
+  {
+   "id": "Q42642",
+   "species": "cat",
+   "nameEn": "Selkirk Rex",
+   "nameZhHans": "塞尔凯克鬈毛猫"
+  },
+  {
+   "id": "Q7308",
+   "species": "cat",
+   "nameEn": "Serengeti cat",
+   "nameZhHans": "塞伦盖蒂猫"
+  },
+  {
+   "id": "Q42604",
+   "species": "cat",
+   "nameEn": "Siamese",
+   "nameZhHans": "暹罗猫"
+  },
+  {
+   "id": "Q42630",
+   "species": "cat",
+   "nameEn": "Siberian",
+   "nameZhHans": "西伯利亚猫"
+  },
+  {
+   "id": "Q42679",
+   "species": "cat",
+   "nameEn": "Singapura",
+   "nameZhHans": "新加坡猫"
+  },
+  {
+   "id": "Q42633",
+   "species": "cat",
+   "nameEn": "Snowshoe",
+   "nameZhHans": "雪鞋猫"
+  },
+  {
+   "id": "Q2075066",
+   "species": "cat",
+   "nameEn": "Sokoke",
+   "nameZhHans": "肯尼亚猫"
+  },
+  {
+   "id": "Q42715",
+   "species": "cat",
+   "nameEn": "Somali",
+   "nameZhHans": "索马里猫"
+  },
+  {
+   "id": "Q42712",
+   "species": "cat",
+   "nameEn": "Sphynx",
+   "nameZhHans": "斯芬克斯猫"
+  },
+  {
+   "id": "Q42732",
+   "species": "cat",
+   "nameEn": "Thai",
+   "nameZhHans": "传统暹罗猫"
+  },
+  {
+   "id": "Q7986",
+   "species": "cat",
+   "nameEn": "Tiffanie",
+   "nameZhHans": "亚洲半长毛猫"
+  },
+  {
+   "id": "Q42726",
+   "species": "cat",
+   "nameEn": "Tonkinese",
+   "nameZhHans": "东奇尼猫"
+  },
+  {
+   "id": "Q7323",
+   "species": "cat",
+   "nameEn": "Toyger",
+   "nameZhHans": "玩具虎猫"
+  },
+  {
+   "id": "Q42720",
+   "species": "cat",
+   "nameEn": "Turkish Angora",
+   "nameZhHans": "土耳其安哥拉猫"
+  },
+  {
+   "id": "Q42724",
+   "species": "cat",
+   "nameEn": "Turkish Van",
+   "nameZhHans": "土耳其梵猫"
+  },
+  {
+   "id": "Q2642315",
+   "species": "cat",
+   "nameEn": "Ukrainian Levkoy",
+   "nameZhHans": "乌克兰勒夫科伊猫"
+  },
+  {
+   "id": "Q2166017",
+   "species": "cat",
+   "nameEn": "York Chocolate",
+   "nameZhHans": "约克巧克力猫"
+  },
+  {
+   "id": "Q21074",
+   "species": "dog",
+   "nameEn": "Abruzzo-Maremma Sheepdog",
+   "nameZhHans": "马瑞马牧羊犬"
+  },
+  {
+   "id": "Q7254",
+   "species": "dog",
+   "nameEn": "Affenpinscher",
+   "nameZhHans": "猴绠",
+   "medianLifespanYears": 9.3
+  },
+  {
+   "id": "Q21080",
+   "species": "dog",
+   "nameEn": "Afghan Hound",
+   "nameZhHans": "阿富汗猎狗",
+   "medianLifespanYears": 11.1
+  },
+  {
+   "id": "Q37617",
+   "species": "dog",
+   "nameEn": "Airedale Terrier",
+   "nameZhHans": "万能㹴",
+   "medianLifespanYears": 12.0
+  },
+  {
+   "id": "Q38175",
+   "species": "dog",
+   "nameEn": "Akbash",
+   "nameZhHans": "土耳其阿卡巴士犬"
+  },
+  {
+   "id": "Q29164",
+   "species": "dog",
+   "nameEn": "Akita",
+   "nameZhHans": "秋田犬",
+   "medianLifespanYears": 11.4
+  },
+  {
+   "id": "Q37489",
+   "species": "dog",
+   "nameEn": "Alapaha Blue Blood Bulldog",
+   "nameZhHans": "阿拉帕哈蓝血斗牛犬"
+  },
+  {
+   "id": "Q21206",
+   "species": "dog",
+   "nameEn": "Alaskan Malamute",
+   "nameZhHans": "阿拉斯加雪橇犬",
+   "medianLifespanYears": 11.3
+  },
+  {
+   "id": "Q37498",
+   "species": "dog",
+   "nameEn": "Alpine Dachsbracke",
+   "nameZhHans": "阿尔卑斯达克斯布拉克犬"
+  },
+  {
+   "id": "Q37604",
+   "species": "dog",
+   "nameEn": "American Bulldog",
+   "nameZhHans": "美国斗牛犬"
+  },
+  {
+   "id": "Q5570",
+   "species": "dog",
+   "nameEn": "American Bully",
+   "nameZhHans": "美国恶霸犬"
+  },
+  {
+   "id": "Q38063",
+   "species": "dog",
+   "nameEn": "American Cocker Spaniel",
+   "nameZhHans": "美国可卡犬",
+   "medianLifespanYears": 13.3
+  },
+  {
+   "id": "Q37699",
+   "species": "dog",
+   "nameEn": "American Eskimo Dog",
+   "nameZhHans": "美国爱斯基摩犬",
+   "medianLifespanYears": 11.3
+  },
+  {
+   "id": "Q37514",
+   "species": "dog",
+   "nameEn": "American foxhound",
+   "nameZhHans": "美国猎狐犬"
+  },
+  {
+   "id": "Q37508",
+   "species": "dog",
+   "nameEn": "American Hairless Terrier",
+   "nameZhHans": "美国无毛㹴"
+  },
+  {
+   "id": "Q37612",
+   "species": "dog",
+   "nameEn": "American Pit Bull Terrier",
+   "nameZhHans": "美国比特斗牛犬"
+  },
+  {
+   "id": "Q37688",
+   "species": "dog",
+   "nameEn": "American Staffordshire Terrier",
+   "nameZhHans": "美国史特富郡梗",
+   "medianLifespanYears": 12.5
+  },
+  {
+   "id": "Q37473",
+   "species": "dog",
+   "nameEn": "American Staghound",
+   "nameZhHans": "美国猎鹿犬"
+  },
+  {
+   "id": "Q37856",
+   "species": "dog",
+   "nameEn": "American Water Spaniel",
+   "nameZhHans": "美国水猎犬"
+  },
+  {
+   "id": "Q39262",
+   "species": "dog",
+   "nameEn": "Andalusian Hound",
+   "nameZhHans": "安达卢西亚波登科犬"
+  },
+  {
+   "id": "Q37697",
+   "species": "dog",
+   "nameEn": "Appenzeller Sennenhund",
+   "nameZhHans": "阿彭策尔山犬"
+  },
+  {
+   "id": "Q37664",
+   "species": "dog",
+   "nameEn": "Ariege Pointer",
+   "nameZhHans": "阿里埃日向导犬"
+  },
+  {
+   "id": "Q37595",
+   "species": "dog",
+   "nameEn": "Australian Cattle Dog",
+   "nameZhHans": "澳洲牧牛犬",
+   "medianLifespanYears": 14.0
+  },
+  {
+   "id": "Q37520",
+   "species": "dog",
+   "nameEn": "Australian Kelpie",
+   "nameZhHans": "澳洲凯皮犬",
+   "medianLifespanYears": 12.0
+  },
+  {
+   "id": "Q37629",
+   "species": "dog",
+   "nameEn": "Australian Shepherd",
+   "nameZhHans": "澳洲牧羊犬",
+   "medianLifespanYears": 13.7
+  },
+  {
+   "id": "Q37524",
+   "species": "dog",
+   "nameEn": "Australian Silky Terrier",
+   "nameZhHans": "澳洲丝毛梗",
+   "medianLifespanYears": 13.3
+  },
+  {
+   "id": "Q37503",
+   "species": "dog",
+   "nameEn": "Australian Stumpy Tail Cattle Dog",
+   "nameZhHans": "澳洲无尾牧牛犬"
+  },
+  {
+   "id": "Q37530",
+   "species": "dog",
+   "nameEn": "Australian Terrier",
+   "nameZhHans": "澳洲梗"
+  },
+  {
+   "id": "Q38426",
+   "species": "dog",
+   "nameEn": "Austrian Pinscher",
+   "nameZhHans": "奥地利平雪犬"
+  },
+  {
+   "id": "Q37859",
+   "species": "dog",
+   "nameEn": "Azawakh",
+   "nameZhHans": "阿扎瓦克犬"
+  },
+  {
+   "id": "Q37730",
+   "species": "dog",
+   "nameEn": "Azores Cattle Dog",
+   "nameZhHans": "亚述尔群岛牧牛犬"
+  },
+  {
+   "id": "Q37585",
+   "species": "dog",
+   "nameEn": "Barbet",
+   "nameZhHans": "巴贝犬"
+  },
+  {
+   "id": "Q37871",
+   "species": "dog",
+   "nameEn": "Basenji",
+   "nameZhHans": "巴辛吉犬",
+   "medianLifespanYears": 12.1
+  },
+  {
+   "id": "Q37716",
+   "species": "dog",
+   "nameEn": "Basset hound",
+   "nameZhHans": "巴吉度猎犬",
+   "medianLifespanYears": 12.5
+  },
+  {
+   "id": "Q21102",
+   "species": "dog",
+   "nameEn": "Beagle",
+   "nameZhHans": "米格鲁猎兔犬",
+   "medianLifespanYears": 12.5
+  },
+  {
+   "id": "Q37619",
+   "species": "dog",
+   "nameEn": "Bearded Collie",
+   "nameZhHans": "古代长须牧羊犬",
+   "medianLifespanYears": 13.9
+  },
+  {
+   "id": "Q37720",
+   "species": "dog",
+   "nameEn": "Beauceron",
+   "nameZhHans": "博斯牧羊犬"
+  },
+  {
+   "id": "Q37582",
+   "species": "dog",
+   "nameEn": "Bedlington Terrier",
+   "nameZhHans": "贝林登梗",
+   "medianLifespanYears": 13.7
+  },
+  {
+   "id": "Q38494",
+   "species": "dog",
+   "nameEn": "Belgian Malinois",
+   "nameZhHans": "比利时玛连莱犬",
+   "medianLifespanYears": 12.0
+  },
+  {
+   "id": "Q37624",
+   "species": "dog",
+   "nameEn": "Belgian Shepherd",
+   "nameZhHans": "比利时特弗伦犬"
+  },
+  {
+   "id": "Q38238",
+   "species": "dog",
+   "nameEn": "Bergamasco Shepherd",
+   "nameZhHans": "贝加马斯科牧羊犬"
+  },
+  {
+   "id": "Q37608",
+   "species": "dog",
+   "nameEn": "Bernese Mountain Dog",
+   "nameZhHans": "伯恩山犬",
+   "medianLifespanYears": 10.1
+  },
+  {
+   "id": "Q37600",
+   "species": "dog",
+   "nameEn": "Bichon Frisé",
+   "nameZhHans": "比熊犬",
+   "medianLifespanYears": 12.5
+  },
+  {
+   "id": "Q37575",
+   "species": "dog",
+   "nameEn": "Biewer Terrier",
+   "nameZhHans": "比沃尔㹴犬"
+  },
+  {
+   "id": "Q37537",
+   "species": "dog",
+   "nameEn": "Black and Tan Coonhound",
+   "nameZhHans": "黑褐猎浣熊犬"
+  },
+  {
+   "id": "Q38556",
+   "species": "dog",
+   "nameEn": "Black Mouth Cur",
+   "nameZhHans": "黑口柯犬"
+  },
+  {
+   "id": "Q38634",
+   "species": "dog",
+   "nameEn": "Black Russian Terrier",
+   "nameZhHans": "俄罗斯黑爹利",
+   "medianLifespanYears": 10.9
+  },
+  {
+   "id": "Q21098",
+   "species": "dog",
+   "nameEn": "Bloodhound",
+   "nameZhHans": "血𤟥",
+   "medianLifespanYears": 9.3
+  },
+  {
+   "id": "Q37579",
+   "species": "dog",
+   "nameEn": "Blue Lacy",
+   "nameZhHans": "蓝雷西犬"
+  },
+  {
+   "id": "Q37798",
+   "species": "dog",
+   "nameEn": "Blue Picardy Spaniel",
+   "nameZhHans": "蓝色匹卡迪档猎犬"
+  },
+  {
+   "id": "Q37566",
+   "species": "dog",
+   "nameEn": "Bolognese",
+   "nameZhHans": "博洛尼亚比熊犬",
+   "medianLifespanYears": 14.9
+  },
+  {
+   "id": "Q37710",
+   "species": "dog",
+   "nameEn": "Border collie",
+   "nameZhHans": "边境牧羊犬",
+   "medianLifespanYears": 13.1
+  },
+  {
+   "id": "Q37558",
+   "species": "dog",
+   "nameEn": "Border Terrier",
+   "nameZhHans": "边境㹴",
+   "medianLifespanYears": 14.2
+  },
+  {
+   "id": "Q37866",
+   "species": "dog",
+   "nameEn": "Borzoi",
+   "nameZhHans": "苏俄牧羊犬",
+   "medianLifespanYears": 12.0
+  },
+  {
+   "id": "Q37550",
+   "species": "dog",
+   "nameEn": "Boston Terrier",
+   "nameZhHans": "波士顿㹴",
+   "medianLifespanYears": 11.8
+  },
+  {
+   "id": "Q37741",
+   "species": "dog",
+   "nameEn": "Bouvier des Ardennes",
+   "nameZhHans": "阿登牧牛犬"
+  },
+  {
+   "id": "Q37896",
+   "species": "dog",
+   "nameEn": "Bouvier des Flandres",
+   "nameZhHans": "法兰德斯牧牛犬",
+   "medianLifespanYears": 11.3
+  },
+  {
+   "id": "Q38496",
+   "species": "dog",
+   "nameEn": "Boxer",
+   "nameZhHans": "拳师犬",
+   "medianLifespanYears": 11.3
+  },
+  {
+   "id": "Q38255",
+   "species": "dog",
+   "nameEn": "Bracco Italiano",
+   "nameZhHans": "义大利布拉科犬",
+   "medianLifespanYears": 13.8
+  },
+  {
+   "id": "Q38621",
+   "species": "dog",
+   "nameEn": "Brazilian Terrier",
+   "nameZhHans": "巴西㹴"
+  },
+  {
+   "id": "Q37821",
+   "species": "dog",
+   "nameEn": "Briard",
+   "nameZhHans": "伯瑞犬",
+   "medianLifespanYears": 12.6
+  },
+  {
+   "id": "Q38156",
+   "species": "dog",
+   "nameEn": "Brittany",
+   "nameZhHans": "布列塔尼猎犬",
+   "medianLifespanYears": 11.1
+  },
+  {
+   "id": "Q37737",
+   "species": "dog",
+   "nameEn": "Broholmer",
+   "nameZhHans": "丹麦布罗荷马獒"
+  },
+  {
+   "id": "Q1106478",
+   "species": "dog",
+   "nameEn": "Bull Arab",
+   "nameZhHans": "牛阿拉伯犬"
+  },
+  {
+   "id": "Q38322",
+   "species": "dog",
+   "nameEn": "Bull Terrier",
+   "nameZhHans": "牛头㹴",
+   "medianLifespanYears": 12.0
+  },
+  {
+   "id": "Q38383",
+   "species": "dog",
+   "nameEn": "Bulldog",
+   "nameZhHans": "斗牛犬",
+   "medianLifespanYears": 9.8
+  },
+  {
+   "id": "Q38080",
+   "species": "dog",
+   "nameEn": "Bullmastiff",
+   "nameZhHans": "斗牛獒",
+   "medianLifespanYears": 10.2
+  },
+  {
+   "id": "Q3343819",
+   "species": "dog",
+   "nameEn": "Buryat-Mongolian Wolfhound",
+   "nameZhHans": "蒙古獒"
+  },
+  {
+   "id": "Q113640408",
+   "species": "dog",
+   "nameEn": "Bắc Hà dog",
+   "nameZhHans": "北河犬"
+  },
+  {
+   "id": "Q44116",
+   "species": "dog",
+   "nameEn": "Ca de Conills",
+   "nameZhHans": "梅诺卡猎兔犬"
+  },
+  {
+   "id": "Q37888",
+   "species": "dog",
+   "nameEn": "Cairn Terrier",
+   "nameZhHans": "凯安梗",
+   "medianLifespanYears": 14.0
+  },
+  {
+   "id": "Q38602",
+   "species": "dog",
+   "nameEn": "Canaan Dog",
+   "nameZhHans": "迦南犬",
+   "medianLifespanYears": 12.0
+  },
+  {
+   "id": "Q29040",
+   "species": "dog",
+   "nameEn": "Canadian Eskimo Dog",
+   "nameZhHans": "加拿大爱斯基摩犬"
+  },
+  {
+   "id": "Q29047",
+   "species": "dog",
+   "nameEn": "Cantabrian Water Dog",
+   "nameZhHans": "坎塔布里亚水犬"
+  },
+  {
+   "id": "Q29072",
+   "species": "dog",
+   "nameEn": "Cardigan Welsh Corgi",
+   "nameZhHans": "卡狄根·威尔斯·柯基犬",
+   "medianLifespanYears": 13.1
+  },
+  {
+   "id": "Q37721",
+   "species": "dog",
+   "nameEn": "Carolina Dog",
+   "nameZhHans": "卡罗莱纳犬"
+  },
+  {
+   "id": "Q11294205",
+   "species": "dog",
+   "nameEn": "Catahoula Leopard Dog",
+   "nameZhHans": "卡塔胡拉豹犬"
+  },
+  {
+   "id": "Q38576",
+   "species": "dog",
+   "nameEn": "Caucasian Shepherd Dog",
+   "nameZhHans": "高加索犬",
+   "medianLifespanYears": 5.4
+  },
+  {
+   "id": "Q38072",
+   "species": "dog",
+   "nameEn": "Cavalier King Charles Spaniel",
+   "nameZhHans": "查理士王小猎犬",
+   "medianLifespanYears": 11.8
+  },
+  {
+   "id": "Q38570",
+   "species": "dog",
+   "nameEn": "Central Asian Shepherd Dog",
+   "nameZhHans": "中亚牧羊犬"
+  },
+  {
+   "id": "Q29084",
+   "species": "dog",
+   "nameEn": "Chesapeake Bay Retriever",
+   "nameZhHans": "乞沙比克猎犬",
+   "medianLifespanYears": 11.6
+  },
+  {
+   "id": "Q38468",
+   "species": "dog",
+   "nameEn": "Chien Français Blanc et Noir",
+   "nameZhHans": "法国黑白猎犬"
+  },
+  {
+   "id": "Q653",
+   "species": "dog",
+   "nameEn": "Chihuahua",
+   "nameZhHans": "吉娃娃",
+   "medianLifespanYears": 11.8
+  },
+  {
+   "id": "Q37673",
+   "species": "dog",
+   "nameEn": "Chinese Chongqing Dog",
+   "nameZhHans": "川东猎犬"
+  },
+  {
+   "id": "Q37892",
+   "species": "dog",
+   "nameEn": "Chinese Crested Dog",
+   "nameZhHans": "中国冠毛犬",
+   "medianLifespanYears": 13.4
+  },
+  {
+   "id": "Q37722",
+   "species": "dog",
+   "nameEn": "Chinook",
+   "nameZhHans": "奇努克犬"
+  },
+  {
+   "id": "Q37678",
+   "species": "dog",
+   "nameEn": "Chortai",
+   "nameZhHans": "霍尔泰猎犬"
+  },
+  {
+   "id": "Q29013",
+   "species": "dog",
+   "nameEn": "Chow Chow",
+   "nameZhHans": "松狮犬",
+   "medianLifespanYears": 12.1
+  },
+  {
+   "id": "Q38440",
+   "species": "dog",
+   "nameEn": "Chukotka sled dog",
+   "nameZhHans": "楚科奇雪橇犬"
+  },
+  {
+   "id": "Q38262",
+   "species": "dog",
+   "nameEn": "Cirneco dell'Etna",
+   "nameZhHans": "埃特纳猎兔犬"
+  },
+  {
+   "id": "Q37851",
+   "species": "dog",
+   "nameEn": "Clumber Spaniel",
+   "nameZhHans": "西班牙小猎犬",
+   "medianLifespanYears": 12.3
+  },
+  {
+   "id": "Q37764",
+   "species": "dog",
+   "nameEn": "Continental bulldog",
+   "nameZhHans": "大陆斗牛犬"
+  },
+  {
+   "id": "Q38074",
+   "species": "dog",
+   "nameEn": "Cretan Hound",
+   "nameZhHans": "克里特猎犬"
+  },
+  {
+   "id": "Q38375",
+   "species": "dog",
+   "nameEn": "Curly Coated Retriever",
+   "nameZhHans": "卷毛寻回犬",
+   "medianLifespanYears": 12.2
+  },
+  {
+   "id": "Q38651",
+   "species": "dog",
+   "nameEn": "Czechoslovakian Wolfdog",
+   "nameZhHans": "捷克狼犬"
+  },
+  {
+   "id": "Q29099",
+   "species": "dog",
+   "nameEn": "Dachshund",
+   "nameZhHans": "腊肠犬",
+   "medianLifespanYears": 13.2
+  },
+  {
+   "id": "Q17504",
+   "species": "dog",
+   "nameEn": "Dalmatian",
+   "nameZhHans": "大麦町",
+   "medianLifespanYears": 13.2
+  },
+  {
+   "id": "Q38336",
+   "species": "dog",
+   "nameEn": "Dandie Dinmont Terrier",
+   "nameZhHans": "短脚狄文挭",
+   "medianLifespanYears": 12.8
+  },
+  {
+   "id": "Q1779696",
+   "species": "dog",
+   "nameEn": "Danish Spitz",
+   "nameZhHans": "丹麦尖嘴犬"
+  },
+  {
+   "id": "Q29127",
+   "species": "dog",
+   "nameEn": "Danish Swedish Farmdog",
+   "nameZhHans": "丹麦–瑞典农场犬"
+  },
+  {
+   "id": "Q123367149",
+   "species": "dog",
+   "nameEn": "Dikkulak",
+   "nameZhHans": "迪库拉克犬"
+  },
+  {
+   "id": "Q38358",
+   "species": "dog",
+   "nameEn": "Dobermann",
+   "nameZhHans": "杜宾犬",
+   "medianLifespanYears": 11.2
+  },
+  {
+   "id": "Q37909",
+   "species": "dog",
+   "nameEn": "Dogo Argentino",
+   "nameZhHans": "阿根廷杜告犬"
+  },
+  {
+   "id": "Q1780869",
+   "species": "dog",
+   "nameEn": "Dogue Brasileiro",
+   "nameZhHans": "巴西杜哥犬"
+  },
+  {
+   "id": "Q12593214",
+   "species": "dog",
+   "nameEn": "Dong-gyeong",
+   "nameZhHans": "东庆犬"
+  },
+  {
+   "id": "Q37969",
+   "species": "dog",
+   "nameEn": "Dutch Smoushond",
+   "nameZhHans": "荷兰斯毛斯犬"
+  },
+  {
+   "id": "Q38416",
+   "species": "dog",
+   "nameEn": "East Siberian Laika",
+   "nameZhHans": "东西伯利亚莱卡犬"
+  },
+  {
+   "id": "Q38504",
+   "species": "dog",
+   "nameEn": "East-European Shepherd",
+   "nameZhHans": "东欧牧羊犬"
+  },
+  {
+   "id": "Q38533",
+   "species": "dog",
+   "nameEn": "English Cocker Spaniel",
+   "nameZhHans": "英国可卡犬",
+   "medianLifespanYears": 13.3
+  },
+  {
+   "id": "Q37789",
+   "species": "dog",
+   "nameEn": "English Foxhound",
+   "nameZhHans": "英国猎狐犬"
+  },
+  {
+   "id": "Q38418",
+   "species": "dog",
+   "nameEn": "English Mastiff",
+   "nameZhHans": "英国獒犬",
+   "medianLifespanYears": 9.0
+  },
+  {
+   "id": "Q769804",
+   "species": "dog",
+   "nameEn": "English Pointer",
+   "nameZhHans": "英国指示犬"
+  },
+  {
+   "id": "Q38309",
+   "species": "dog",
+   "nameEn": "English Setter",
+   "nameZhHans": "英国长毛猎犬",
+   "medianLifespanYears": 13.1
+  },
+  {
+   "id": "Q37830",
+   "species": "dog",
+   "nameEn": "English Shepherd",
+   "nameZhHans": "英国牧羊犬"
+  },
+  {
+   "id": "Q29022",
+   "species": "dog",
+   "nameEn": "English Springer Spaniel",
+   "nameZhHans": "史宾格犬",
+   "medianLifespanYears": 13.5
+  },
+  {
+   "id": "Q37782",
+   "species": "dog",
+   "nameEn": "English Toy Terrier",
+   "nameZhHans": "英国玩具㹴"
+  },
+  {
+   "id": "Q37986",
+   "species": "dog",
+   "nameEn": "Entlebucher Mountain Dog",
+   "nameZhHans": "恩特布山犬"
+  },
+  {
+   "id": "Q38096",
+   "species": "dog",
+   "nameEn": "Estrela Mountain Dog",
+   "nameZhHans": "埃什特雷拉山犬"
+  },
+  {
+   "id": "Q29177",
+   "species": "dog",
+   "nameEn": "Field Spaniel",
+   "nameZhHans": "田野猎犬",
+   "medianLifespanYears": 13.1
+  },
+  {
+   "id": "Q37808",
+   "species": "dog",
+   "nameEn": "Fila Brasileiro",
+   "nameZhHans": "非拉犬"
+  },
+  {
+   "id": "Q29188",
+   "species": "dog",
+   "nameEn": "Finnish Lapphund",
+   "nameZhHans": "芬兰拉普犬",
+   "medianLifespanYears": 13.8
+  },
+  {
+   "id": "Q29195",
+   "species": "dog",
+   "nameEn": "Finnish Spitz",
+   "nameZhHans": "芬兰狐狸犬"
+  },
+  {
+   "id": "Q29200",
+   "species": "dog",
+   "nameEn": "Flat-Coated Retriever",
+   "nameZhHans": "平滑毛寻回犬",
+   "medianLifespanYears": 11.7
+  },
+  {
+   "id": "Q29212",
+   "species": "dog",
+   "nameEn": "Formosan Mountain Dog",
+   "nameZhHans": "台湾犬"
+  },
+  {
+   "id": "Q29149",
+   "species": "dog",
+   "nameEn": "French Bulldog",
+   "nameZhHans": "法国斗牛犬",
+   "medianLifespanYears": 9.8
+  },
+  {
+   "id": "Q29160",
+   "species": "dog",
+   "nameEn": "French Spaniel",
+   "nameZhHans": "法国獚"
+  },
+  {
+   "id": "Q123807528",
+   "species": "dog",
+   "nameEn": "Fu Quan",
+   "nameZhHans": "福犬"
+  },
+  {
+   "id": "Q37920",
+   "species": "dog",
+   "nameEn": "Galgo Español",
+   "nameZhHans": "西班牙灵缇"
+  },
+  {
+   "id": "Q37997",
+   "species": "dog",
+   "nameEn": "Gascon Saintongeois",
+   "nameZhHans": "桑通日加斯科涅犬"
+  },
+  {
+   "id": "Q37793",
+   "species": "dog",
+   "nameEn": "German Pinscher",
+   "nameZhHans": "德国平雪犬"
+  },
+  {
+   "id": "Q38280",
+   "species": "dog",
+   "nameEn": "German Shepherd",
+   "nameZhHans": "德国牧羊犬",
+   "medianLifespanYears": 11.3
+  },
+  {
+   "id": "Q38084",
+   "species": "dog",
+   "nameEn": "German Shorthaired Pointer",
+   "nameZhHans": "德国短毛指示犬",
+   "medianLifespanYears": 13.4
+  },
+  {
+   "id": "Q38655",
+   "species": "dog",
+   "nameEn": "German Spitz",
+   "nameZhHans": "德国施皮茨"
+  },
+  {
+   "id": "Q37811",
+   "species": "dog",
+   "nameEn": "German Wirehaired Pointer",
+   "nameZhHans": "德国硬毛指示猎犬",
+   "medianLifespanYears": 13.0
+  },
+  {
+   "id": "Q38688",
+   "species": "dog",
+   "nameEn": "Giant Schnauzer",
+   "nameZhHans": "巨型雪纳瑞犬",
+   "medianLifespanYears": 12.1
+  },
+  {
+   "id": "Q38189",
+   "species": "dog",
+   "nameEn": "Glen of Imaal Terrier",
+   "nameZhHans": "峡谷梗",
+   "medianLifespanYears": 12.1
+  },
+  {
+   "id": "Q38686",
+   "species": "dog",
+   "nameEn": "Golden Retriever",
+   "nameZhHans": "金毛寻回犬",
+   "medianLifespanYears": 13.2
+  },
+  {
+   "id": "Q38301",
+   "species": "dog",
+   "nameEn": "Gordon Setter",
+   "nameZhHans": "哥顿塞特犬",
+   "medianLifespanYears": 12.4
+  },
+  {
+   "id": "Q38206",
+   "species": "dog",
+   "nameEn": "Gos Rater Valencià",
+   "nameZhHans": "瓦伦西亚捕鼠㹴"
+  },
+  {
+   "id": "Q5414",
+   "species": "dog",
+   "nameEn": "Great Dane",
+   "nameZhHans": "大丹犬",
+   "medianLifespanYears": 10.6
+  },
+  {
+   "id": "Q37769",
+   "species": "dog",
+   "nameEn": "Great Gascony Blue",
+   "nameZhHans": "加斯科涅大蓝犬"
+  },
+  {
+   "id": "Q38121",
+   "species": "dog",
+   "nameEn": "Greater Swiss Mountain Dog",
+   "nameZhHans": "大瑞士山犬"
+  },
+  {
+   "id": "Q38233",
+   "species": "dog",
+   "nameEn": "Greek Harehound",
+   "nameZhHans": "希腊猎犬"
+  },
+  {
+   "id": "Q38515",
+   "species": "dog",
+   "nameEn": "Greenland Dog",
+   "nameZhHans": "格陵兰犬"
+  },
+  {
+   "id": "Q38571",
+   "species": "dog",
+   "nameEn": "Greyhound",
+   "nameZhHans": "灵𤟥",
+   "medianLifespanYears": 11.5
+  },
+  {
+   "id": "Q11701407",
+   "species": "dog",
+   "nameEn": "Greyster",
+   "nameZhHans": "格雷斯特犬"
+  },
+  {
+   "id": "Q38889",
+   "species": "dog",
+   "nameEn": "Griffon Bruxellois",
+   "nameZhHans": "布鲁塞尔格林芬犬",
+   "medianLifespanYears": 13.3
+  },
+  {
+   "id": "Q38399",
+   "species": "dog",
+   "nameEn": "Groenendael",
+   "nameZhHans": "比利时牧羊犬"
+  },
+  {
+   "id": "Q38442",
+   "species": "dog",
+   "nameEn": "Guatemalan Dogo",
+   "nameZhHans": "瓜地马拉杜告犬"
+  },
+  {
+   "id": "Q38449",
+   "species": "dog",
+   "nameEn": "Havanese",
+   "nameZhHans": "哈威那犬",
+   "medianLifespanYears": 14.5
+  },
+  {
+   "id": "Q38938",
+   "species": "dog",
+   "nameEn": "Himalayan Sheepdog",
+   "nameZhHans": "喜马拉雅牧羊犬"
+  },
+  {
+   "id": "Q113714849",
+   "species": "dog",
+   "nameEn": "Hmong bobtail dog",
+   "nameZhHans": "赫蒙族短尾犬"
+  },
+  {
+   "id": "Q23853",
+   "species": "dog",
+   "nameEn": "Hokkaido inu",
+   "nameZhHans": "北海道犬"
+  },
+  {
+   "id": "Q38710",
+   "species": "dog",
+   "nameEn": "Icelandic Sheepdog",
+   "nameZhHans": "冰岛牧羊犬"
+  },
+  {
+   "id": "Q38921",
+   "species": "dog",
+   "nameEn": "Indian Spitz",
+   "nameZhHans": "印度尖嘴犬"
+  },
+  {
+   "id": "Q38289",
+   "species": "dog",
+   "nameEn": "Irish Red and White Setter",
+   "nameZhHans": "爱尔兰红白塞特犬"
+  },
+  {
+   "id": "Q38761",
+   "species": "dog",
+   "nameEn": "Irish Setter",
+   "nameZhHans": "爱尔兰长毛猎犬",
+   "medianLifespanYears": 12.9
+  },
+  {
+   "id": "Q38644",
+   "species": "dog",
+   "nameEn": "Irish Terrier",
+   "nameZhHans": "爱尔兰㹴",
+   "medianLifespanYears": 13.5
+  },
+  {
+   "id": "Q38162",
+   "species": "dog",
+   "nameEn": "Irish Water Spaniel",
+   "nameZhHans": "爱尔兰水猎犬",
+   "medianLifespanYears": 10.8
+  },
+  {
+   "id": "Q38668",
+   "species": "dog",
+   "nameEn": "Irish wolfhound",
+   "nameZhHans": "爱尔兰猎狼犬",
+   "medianLifespanYears": 9.9
+  },
+  {
+   "id": "Q38503",
+   "species": "dog",
+   "nameEn": "Italian Greyhound",
+   "nameZhHans": "意大利灵缇犬",
+   "medianLifespanYears": 14.0
+  },
+  {
+   "id": "Q38287",
+   "species": "dog",
+   "nameEn": "Jack Russell Terrier",
+   "nameZhHans": "杰克罗素㹴",
+   "medianLifespanYears": 13.3
+  },
+  {
+   "id": "Q38146",
+   "species": "dog",
+   "nameEn": "Japanese Chin",
+   "nameZhHans": "日本狆",
+   "medianLifespanYears": 12.5
+  },
+  {
+   "id": "Q38126",
+   "species": "dog",
+   "nameEn": "Japanese Spitz",
+   "nameZhHans": "银狐犬",
+   "medianLifespanYears": 13.0
+  },
+  {
+   "id": "Q37976",
+   "species": "dog",
+   "nameEn": "Japanese Terrier",
+   "nameZhHans": "日本㹴"
+  },
+  {
+   "id": "Q492644",
+   "species": "dog",
+   "nameEn": "Jeju dog",
+   "nameZhHans": "济州犬"
+  },
+  {
+   "id": "Q38223",
+   "species": "dog",
+   "nameEn": "Kai Ken",
+   "nameZhHans": "甲斐犬"
+  },
+  {
+   "id": "Q118996448",
+   "species": "dog",
+   "nameEn": "Kamchatka Sled Dog",
+   "nameZhHans": "堪察加雪橇犬"
+  },
+  {
+   "id": "Q38508",
+   "species": "dog",
+   "nameEn": "Kangal Shepherd Dog",
+   "nameZhHans": "坎高犬"
+  },
+  {
+   "id": "Q38452",
+   "species": "dog",
+   "nameEn": "Karakachan Dog",
+   "nameZhHans": "保加利亚牧羊犬"
+  },
+  {
+   "id": "Q37950",
+   "species": "dog",
+   "nameEn": "Karelian Bear Dog",
+   "nameZhHans": "卡累利阿熊犬"
+  },
+  {
+   "id": "Q2642504",
+   "species": "dog",
+   "nameEn": "Karelo-Finnish Laika",
+   "nameZhHans": "卡累利阿-芬兰莱卡犬"
+  },
+  {
+   "id": "Q38843",
+   "species": "dog",
+   "nameEn": "Keeshond",
+   "nameZhHans": "荷兰卷尾狮毛狗",
+   "medianLifespanYears": 12.3
+  },
+  {
+   "id": "Q38025",
+   "species": "dog",
+   "nameEn": "Kerry Blue Terrier",
+   "nameZhHans": "凯利蓝㹴",
+   "medianLifespanYears": 12.4
+  },
+  {
+   "id": "Q38132",
+   "species": "dog",
+   "nameEn": "King Charles Spaniel",
+   "nameZhHans": "查理王小猎犬"
+  },
+  {
+   "id": "Q38899",
+   "species": "dog",
+   "nameEn": "King Shepherd",
+   "nameZhHans": "国王牧羊犬"
+  },
+  {
+   "id": "Q1742290",
+   "species": "dog",
+   "nameEn": "Kintamani",
+   "nameZhHans": "金塔马尼犬"
+  },
+  {
+   "id": "Q38342",
+   "species": "dog",
+   "nameEn": "Kishu",
+   "nameZhHans": "纪州犬"
+  },
+  {
+   "id": "Q38675",
+   "species": "dog",
+   "nameEn": "Komondor",
+   "nameZhHans": "可蒙犬"
+  },
+  {
+   "id": "Q38716",
+   "species": "dog",
+   "nameEn": "Kooikerhondje",
+   "nameZhHans": "科克尔犬"
+  },
+  {
+   "id": "Q29170",
+   "species": "dog",
+   "nameEn": "Korean Jindo Dog",
+   "nameZhHans": "珍岛犬"
+  },
+  {
+   "id": "Q38948",
+   "species": "dog",
+   "nameEn": "Kunming wolfdog",
+   "nameZhHans": "昆明犬"
+  },
+  {
+   "id": "Q38467",
+   "species": "dog",
+   "nameEn": "Kuvasz",
+   "nameZhHans": "库瓦兹犬"
+  },
+  {
+   "id": "Q38726",
+   "species": "dog",
+   "nameEn": "Labrador Retriever",
+   "nameZhHans": "拉布拉多犬",
+   "medianLifespanYears": 13.1
+  },
+  {
+   "id": "Q38910",
+   "species": "dog",
+   "nameEn": "Lagotto Romagnolo",
+   "nameZhHans": "拉戈托罗马阁挪露犬"
+  },
+  {
+   "id": "Q123030292",
+   "species": "dog",
+   "nameEn": "Laizhou Red Dog",
+   "nameZhHans": "莱州红犬"
+  },
+  {
+   "id": "Q38110",
+   "species": "dog",
+   "nameEn": "Lakeland Terrier",
+   "nameZhHans": "湖畔梗",
+   "medianLifespanYears": 14.2
+  },
+  {
+   "id": "Q38950",
+   "species": "dog",
+   "nameEn": "Landseer",
+   "nameZhHans": "兰西尔犬"
+  },
+  {
+   "id": "Q38362",
+   "species": "dog",
+   "nameEn": "Lapponian Herder",
+   "nameZhHans": "拉普兰牧犬"
+  },
+  {
+   "id": "Q38487",
+   "species": "dog",
+   "nameEn": "Leonberger",
+   "nameZhHans": "莱昂贝格犬",
+   "medianLifespanYears": 10.0
+  },
+  {
+   "id": "Q38352",
+   "species": "dog",
+   "nameEn": "Lhasa Apso",
+   "nameZhHans": "拉萨阿普索犬",
+   "medianLifespanYears": 14.0
+  },
+  {
+   "id": "Q111913522",
+   "species": "dog",
+   "nameEn": "Liangshan Dog",
+   "nameZhHans": "凉山犬"
+  },
+  {
+   "id": "Q38027",
+   "species": "dog",
+   "nameEn": "Löwchen",
+   "nameZhHans": "小狮子犬",
+   "medianLifespanYears": 13.9
+  },
+  {
+   "id": "Q37649",
+   "species": "dog",
+   "nameEn": "Majorca Shepherd Dog",
+   "nameZhHans": "皮罗·德·巴斯特·马罗奎因犬"
+  },
+  {
+   "id": "Q37659",
+   "species": "dog",
+   "nameEn": "Mallorcan ratter",
+   "nameZhHans": "马略卡捕鼠犬"
+  },
+  {
+   "id": "Q38751",
+   "species": "dog",
+   "nameEn": "Maltese",
+   "nameZhHans": "马尔济斯",
+   "medianLifespanYears": 13.1
+  },
+  {
+   "id": "Q38387",
+   "species": "dog",
+   "nameEn": "Manchester Terrier",
+   "nameZhHans": "曼彻斯特梗"
+  },
+  {
+   "id": "Q38103",
+   "species": "dog",
+   "nameEn": "Maneto",
+   "nameZhHans": "马内托犬"
+  },
+  {
+   "id": "Q6865130",
+   "species": "dog",
+   "nameEn": "Miniature American Shepherd",
+   "nameZhHans": "迷你美国牧羊犬"
+  },
+  {
+   "id": "Q37967",
+   "species": "dog",
+   "nameEn": "Miniature Bull Terrier",
+   "nameZhHans": "迷你牛头㹴",
+   "medianLifespanYears": 12.2
+  },
+  {
+   "id": "Q6865135",
+   "species": "dog",
+   "nameEn": "Miniature Fox Terrier",
+   "nameZhHans": "迷你狐狸㹴"
+  },
+  {
+   "id": "Q38990",
+   "species": "dog",
+   "nameEn": "Miniature Pinscher",
+   "nameZhHans": "迷你品犬",
+   "medianLifespanYears": 13.7
+  },
+  {
+   "id": "Q38999",
+   "species": "dog",
+   "nameEn": "Miniature Schnauzer",
+   "nameZhHans": "迷你雪纳瑞",
+   "medianLifespanYears": 13.3
+  },
+  {
+   "id": "Q124022669",
+   "species": "dog",
+   "nameEn": "Mojee",
+   "nameZhHans": "黑狼犬"
+  },
+  {
+   "id": "Q38945",
+   "species": "dog",
+   "nameEn": "Mongrel",
+   "nameZhHans": "混种狗"
+  },
+  {
+   "id": "Q38892",
+   "species": "dog",
+   "nameEn": "Mountain Cur",
+   "nameZhHans": "山地柯犬"
+  },
+  {
+   "id": "Q20735288",
+   "species": "dog",
+   "nameEn": "Murcian Ratter",
+   "nameZhHans": "穆尔西亚捕鼠犬"
+  },
+  {
+   "id": "Q39045",
+   "species": "dog",
+   "nameEn": "Murray River Curly Coated Retriever",
+   "nameZhHans": "墨累河寻回犬"
+  },
+  {
+   "id": "Q38529",
+   "species": "dog",
+   "nameEn": "Neapolitan Mastiff",
+   "nameZhHans": "拿波里獒犬",
+   "medianLifespanYears": 9.3
+  },
+  {
+   "id": "Q3438758",
+   "species": "dog",
+   "nameEn": "Nenets Herding Laika",
+   "nameZhHans": "涅涅茨驯鹿莱卡犬"
+  },
+  {
+   "id": "Q38706",
+   "species": "dog",
+   "nameEn": "Newfoundland dog",
+   "nameZhHans": "纽芬兰犬",
+   "medianLifespanYears": 11.0
+  },
+  {
+   "id": "Q38940",
+   "species": "dog",
+   "nameEn": "Norfolk Terrier",
+   "nameZhHans": "诺福克梗",
+   "medianLifespanYears": 13.5
+  },
+  {
+   "id": "Q38925",
+   "species": "dog",
+   "nameEn": "Norrbottenspets",
+   "nameZhHans": "北博滕尖嘴犬"
+  },
+  {
+   "id": "Q38803",
+   "species": "dog",
+   "nameEn": "Norwegian Elkhound",
+   "nameZhHans": "挪威猎鹿犬",
+   "medianLifespanYears": 12.9
+  },
+  {
+   "id": "Q38934",
+   "species": "dog",
+   "nameEn": "Norwich Terrier",
+   "nameZhHans": "诺里奇梗",
+   "medianLifespanYears": 14.0
+  },
+  {
+   "id": "Q38824",
+   "species": "dog",
+   "nameEn": "Nova Scotia Duck Tolling Retriever",
+   "nameZhHans": "新斯科舍诱鸭寻回犬",
+   "medianLifespanYears": 13.2
+  },
+  {
+   "id": "Q1135818",
+   "species": "dog",
+   "nameEn": "Nureongi",
+   "nameZhHans": "高丽黄狐狸犬"
+  },
+  {
+   "id": "Q37494",
+   "species": "dog",
+   "nameEn": "Old Danish Pointer",
+   "nameZhHans": "古丹麦指示犬"
+  },
+  {
+   "id": "Q37704",
+   "species": "dog",
+   "nameEn": "Old English sheepdog",
+   "nameZhHans": "英国古代牧羊犬",
+   "medianLifespanYears": 12.1
+  },
+  {
+   "id": "Q38168",
+   "species": "dog",
+   "nameEn": "Olde English Bulldogge",
+   "nameZhHans": "复刻版英国斗牛犬"
+  },
+  {
+   "id": "Q38922",
+   "species": "dog",
+   "nameEn": "Otterhound",
+   "nameZhHans": "奥达猎犬"
+  },
+  {
+   "id": "Q38115",
+   "species": "dog",
+   "nameEn": "Papillon",
+   "nameZhHans": "蝴蝶犬",
+   "medianLifespanYears": 14.5
+  },
+  {
+   "id": "Q38880",
+   "species": "dog",
+   "nameEn": "Parson Russell Terrier",
+   "nameZhHans": "帕森罗素㹴",
+   "medianLifespanYears": 13.8
+  },
+  {
+   "id": "Q9053651",
+   "species": "dog",
+   "nameEn": "Patagonian Sheepdog",
+   "nameZhHans": "巴塔哥尼亚牧羊犬"
+  },
+  {
+   "id": "Q38959",
+   "species": "dog",
+   "nameEn": "Pekingese",
+   "nameZhHans": "狮子狗",
+   "medianLifespanYears": 13.3
+  },
+  {
+   "id": "Q38783",
+   "species": "dog",
+   "nameEn": "Pembroke Welsh Corgi",
+   "nameZhHans": "潘布鲁克威尔斯柯基犬",
+   "medianLifespanYears": 13.2
+  },
+  {
+   "id": "Q38874",
+   "species": "dog",
+   "nameEn": "Peruvian Hairless Dog",
+   "nameZhHans": "秘鲁无毛犬"
+  },
+  {
+   "id": "Q39080",
+   "species": "dog",
+   "nameEn": "Petit Basset Griffon Vendéen",
+   "nameZhHans": "迷你贝吉格里芬凡丁犬",
+   "medianLifespanYears": 13.7
+  },
+  {
+   "id": "Q39254",
+   "species": "dog",
+   "nameEn": "Phalène",
+   "nameZhHans": "垂耳蝴蝶犬"
+  },
+  {
+   "id": "Q38808",
+   "species": "dog",
+   "nameEn": "Pharaoh Hound",
+   "nameZhHans": "法老王猎犬",
+   "medianLifespanYears": 10.0
+  },
+  {
+   "id": "Q39116",
+   "species": "dog",
+   "nameEn": "Phu Quoc ridgeback dog",
+   "nameZhHans": "富国狗"
+  },
+  {
+   "id": "Q37635",
+   "species": "dog",
+   "nameEn": "Picardy Shepherd",
+   "nameZhHans": "伯格·德·皮卡第犬"
+  },
+  {
+   "id": "Q38932",
+   "species": "dog",
+   "nameEn": "Podenco Canario",
+   "nameZhHans": "加那利波登科犬"
+  },
+  {
+   "id": "Q37755",
+   "species": "dog",
+   "nameEn": "Podenco Ibicenco",
+   "nameZhHans": "依比沙猎犬"
+  },
+  {
+   "id": "Q38836",
+   "species": "dog",
+   "nameEn": "Polish Lowland Sheepdog",
+   "nameZhHans": "波兰低地牧羊犬",
+   "medianLifespanYears": 13.2
+  },
+  {
+   "id": "Q39579",
+   "species": "dog",
+   "nameEn": "Pomeranian",
+   "nameZhHans": "博美犬",
+   "medianLifespanYears": 12.2
+  },
+  {
+   "id": "Q37844",
+   "species": "dog",
+   "nameEn": "Pont-Audemer Spaniel",
+   "nameZhHans": "蓬托德梅尔猎犬"
+  },
+  {
+   "id": "Q38904",
+   "species": "dog",
+   "nameEn": "Poodle",
+   "nameZhHans": "贵妇犬",
+   "medianLifespanYears": 14.0
+  },
+  {
+   "id": "Q39083",
+   "species": "dog",
+   "nameEn": "Porcelaine",
+   "nameZhHans": "瓷器犬"
+  },
+  {
+   "id": "Q38099",
+   "species": "dog",
+   "nameEn": "Portuguese Cattle Dog",
+   "nameZhHans": "卡斯特罗拉博雷罗犬"
+  },
+  {
+   "id": "Q39063",
+   "species": "dog",
+   "nameEn": "Portuguese Podengo",
+   "nameZhHans": "葡萄牙波登科犬"
+  },
+  {
+   "id": "Q38165",
+   "species": "dog",
+   "nameEn": "Portuguese Pointer",
+   "nameZhHans": "葡萄牙指示犬"
+  },
+  {
+   "id": "Q38559",
+   "species": "dog",
+   "nameEn": "Portuguese water dog",
+   "nameZhHans": "葡萄牙水犬",
+   "medianLifespanYears": 13.0
+  },
+  {
+   "id": "Q37750",
+   "species": "dog",
+   "nameEn": "Presa Canario",
+   "nameZhHans": "加那利獒犬",
+   "medianLifespanYears": 7.7
+  },
+  {
+   "id": "Q38698",
+   "species": "dog",
+   "nameEn": "Pug",
+   "nameZhHans": "巴哥犬",
+   "medianLifespanYears": 11.6
+  },
+  {
+   "id": "Q38864",
+   "species": "dog",
+   "nameEn": "Puli",
+   "nameZhHans": "波利犬",
+   "medianLifespanYears": 13.3
+  },
+  {
+   "id": "Q38919",
+   "species": "dog",
+   "nameEn": "Pumi",
+   "nameZhHans": "波密犬"
+  },
+  {
+   "id": "Q29174",
+   "species": "dog",
+   "nameEn": "Pungsan",
+   "nameZhHans": "丰山狗"
+  },
+  {
+   "id": "Q37803",
+   "species": "dog",
+   "nameEn": "Pyrenean Mountain Dog",
+   "nameZhHans": "大白熊犬",
+   "medianLifespanYears": 10.9
+  },
+  {
+   "id": "Q37786",
+   "species": "dog",
+   "nameEn": "Pyrenean Shepherd",
+   "nameZhHans": "比利牛斯山牧羊犬"
+  },
+  {
+   "id": "Q39073",
+   "species": "dog",
+   "nameEn": "Rafeiro do Alentejo",
+   "nameZhHans": "阿连特茹獒犬"
+  },
+  {
+   "id": "Q38179",
+   "species": "dog",
+   "nameEn": "Rampur Greyhound",
+   "nameZhHans": "拉姆普尔灵𤟥犬"
+  },
+  {
+   "id": "Q38431",
+   "species": "dog",
+   "nameEn": "Rat Terrier",
+   "nameZhHans": "捕鼠㹴"
+  },
+  {
+   "id": "Q37711",
+   "species": "dog",
+   "nameEn": "Ratonero Basco",
+   "nameZhHans": "比利亚努科捕鼠犬"
+  },
+  {
+   "id": "Q38209",
+   "species": "dog",
+   "nameEn": "Ratonero Bodeguero Andaluz COOPER",
+   "nameZhHans": "安达卢西亚㹴"
+  },
+  {
+   "id": "Q38820",
+   "species": "dog",
+   "nameEn": "Redbone Coonhound",
+   "nameZhHans": "红骨浣熊猎犬"
+  },
+  {
+   "id": "Q39026",
+   "species": "dog",
+   "nameEn": "Rhodesian Ridgeback",
+   "nameZhHans": "罗得西亚背脊犬",
+   "medianLifespanYears": 12.0
+  },
+  {
+   "id": "Q39093",
+   "species": "dog",
+   "nameEn": "Rottweiler",
+   "nameZhHans": "罗威纳",
+   "medianLifespanYears": 10.6
+  },
+  {
+   "id": "Q38263",
+   "species": "dog",
+   "nameEn": "Russkaya tsvetnaya bolonka",
+   "nameZhHans": "俄罗斯彩色波隆卡犬"
+  },
+  {
+   "id": "Q39176",
+   "species": "dog",
+   "nameEn": "Russkiy Toy",
+   "nameZhHans": "俄罗斯玩具犬"
+  },
+  {
+   "id": "Q39332",
+   "species": "dog",
+   "nameEn": "Russo-European Laika",
+   "nameZhHans": "俄欧拉伊卡犬"
+  },
+  {
+   "id": "Q5401146",
+   "species": "dog",
+   "nameEn": "Ryukyu Inu",
+   "nameZhHans": "琉球犬"
+  },
+  {
+   "id": "Q39108",
+   "species": "dog",
+   "nameEn": "Saluki",
+   "nameZhHans": "萨路基猎犬",
+   "medianLifespanYears": 13.3
+  },
+  {
+   "id": "Q39002",
+   "species": "dog",
+   "nameEn": "Samoyed",
+   "nameZhHans": "萨摩耶犬",
+   "medianLifespanYears": 13.1
+  },
+  {
+   "id": "Q39010",
+   "species": "dog",
+   "nameEn": "Schipperke",
+   "nameZhHans": "史其派克犬",
+   "medianLifespanYears": 14.2
+  },
+  {
+   "id": "Q39587",
+   "species": "dog",
+   "nameEn": "Scotch collie",
+   "nameZhHans": "苏格兰牧羊犬"
+  },
+  {
+   "id": "Q37929",
+   "species": "dog",
+   "nameEn": "Scottish Deerhound",
+   "nameZhHans": "苏格兰猎鹿犬",
+   "medianLifespanYears": 10.5
+  },
+  {
+   "id": "Q39035",
+   "species": "dog",
+   "nameEn": "Scottish Terrier",
+   "nameZhHans": "苏格兰梗",
+   "medianLifespanYears": 12.7
+  },
+  {
+   "id": "Q39068",
+   "species": "dog",
+   "nameEn": "Sealyham Terrier",
+   "nameZhHans": "西里汉梗",
+   "medianLifespanYears": 13.1
+  },
+  {
+   "id": "Q38972",
+   "species": "dog",
+   "nameEn": "Shar Pei",
+   "nameZhHans": "沙皮狗",
+   "medianLifespanYears": 10.6
+  },
+  {
+   "id": "Q39058",
+   "species": "dog",
+   "nameEn": "Shetland Sheepdog",
+   "nameZhHans": "喜乐蒂牧羊犬",
+   "medianLifespanYears": 13.4
+  },
+  {
+   "id": "Q39315",
+   "species": "dog",
+   "nameEn": "Shiba Inu",
+   "nameZhHans": "柴犬",
+   "medianLifespanYears": 14.6
+  },
+  {
+   "id": "Q39357",
+   "species": "dog",
+   "nameEn": "Shih Tzu",
+   "nameZhHans": "西施犬",
+   "medianLifespanYears": 12.8
+  },
+  {
+   "id": "Q39147",
+   "species": "dog",
+   "nameEn": "Shikoku Ken",
+   "nameZhHans": "四国犬"
+  },
+  {
+   "id": "Q39295",
+   "species": "dog",
+   "nameEn": "Siberian Husky",
+   "nameZhHans": "西伯利亚哈士奇",
+   "medianLifespanYears": 11.9
+  },
+  {
+   "id": "Q39207",
+   "species": "dog",
+   "nameEn": "Silken Windhound",
+   "nameZhHans": "丝绸猎犬"
+  },
+  {
+   "id": "Q39052",
+   "species": "dog",
+   "nameEn": "Skye Terrier",
+   "nameZhHans": "斯凯㹴",
+   "medianLifespanYears": 12.4
+  },
+  {
+   "id": "Q39210",
+   "species": "dog",
+   "nameEn": "Slovakian Rough-haired Pointer",
+   "nameZhHans": "斯洛伐克刚毛指示犬"
+  },
+  {
+   "id": "Q38787",
+   "species": "dog",
+   "nameEn": "Smooth Fox Terrier",
+   "nameZhHans": "短毛猎狐梗"
+  },
+  {
+   "id": "Q38047",
+   "species": "dog",
+   "nameEn": "Soft-coated Wheaten Terrier",
+   "nameZhHans": "爱尔兰软毛梗",
+   "medianLifespanYears": 13.7
+  },
+  {
+   "id": "Q39200",
+   "species": "dog",
+   "nameEn": "Spanish Water Dog",
+   "nameZhHans": "西班牙水猎犬",
+   "medianLifespanYears": 13.7
+  },
+  {
+   "id": "Q38090",
+   "species": "dog",
+   "nameEn": "St. Bernard",
+   "nameZhHans": "圣伯纳犬",
+   "medianLifespanYears": 9.3
+  },
+  {
+   "id": "Q39192",
+   "species": "dog",
+   "nameEn": "Stabijhoun",
+   "nameZhHans": "斯塔比嚎犬"
+  },
+  {
+   "id": "Q39285",
+   "species": "dog",
+   "nameEn": "Staffordshire Bull Terrier",
+   "nameZhHans": "斯塔福郡斗牛㹴",
+   "medianLifespanYears": 12.0
+  },
+  {
+   "id": "Q39605",
+   "species": "dog",
+   "nameEn": "Standard Schnauzer",
+   "nameZhHans": "标准型雪纳瑞",
+   "medianLifespanYears": 13.0
+  },
+  {
+   "id": "Q39139",
+   "species": "dog",
+   "nameEn": "Stephens Cur",
+   "nameZhHans": "史蒂芬斯柯犬"
+  },
+  {
+   "id": "Q39075",
+   "species": "dog",
+   "nameEn": "Swedish Vallhund",
+   "nameZhHans": "瑞典牧羊犬",
+   "medianLifespanYears": 14.0
+  },
+  {
+   "id": "Q37880",
+   "species": "dog",
+   "nameEn": "Thai Bangkaew Dog",
+   "nameZhHans": "泰国邦考犬"
+  },
+  {
+   "id": "Q16892010",
+   "species": "dog",
+   "nameEn": "Tibetan kyi apso",
+   "nameZhHans": "西藏奇阿普索犬"
+  },
+  {
+   "id": "Q39322",
+   "species": "dog",
+   "nameEn": "Tibetan Mastiff",
+   "nameZhHans": "藏獒",
+   "medianLifespanYears": 13.3
+  },
+  {
+   "id": "Q39181",
+   "species": "dog",
+   "nameEn": "Tibetan Spaniel",
+   "nameZhHans": "西藏猎犬",
+   "medianLifespanYears": 15.2
+  },
+  {
+   "id": "Q38796",
+   "species": "dog",
+   "nameEn": "Tibetan Terrier",
+   "nameZhHans": "西藏梗",
+   "medianLifespanYears": 13.8
+  },
+  {
+   "id": "Q38991",
+   "species": "dog",
+   "nameEn": "Tosa",
+   "nameZhHans": "土佐斗犬"
+  },
+  {
+   "id": "Q37510",
+   "species": "dog",
+   "nameEn": "Toy Fox Terrier",
+   "nameZhHans": "玩具狐狸㹴",
+   "medianLifespanYears": 12.9
+  },
+  {
+   "id": "Q39407",
+   "species": "dog",
+   "nameEn": "Toy Manchester Terrier",
+   "nameZhHans": "玩具曼彻斯特㹴",
+   "medianLifespanYears": 13.0
+  },
+  {
+   "id": "Q39148",
+   "species": "dog",
+   "nameEn": "Treeing Cur",
+   "nameZhHans": "树猎柯犬"
+  },
+  {
+   "id": "Q6924947",
+   "species": "dog",
+   "nameEn": "Treeing Feist",
+   "nameZhHans": "树猎费斯特犬"
+  },
+  {
+   "id": "Q38443",
+   "species": "dog",
+   "nameEn": "Treeing Tennessee Brindle",
+   "nameZhHans": "田纳西树猎虎斑犬"
+  },
+  {
+   "id": "Q10872404",
+   "species": "dog",
+   "nameEn": "Tugou",
+   "nameZhHans": "中华田园犬"
+  },
+  {
+   "id": "Q38819",
+   "species": "dog",
+   "nameEn": "Vizsla",
+   "nameZhHans": "维兹拉犬",
+   "medianLifespanYears": 13.5
+  },
+  {
+   "id": "Q38196",
+   "species": "dog",
+   "nameEn": "Volpino Italiano",
+   "nameZhHans": "义大利狐狸犬"
+  },
+  {
+   "id": "Q38965",
+   "species": "dog",
+   "nameEn": "Weimaraner",
+   "nameZhHans": "威玛猎犬",
+   "medianLifespanYears": 12.8
+  },
+  {
+   "id": "Q39278",
+   "species": "dog",
+   "nameEn": "Welsh Sheepdog",
+   "nameZhHans": "威尔斯牧羊犬"
+  },
+  {
+   "id": "Q39047",
+   "species": "dog",
+   "nameEn": "Welsh Springer Spaniel",
+   "nameZhHans": "威尔斯激飞猎犬",
+   "medianLifespanYears": 14.0
+  },
+  {
+   "id": "Q39041",
+   "species": "dog",
+   "nameEn": "Welsh Terrier",
+   "nameZhHans": "威尔斯㹴",
+   "medianLifespanYears": 13.8
+  },
+  {
+   "id": "Q17510",
+   "species": "dog",
+   "nameEn": "West Highland White Terrier",
+   "nameZhHans": "西高地白㹴",
+   "medianLifespanYears": 13.4
+  },
+  {
+   "id": "Q39095",
+   "species": "dog",
+   "nameEn": "Westphalian Dachsbracke",
+   "nameZhHans": "威斯特法伦达克斯布拉克犬"
+  },
+  {
+   "id": "Q20860",
+   "species": "dog",
+   "nameEn": "Wetterhoun",
+   "nameZhHans": "维特荷恩犬"
+  },
+  {
+   "id": "Q39122",
+   "species": "dog",
+   "nameEn": "Whippet",
+   "nameZhHans": "惠比特犬",
+   "medianLifespanYears": 13.4
+  },
+  {
+   "id": "Q11698316",
+   "species": "dog",
+   "nameEn": "White Shepherd Dog",
+   "nameZhHans": "白牧羊犬"
+  },
+  {
+   "id": "Q37934",
+   "species": "dog",
+   "nameEn": "White Swiss Shepherd",
+   "nameZhHans": "白色瑞士牧羊犬"
+  },
+  {
+   "id": "Q39491",
+   "species": "dog",
+   "nameEn": "Wire Fox Terrier",
+   "nameZhHans": "刚毛猎狐犬",
+   "medianLifespanYears": 13.5
+  },
+  {
+   "id": "Q38869",
+   "species": "dog",
+   "nameEn": "Wirehaired Pointing Griffon",
+   "nameZhHans": "刚毛指示格里芬犬"
+  },
+  {
+   "id": "Q39608",
+   "species": "dog",
+   "nameEn": "Wirehaired Vizsla",
+   "nameZhHans": "匈牙利刚毛维兹拉"
+  },
+  {
+   "id": "Q1000049",
+   "species": "dog",
+   "nameEn": "Xiasi Dog",
+   "nameZhHans": "下司犬"
+  },
+  {
+   "id": "Q10874713",
+   "species": "dog",
+   "nameEn": "Xigou",
+   "nameZhHans": "细犬"
+  },
+  {
+   "id": "Q38856",
+   "species": "dog",
+   "nameEn": "Xoloitzcuintle",
+   "nameZhHans": "墨西哥无毛犬"
+  },
+  {
+   "id": "Q38020",
+   "species": "dog",
+   "nameEn": "Yakutian Laika",
+   "nameZhHans": "雅库特莱卡犬"
+  },
+  {
+   "id": "Q39330",
+   "species": "dog",
+   "nameEn": "Yorkshire Terrier",
+   "nameZhHans": "约克夏㹴",
+   "medianLifespanYears": 13.3
+  },
+  {
+   "id": "Q39408",
+   "species": "dog",
+   "nameEn": "Yugoslavian Shepherd Dog",
+   "nameZhHans": "萨普兰尼那克犬"
+  },
+  {
+   "id": "Q6003137",
+   "species": "dog",
+   "nameEn": "Zerdava",
+   "nameZhHans": "泽尔达瓦犬"
+  }
+ ]
+}

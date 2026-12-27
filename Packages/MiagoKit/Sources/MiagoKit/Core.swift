@@ -32,6 +32,11 @@ public enum SizeClass: String, Codable, CaseIterable, Sendable {
     case giant
 }
 
+public enum CoatLength: String, Codable, CaseIterable, Sendable {
+    case short
+    case long
+}
+
 public enum LifeStage: String, Codable, CaseIterable, Sendable {
     case juvenile
     case youngAdult
@@ -50,6 +55,7 @@ public struct PetProfile: Codable, Hashable, Sendable {
     public var sizeClass: SizeClass?
     public var expectedLifespanYears: Double?
     public var breedIsVerified: Bool
+    public var coatLength: CoatLength?
 
     public init(
         species: Species,
@@ -61,7 +67,8 @@ public struct PetProfile: Codable, Hashable, Sendable {
         lifestyle: Lifestyle = .indoors,
         sizeClass: SizeClass? = nil,
         expectedLifespanYears: Double? = nil,
-        breedIsVerified: Bool = false
+        breedIsVerified: Bool = false,
+        coatLength: CoatLength? = nil
     ) {
         self.species = species
         self.sex = sex
@@ -73,6 +80,7 @@ public struct PetProfile: Codable, Hashable, Sendable {
         self.sizeClass = sizeClass
         self.expectedLifespanYears = expectedLifespanYears
         self.breedIsVerified = breedIsVerified
+        self.coatLength = coatLength
     }
 
     public func ageInDays(at date: Date, calendar: Calendar = .current) -> Int? {
