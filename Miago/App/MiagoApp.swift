@@ -38,6 +38,13 @@ struct MiagoApp: App {
         let result = Persistence.makeContainer(inMemory: options.inMemory, cloudSync: settings.iCloudSyncEnabled)
         self.options = options
         self.container = result.container
+        if let seed = options.seed {
+            let context = result.container.mainContext
+            let existing = (try? context.fetchCount(FetchDescriptor<Pet>())) ?? 0
+            if existing == 0 {
+                SampleData.seed(seed, into: context)
+            }
+        }
         _settings = State(initialValue: settings)
         _syncState = State(initialValue: result.syncState)
     }

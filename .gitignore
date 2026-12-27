@@ -113,3 +113,6 @@ scratch/
 # Breed model training data and intermediates
 Tools/BreedModel/.data/
 *.mlproj/
+
+# Local agent worktrees
+.worktrees/
