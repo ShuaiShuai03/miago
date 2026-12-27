@@ -56,6 +56,9 @@ struct MiagoApp: App {
                 .environment(\.syncState, syncState)
                 .preferredColorScheme(settings.appearance.colorScheme)
                 .tint(.mAccent)
+                #if DEBUG
+                .debugGeometryProbe()
+                #endif
         }
         .modelContainer(container)
     }

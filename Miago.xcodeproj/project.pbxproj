@@ -38,6 +38,7 @@
 		6A70AA89B99704081B901927 /* RecordsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = E923D1D0A70FCAE45C64E49B /* RecordsScreen.swift */; };
 		6A7D25AF9E2126DB9FFFF88E /* BreedIdentifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 856903858E3BB0228FBC5D32 /* BreedIdentifier.swift */; };
 		6CF437E3292C43AD7717AFC0 /* SettingsNotificationsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98BACC1E6CD5753107B13140 /* SettingsNotificationsScreen.swift */; };
+		744D775481189499F5AD9968 /* GeometrySweepUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A62223433E1E935E09E02C24 /* GeometrySweepUITests.swift */; };
 		79349016BD707FC376A7B9D5 /* ComfortCareScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E153078D423AF1D78C2A212 /* ComfortCareScreen.swift */; };
 		8194622797FDDA79179D7132 /* SeniorCheckInScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8818FB38463E2BDFE89242D /* SeniorCheckInScreen.swift */; };
 		861D1919EF808CD9A73864E7 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21D390EBAD2ABCD7A37A6BF2 /* AppSettings.swift */; };
@@ -76,6 +77,7 @@
 		F08003D6D562AD7B14379AAB /* Buttons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B8325456849965560A22051 /* Buttons.swift */; };
 		F432346A2853A68A673DB6C1 /* PetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F1F8AF8181198B291B1986B /* PetViews.swift */; };
 		F6DCDA85CA502831A0B327B1 /* MiagoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CBA777736090B7C6372B32D /* MiagoApp.swift */; };
+		F80B79C2483363A1F622F609 /* DebugGeometryProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = B53B8D8E55A314A03E0C476B /* DebugGeometryProbe.swift */; };
 		F87BB1798B22ABFFECFB4ADC /* PetProfileScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF5F02F5044C49AD9B76FE55 /* PetProfileScreen.swift */; };
 		FA869C0D041733A2CB0530C4 /* SymptomCheckScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEFC69348DBE431D366048E1 /* SymptomCheckScreen.swift */; };
 		FC909ECF6DF9711EC175D022 /* AddDocumentSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95CAFF3CFDD32F122490CC4B /* AddDocumentSheet.swift */; };
@@ -150,6 +152,7 @@
 		98BACC1E6CD5753107B13140 /* SettingsNotificationsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsNotificationsScreen.swift; sourceTree = "<group>"; };
 		9A590168FAD0FB7821244D62 /* LogDoseSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogDoseSheet.swift; sourceTree = "<group>"; };
 		A608754AE088940B0C8AA25D /* Router.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Router.swift; sourceTree = "<group>"; };
+		A62223433E1E935E09E02C24 /* GeometrySweepUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeometrySweepUITests.swift; sourceTree = "<group>"; };
 		A95D04E518CB626C99AFECDF /* WeightScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeightScreen.swift; sourceTree = "<group>"; };
 		A9B4E5F603598256EF97850C /* JourneyScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JourneyScreen.swift; sourceTree = "<group>"; };
 		AA9268595F4044BB3C6D296F /* AddSnackSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddSnackSheet.swift; sourceTree = "<group>"; };
@@ -158,6 +161,7 @@
 		B083D724E8F39B71D7B13D5D /* Elements.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Elements.swift; sourceTree = "<group>"; };
 		B2AAB72F791B34EC50749C32 /* MiagoUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MiagoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B3BB78685ED91D4D0056C793 /* AssessmentRunScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssessmentRunScreen.swift; sourceTree = "<group>"; };
+		B53B8D8E55A314A03E0C476B /* DebugGeometryProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugGeometryProbe.swift; sourceTree = "<group>"; };
 		BD438287D64F5E2B6EF96055 /* RemembranceScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemembranceScreen.swift; sourceTree = "<group>"; };
 		BF5F02F5044C49AD9B76FE55 /* PetProfileScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetProfileScreen.swift; sourceTree = "<group>"; };
 		C6FB57013D73AA491E49B470 /* Miago.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Miago.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -300,6 +304,7 @@
 			isa = PBXGroup;
 			children = (
 				21D390EBAD2ABCD7A37A6BF2 /* AppSettings.swift */,
+				B53B8D8E55A314A03E0C476B /* DebugGeometryProbe.swift */,
 				79646EEA7E371D27DB12EAB4 /* DebugLaunch.swift */,
 				8CBA777736090B7C6372B32D /* MiagoApp.swift */,
 				8A0AEEDC62927D2929D8DB97 /* Persistence.swift */,
@@ -434,6 +439,7 @@
 		F0A328026EA27BB79A4A5E72 /* MiagoUITests */ = {
 			isa = PBXGroup;
 			children = (
+				A62223433E1E935E09E02C24 /* GeometrySweepUITests.swift */,
 				EFCF6F27FE355EBCF4055312 /* LaunchUITests.swift */,
 			);
 			path = MiagoUITests;
@@ -586,6 +592,7 @@
 				A04435182E5FD41FE3A62AA5 /* CareScreen.swift in Sources */,
 				79349016BD707FC376A7B9D5 /* ComfortCareScreen.swift in Sources */,
 				9DE4B2DBAE38931332924089 /* DayEntrySheet.swift in Sources */,
+				F80B79C2483363A1F622F609 /* DebugGeometryProbe.swift in Sources */,
 				9C662B418C9E6CECC836E69D /* DebugLaunch.swift in Sources */,
 				408181E67DD9C819FDE697CF /* EditRoutineSheet.swift in Sources */,
 				C25F76BEE38FC3F25BFC2FFC /* Elements.swift in Sources */,
@@ -646,6 +653,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				744D775481189499F5AD9968 /* GeometrySweepUITests.swift in Sources */,
 				FF08A2F0EF93BA897618200F /* LaunchUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

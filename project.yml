@@ -45,7 +45,7 @@ targets:
         UIBackgroundModes: [remote-notification]
         UILaunchScreen:
           UIColorName: Canvas
-        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         MiagoICloudContainer: $(MIAGO_ICLOUD_CONTAINER)
     entitlements:
       path: Miago/Miago.entitlements

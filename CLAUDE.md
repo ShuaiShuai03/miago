@@ -20,7 +20,12 @@ Native SwiftUI iOS app that helps owners care for a cat or dog through its whole
 - Deployment target is iOS 26.0. Anything newer (for example the iPhone Duo fold APIs from iOS 27.1) is gated with `#available`.
 - The app target uses Swift 6 with main-actor default isolation. `MiagoKit` types are `Sendable` value types.
 - Every user-facing string is localisable (`Text("…")`, `String(localized:)`), in English and Simplified Chinese. Use `Text(verbatim:)` only for user data.
-- Layouts must adapt to width: nothing assumes a 393 pt screen. They must work on the iPhone Duo folded (466×678 pt) and unfolded (669×951 pt), in both orientations, and at accessibility text sizes.
+- Layouts must adapt to the space they are given: nothing assumes a 393 pt screen, a top status bar or a bottom tab bar. The iPhone Duo is the priority device. Measured on a physical Duo (iOS 27.3.1), content area inside the safe area:
+  - folded, portrait: 382×644 pt (window 466×678; an 84 pt system strip on the trailing edge holds the status items and a vertical icon-only tab bar; no top inset); compact width, regular height
+  - folded, landscape: 594×432 pt (strip on the leading or trailing edge); compact width, compact height
+  - unfolded, tall: 669×835 pt (window 669×951; 82 pt top inset, normal bottom tab bar); regular width and height
+  - unfolded, wide: 867×635 pt (window 951×669; trailing strip with vertical tab bar); regular width and height
+  Respect safe-area insets on every edge, keep heights flexible (hero images shrink when the height is compact), use one column below 600 pt of content width and two columns from 600 pt, and test at accessibility text sizes.
 - Medical reminders (medicines, vaccines, deworming) and snacks stay separate in data, UI tone and notification urgency.
 - Health output is guidance with a cited source, never a diagnosis, and never suggests medicines or doses.
 - No API keys, no network calls for AI. Secrets never go in source, history or the bundle. Local signing settings live in the ignored `Config/Signing.local.xcconfig`.
