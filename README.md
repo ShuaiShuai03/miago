@@ -4,7 +4,7 @@ Miago (喵狗) is a native iOS app that helps owners care for a cat or dog throu
 
 ## Status
 
-Research is complete and the design prototype is awaiting approval. There is no app code in this repository yet.
+Research is complete and the design prototype is approved. The app is under construction: the project, design system, data models and navigation are in place, and the screens and logic are being built. It is not yet usable.
 
 - Research: [docs/synthesis.md](docs/synthesis.md) ranks what owners struggle with and ties each point to a feature or to the reason it is left out.
 - Design: a Figma prototype of every first-release screen, with light and dark appearance, larger text sizes, and empty, loading, error and permission states.
