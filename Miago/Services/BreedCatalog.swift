@@ -15,6 +15,12 @@ nonisolated struct Breed: Codable, Identifiable, Hashable, Sendable {
     }
 }
 
+nonisolated struct BreedFile: Codable, Sendable {
+    let source: String?
+    let retrieved: String?
+    let breeds: [Breed]
+}
+
 nonisolated enum BreedConfidence: String, Codable, Sendable {
     case strong
     case possible
@@ -63,9 +69,12 @@ nonisolated final class BreedCatalog: Sendable {
     init(bundle: Bundle = .main) {
         var loaded: [Breed] = []
         if let url = bundle.url(forResource: "Breeds", withExtension: "json"),
-           let data = try? Data(contentsOf: url),
-           let decoded = try? JSONDecoder().decode([Breed].self, from: data) {
-            loaded = decoded
+           let data = try? Data(contentsOf: url) {
+            if let file = try? JSONDecoder().decode(BreedFile.self, from: data) {
+                loaded = file.breeds
+            } else if let list = try? JSONDecoder().decode([Breed].self, from: data) {
+                loaded = list
+            }
         }
         breeds = loaded
         byID = Dictionary(loaded.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })

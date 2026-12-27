@@ -157,7 +157,7 @@ enum SampleData {
         pet.region = .mainlandChina
         pet.lifestyle = .both
         pet.photo = photo("SampleCorgi")
-        pet.breedIDs = ["Q29164"]
+        pet.breedIDs = ["Q38783"]
         pet.breedSource = .owner
         pet.vetName = "Dr Lin"
         pet.vetClinic = "City Paws"

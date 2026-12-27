@@ -353,7 +353,7 @@ struct DataExportTests {
 
         let biscuit = try pet(named: "Biscuit", in: targetContext)
         #expect(biscuit.species == .dog)
-        #expect(biscuit.breedIDs == ["Q29164"])
+        #expect(biscuit.breedIDs == ["Q38783"])
         #expect(biscuit.breedSource == .owner)
         #expect(biscuit.welcomeDone.count == 7)
 

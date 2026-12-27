@@ -222,7 +222,7 @@ public enum ReferenceLibrary {
             entry(id, "Lap of Love Quality of Life Scale", "Lap of Love Veterinary Hospice", 2024,
                   "https://www.lapoflove.com/how-will-i-know-it-is-time/Lap-of-Love-Quality-of-Life-Scale.pdf", [.qualityOfLife])
         case .ohioStateHowDoIKnow:
-            entry(id, "How Do I Know When It's Time?", "The Ohio State University Veterinary Medical Center", 2024,
+            entry(id, "How Will I Know?", "The Ohio State University Veterinary Medical Center", 2024,
                   "https://vmc.vet.osu.edu/sites/default/files/documents/how-will-i-know_rev_mar2024ms_0.pdf", [.qualityOfLife])
         }
     }

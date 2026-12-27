@@ -29,15 +29,15 @@ enum BreedIdentifierFactory {
             switch arguments[index + 1] {
             case "match":
                 return ScriptedBreedIdentifier(outcome: .match(species: .dog, candidates: [
-                    BreedCandidate(breedID: "Q29164", confidence: .strong, probability: 0.91),
-                    BreedCandidate(breedID: "Q29156", confidence: .possible, probability: 0.06),
-                    BreedCandidate(breedID: "Q39078", confidence: .unlikely, probability: 0.01)
+                    BreedCandidate(breedID: "Q38783", confidence: .strong, probability: 0.91),
+                    BreedCandidate(breedID: "Q29072", confidence: .possible, probability: 0.06),
+                    BreedCandidate(breedID: "Q39075", confidence: .unlikely, probability: 0.01)
                 ]))
             case "mixed":
                 return ScriptedBreedIdentifier(outcome: .mixed(species: .dog, candidates: [
-                    BreedCandidate(breedID: "Q37712", confidence: .possible, probability: 0.31),
+                    BreedCandidate(breedID: "Q39295", confidence: .possible, probability: 0.31),
                     BreedCandidate(breedID: "Q37710", confidence: .possible, probability: 0.24),
-                    BreedCandidate(breedID: "Q29164", confidence: .unlikely, probability: 0.08)
+                    BreedCandidate(breedID: "Q38783", confidence: .unlikely, probability: 0.08)
                 ]))
             case "unclear":
                 return ScriptedBreedIdentifier(outcome: .unclear(species: nil, reasons: [.tooSmall, .tooDark, .partlyOutOfFrame]))
