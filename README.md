@@ -43,12 +43,14 @@ xcodebuild -project Miago.xcodeproj -scheme Miago -destination 'platform=iOS Sim
 
 `MiagoKit` holds the rules engines (nutrition, body condition, life stages, vaccine plan, dose schedules, symptom triage, health assessment, reminder scheduling) and their tests. `MiagoTests` covers the app's own logic, including notification planning, data export and import, localisation and the breed decision rules. `MiagoUITests` drives the main flows.
 
+The iPhone Duo is checked separately on the iPhone Duo simulator: `DuoAuditUITests` opens every screen in each posture (folded and unfolded, in portrait, upside down and both landscapes), saves a screenshot and reports anything off-screen, under the system strip or across the fold. The procedure is in [CLAUDE.md](CLAUDE.md).
+
 ## How it is built
 
 - `Packages/MiagoKit`: pure Swift rules engines. Every health value is listed with its source and verification status in [Packages/MiagoKit/README.md](Packages/MiagoKit/README.md); the values were re-read at their primary sources in [docs/research-verified-values.md](docs/research-verified-values.md).
 - `Miago`: the SwiftUI app, SwiftData storage with optional private iCloud sync, local notifications, and the Vision plus Core ML breed identifier.
 - Breed model: 69 breeds, trained on openly licensed photos and released under CC BY-SA 4.0. Sources, accuracy, thresholds and limits are in [docs/breed-model.md](docs/breed-model.md); the scripts to rebuild it are in `Tools/BreedModel`.
-- iPhone Duo: layouts follow the measured sizes and platform notes in [docs/research-iphone-duo.md](docs/research-iphone-duo.md).
+- iPhone Duo: layouts follow the measured sizes and platform notes in [docs/research-iphone-duo.md](docs/research-iphone-duo.md). Unfolded, screens use two pages aligned to the fold; folded, they fit the outer screen beside the system strip, in every orientation.
 
 ## Research
 

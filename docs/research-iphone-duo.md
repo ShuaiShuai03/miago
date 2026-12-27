@@ -351,6 +351,22 @@ The Duo HIG page does not restate a minimum. The lead measured the system's own 
 - **About the theory that the portrait-only probe caused this:** `dev.probe.duo.portrait` was built and installed but never launched in any of my runs, and no crash report predates the power-off command. So I have **no** simulator evidence about portrait-only apps, or about which Info.plist configuration puts an app into classic mode. The stack does not say which running app SpringBoard was computing a classic-mode configuration for, or whether that method runs for every app. [S], [I]
 - What the documents say about restricted-orientation and old-SDK apps is in 3.1 and 3.2. Consequence for Miago: do not ship portrait-only (6.6).
 
+### 4.1a What worked on 27 December 2026 (Xcode 27.3, iPhone Duo simulator, iOS 27.1)
+
+Observed while auditing Miago on the simulator. [S]
+
+- **Rotate:** Device Hub menu Device > Orientation > Portrait / Portrait Upside Down / Landscape Left / Landscape Right rotates the simulator, and `xcrun devicectl device orientation get` then reports the new value. `xcrun devicectl device orientation set` prints "New Device Orientation" but the orientation does not change, and setting `XCUIDevice.shared.orientation` from a UI test has no effect.
+- **Fold:** the Closed and Open buttons under the device in Device Hub switch the active display (`devicectl device info displays` shows which one is active). No SpringBoard crash in about sixty fold and rotate changes.
+- **Screenshots from a UI test:** `XCUIScreen.screens` has two entries; index 0 is the outer display and index 1 the inner display. `XCUIScreen.main` is the outer display, so it is black while the device is open.
+- **Sizes match the physical device:** folded portrait window 466×678 (safe area 382×644, strip trailing); folded landscape 678×466 (594×432, strip leading in landscape left, trailing in landscape right); open with the device in portrait or upside down 951×669 (867×635, strip trailing); open with the device in either landscape 669×951 (669×835, top inset 82).
+- **Fold region when open flat:** `reservedRegions(kind: .division, options: [.includeInactive])` returns an inactive region 40 pt wide at x 455–495 (device portrait) or 40 pt tall at y 373–413 of the safe area (device landscape). This differs from the statement in 3.4 that the region is zero points wide when flat.
+- **Sheets when open flat** are centred on the window, across the fold line. The Partially Open pose was not checked.
+- **Sheet toolbars on the outer display:** a text-only confirmation item ("Save", "Done") is drawn in the sheet's title bar and disappears with it as soon as the content scrolls; only Close stays, in the strip. Giving the item a `Label` with an icon moves it into the strip, where it stays. `@Environment(\.toolbarVerticalEdge)` is non-nil on this simulator, so the app can keep the plain title on other devices.
+- **Swipes from a UI test on the inner display:** `XCUIApplication.swipeUp()` and coordinates taken from the application element do not scroll anything while the device is open; the same gestures on `app.windows.firstMatch` do. A pointer drag in Device Hub scrolls normally, so this is a test-harness limit, not app behaviour.
+- **Medium sheets:** the window is only 669 pt tall when open with the device in portrait, and 678 pt on the outer display, so a half-height sheet shows about three rows. Miago uses a taller custom detent (80 % of the available height) when the maximum sheet height is under 700 pt.
+- **Back button:** on both displays it is a button with the identifier `BackButton` inside a `Toolbar` element, not inside a `NavigationBar`. The navigation bar element still exists and carries the title.
+- **Time picker popover:** after a compact `DatePicker` popover is dismissed by a tap outside it, an element with the identifier `PopoverDismissRegion` (type Other, three times the window size) stays in the hierarchy and absorbs the next tap; the tap after that works. Seen every time on this runtime (iOS 27.1). The same UI test passed on the physical Duo (iOS 27.3.1) earlier, so this may be specific to the simulator runtime; it has not been rechecked on hardware.
+
 ### 4.2 Other simulator notes
 
 - Launched headless (no Device Hub window), screenshots showed only the app's first rendered frame while the app's own log kept advancing (timer ticks, hinge callback). Cause not established. Trust the logged values in section 5, not the text visible in the probe screenshot. [S]
