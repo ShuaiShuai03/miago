@@ -130,3 +130,18 @@ struct CheckCircle: View {
         .accessibilityHidden(true)
     }
 }
+
+struct HeaderLinkButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.mSubheadline)
+            .foregroundStyle(.mAccent)
+            .opacity(configuration.isPressed ? 0.6 : 1)
+            .frame(minWidth: 44, minHeight: 44, alignment: .trailing)
+            .contentShape(Rectangle())
+    }
+}
+
+extension ButtonStyle where Self == HeaderLinkButtonStyle {
+    static var miagoHeaderLink: HeaderLinkButtonStyle { HeaderLinkButtonStyle() }
+}

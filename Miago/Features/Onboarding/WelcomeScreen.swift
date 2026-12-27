@@ -9,7 +9,7 @@ struct WelcomeScreen: View {
 
     var body: some View {
         GeometryReader { proxy in
-            if usesTwoColumns(in: proxy.size) {
+            if usesTwoColumns(in: proxy.size), !hasHorizontalFold(proxy) {
                 sideBySide(proxy)
             } else {
                 stacked(proxy)
@@ -22,11 +22,20 @@ struct WelcomeScreen: View {
         !dynamicTypeSize.isAccessibilitySize && OnboardingMetrics.fitsTwoColumns(containerWidth: size.width)
     }
 
+    private func hasHorizontalFold(_ proxy: GeometryProxy) -> Bool {
+        PageLayout.fold(in: proxy).map { $0.width > $0.height } ?? false
+    }
+
+    private func foldAlignedHeroHeight(_ proxy: GeometryProxy) -> CGFloat? {
+        guard !dynamicTypeSize.isAccessibilitySize, let fold = PageLayout.fold(in: proxy), fold.width > fold.height else { return nil }
+        return fold.midY + proxy.safeAreaInsets.top
+    }
+
     private func stacked(_ proxy: GeometryProxy) -> some View {
         ScrollView {
             VStack(spacing: 0) {
                 hero(wordmarkInsets: EdgeInsets(top: proxy.safeAreaInsets.top, leading: 0, bottom: 0, trailing: 0))
-                    .frame(minHeight: minimumHeroHeight(in: proxy.size), maxHeight: .infinity)
+                    .frame(minHeight: foldAlignedHeroHeight(proxy) ?? minimumHeroHeight(in: proxy.size), maxHeight: foldAlignedHeroHeight(proxy) ?? .infinity)
                 content
                     .frame(maxWidth: LayoutMetrics.readableWidth, alignment: .leading)
                     .padding(.horizontal, LayoutMetrics.screenPadding)
@@ -34,21 +43,24 @@ struct WelcomeScreen: View {
                     .padding(.bottom, Space.s12)
                     .frame(maxWidth: .infinity)
             }
-            .frame(minHeight: proxy.size.height + proxy.safeAreaInsets.top)
+            .frame(minHeight: proxy.size.height + proxy.safeAreaInsets.top, alignment: .top)
         }
         .scrollBounceBehavior(.basedOnSize)
         .ignoresSafeArea(edges: .top)
     }
 
     private func sideBySide(_ proxy: GeometryProxy) -> some View {
-        HStack(spacing: 0) {
+        let fold = PageLayout.fold(in: proxy).flatMap { $0.height > $0.width ? $0 : nil }
+        let heroWidth = fold?.midX ?? proxy.size.width / 2
+        return HStack(spacing: 0) {
             hero(wordmarkInsets: proxy.safeAreaInsets)
-                .frame(width: proxy.size.width / 2 + proxy.safeAreaInsets.leading)
+                .frame(width: heroWidth + proxy.safeAreaInsets.leading)
                 .frame(maxHeight: .infinity)
                 .ignoresSafeArea(edges: [.top, .bottom, .leading])
             ScrollView {
                 content
-                    .padding(.horizontal, OnboardingMetrics.columnSpacing)
+                    .padding(.leading, OnboardingMetrics.columnSpacing + (fold?.width ?? 0) / 2)
+                    .padding(.trailing, OnboardingMetrics.columnSpacing)
                     .padding(.vertical, Space.s24)
                     .frame(minHeight: proxy.size.height)
             }

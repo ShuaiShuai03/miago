@@ -4,7 +4,7 @@ final class DeviceTourUITests: XCTestCase {
     @MainActor
     private func capture(_ name: String, arguments: [String]) {
         let app = XCUIApplication()
-        app.launchArguments = ["-MiagoInMemory", "-MiagoSeed", "sample"] + arguments
+        app.launchArguments = ["-MiagoInMemory", "-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-MiagoSeed", "sample"] + arguments
         app.launch()
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 20))
         Thread.sleep(forTimeInterval: 2.0)

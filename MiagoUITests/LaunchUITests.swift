@@ -4,7 +4,7 @@ final class LaunchUITests: XCTestCase {
     @MainActor
     func testAppLaunchesWithSampleData() {
         let app = XCUIApplication()
-        app.launchArguments = ["-MiagoInMemory", "-MiagoSeed", "sample", "-MiagoGeometryProbe"]
+        app.launchArguments = ["-MiagoInMemory", "-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-MiagoSeed", "sample", "-MiagoGeometryProbe"]
         app.launch()
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 20))
         _ = app.buttons["Health"].waitForExistence(timeout: 10)

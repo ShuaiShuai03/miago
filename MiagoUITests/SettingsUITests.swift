@@ -8,7 +8,7 @@ final class SettingsUITests: XCTestCase {
     @MainActor
     private func launch(open route: String, extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-MiagoInMemory", "-MiagoSeed", "sample", "-MiagoOpen", route] + extra
+        app.launchArguments = ["-MiagoInMemory", "-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-MiagoSeed", "sample", "-MiagoOpen", route] + extra
         app.launch()
         return app
     }
@@ -41,14 +41,20 @@ final class SettingsUITests: XCTestCase {
     private func scrollTo(_ element: XCUIElement, in app: XCUIApplication) {
         var attempts = 0
         while !(element.exists && element.isHittable) && attempts < 8 {
-            app.swipeUp(velocity: .slow)
+            app.surface.swipeUp(velocity: .slow)
             attempts += 1
         }
+        element.waitUntilSettled()
+        app.liftClearOfBottomBar(element)
     }
 
     @MainActor
     private func brightness(of app: XCUIApplication) -> Double {
-        guard let image = app.screenshot().image.cgImage else { return -1 }
+        XCUIScreen.screens.map { brightness(of: $0.screenshot().image.cgImage) }.max() ?? -1
+    }
+
+    private func brightness(of image: CGImage?) -> Double {
+        guard let image else { return -1 }
         let side = 24
         var pixels = [UInt8](repeating: 0, count: side * side * 4)
         guard let context = CGContext(

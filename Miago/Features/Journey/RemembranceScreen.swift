@@ -112,10 +112,7 @@ private struct RemembranceContent: View {
                 Button("See all") {
                     router.push(.memories)
                 }
-                .font(.mSubheadline)
-                .foregroundStyle(.mAccent)
-                .buttonStyle(.plain)
-                .frame(minHeight: 44)
+                .buttonStyle(.miagoHeaderLink)
                 .accessibilityIdentifier("remembrance.seeAll")
             }
             .padding(.horizontal, Space.s4)

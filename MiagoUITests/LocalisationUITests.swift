@@ -56,9 +56,11 @@ final class LocalisationUITests: XCTestCase {
     private func scrollTo(_ element: XCUIElement, in app: XCUIApplication) {
         var attempts = 0
         while !(element.exists && element.isHittable) && attempts < 10 {
-            app.swipeUp(velocity: .slow)
+            app.surface.swipeUp(velocity: .slow)
             attempts += 1
         }
+        element.waitUntilSettled()
+        app.liftClearOfBottomBar(element)
     }
 
     private func labels(in snapshot: XCUIElementSnapshot) -> [String] {
@@ -95,7 +97,7 @@ final class LocalisationUITests: XCTestCase {
         assertHides(["Needs attention", "Today’s care", "Good morning", "Good afternoon", "Good evening", "Flea and tick", "Why:"], in: app)
         try assertNoEnglishSentences(in: app)
         capture("zh-today")
-        app.swipeUp()
+        app.surface.swipeUp()
         try assertNoEnglishSentences(in: app)
         capture("zh-today-lower")
     }
@@ -198,7 +200,7 @@ final class LocalisationUITests: XCTestCase {
         assertHides(["Life stages", "Mochi’s story", "together", "Adult guide", "Pet profile", "Welcome home"], in: app)
         try assertNoEnglishSentences(in: app)
         capture("zh-journey")
-        app.swipeUp()
+        app.surface.swipeUp()
         assertShows(["安宁照护", "纪念"], in: app)
         try assertNoEnglishSentences(in: app)
         capture("zh-journey-lower")
@@ -216,7 +218,7 @@ final class LocalisationUITests: XCTestCase {
         assertHides(["Comfort care", "Routine reminders are paused", "Good days and hard days", "How was today", "Comfort plan", "good,"], in: app)
         try assertNoEnglishSentences(in: app)
         capture("zh-comfort-care")
-        app.swipeUp()
+        app.surface.swipeUp()
         try assertNoEnglishSentences(in: app)
         capture("zh-comfort-care-lower")
         app.terminate()

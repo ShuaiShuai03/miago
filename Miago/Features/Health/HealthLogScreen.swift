@@ -136,7 +136,6 @@ private struct HealthLogContent: View {
             }
             .padding(.vertical, Space.s4)
         }
-        .scrollClipDisabled()
     }
 
     private func destination(_ entry: HealthLogEntry) -> (() -> Void)? {

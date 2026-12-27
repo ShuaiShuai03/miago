@@ -14,7 +14,7 @@ final class HealthUITests: XCTestCase {
     @MainActor
     private func launch(open route: String? = nil, pet: String = "Mochi", extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        var arguments = ["-MiagoInMemory", "-MiagoSeed", "sample", "-MiagoPet", pet, "-MiagoTab", "health"]
+        var arguments = ["-MiagoInMemory", "-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-MiagoSeed", "sample", "-MiagoPet", pet, "-MiagoTab", "health"]
         if let route { arguments += ["-MiagoOpen", route] }
         app.launchArguments = arguments + extra
         app.launch()
@@ -33,35 +33,35 @@ final class HealthUITests: XCTestCase {
     private func scrollTo(_ element: XCUIElement, in app: XCUIApplication, attempts: Int = 10) {
         var remaining = attempts
         while !(element.exists && element.isHittable) && remaining > 0 {
-            app.swipeUp(velocity: .slow)
+            app.surface.swipeUp(velocity: .slow)
             remaining -= 1
         }
+        element.waitUntilSettled()
+        app.liftClearOfBottomBar(element)
     }
 
     @MainActor
     private func nudgeIntoView(_ element: XCUIElement, in app: XCUIApplication, attempts: Int = 14) {
         var remaining = attempts
         while !(element.exists && element.isHittable) && remaining > 0 {
-            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.55))
-            let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.35))
+            let start = app.surface.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.55))
+            let end = app.surface.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.35))
             start.press(forDuration: 0.05, thenDragTo: end)
             remaining -= 1
         }
+        element.waitUntilSettled()
     }
 
     @MainActor
     private func bringClearOfBottomBar(_ element: XCUIElement, in app: XCUIApplication) {
         XCTAssertTrue(element.waitForExistence(timeout: 10))
-        var attempts = 0
-        while attempts < 12, !element.isHittable || element.frame.maxY > app.frame.height * 0.72 {
-            app.swipeUp(velocity: .slow)
-            attempts += 1
-        }
+        app.liftClearOfBottomBar(element)
     }
 
     @MainActor
     private func select(_ element: XCUIElement, in app: XCUIApplication) {
         bringClearOfBottomBar(element, in: app)
+        element.waitUntilSettled()
         element.tap()
         let selected = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isSelected == true"), object: element)
         XCTAssertEqual(XCTWaiter().wait(for: [selected], timeout: 5), .completed, element.label)
@@ -214,7 +214,7 @@ final class HealthUITests: XCTestCase {
         let predicate = NSPredicate(format: "count == 2")
         let expectation = XCTNSPredicateExpectation(predicate: predicate, object: entries)
         XCTAssertEqual(XCTWaiter().wait(for: [expectation], timeout: 5), .completed)
-        app.swipeDown()
+        app.surface.swipeDown()
         XCTAssertTrue(waitForLabel(of: app.staticTexts["weight.latest"], toContain: "4.5 kg"), app.staticTexts["weight.latest"].label)
     }
 
@@ -365,9 +365,9 @@ final class HealthUITests: XCTestCase {
         XCTAssertTrue(text(containing: "Another published range", in: app).exists)
         capture("finding-detail-lower")
 
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapBack()
         XCTAssertTrue(header.waitForExistence(timeout: 10))
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapBack()
         let seeResults = app.buttons["health.seeResults"]
         XCTAssertTrue(seeResults.waitForExistence(timeout: 10))
         XCTAssertFalse(text(containing: "Checking Mochi’s records", in: app).exists)
@@ -422,8 +422,8 @@ final class HealthUITests: XCTestCase {
         XCTAssertTrue(keepCopy.exists)
         XCTAssertTrue(app.buttons["records.addDocument"].exists)
         capture("records-documents")
-        app.swipeDown()
-        app.swipeDown()
+        app.surface.swipeDown()
+        app.surface.swipeDown()
         app.buttons["Treatments"].tap()
         XCTAssertTrue(text(containing: "Flea and tick treatment", in: app).waitForExistence(timeout: 5))
         XCTAssertTrue(text(containing: "Deworming", in: app).exists)
@@ -433,7 +433,7 @@ final class HealthUITests: XCTestCase {
         XCTAssertTrue(text(containing: "No vet visits yet", in: app).waitForExistence(timeout: 5))
         capture("records-visits")
 
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapBack()
         let summary = app.buttons["health.vetSummary"]
         XCTAssertTrue(summary.waitForExistence(timeout: 10))
         scrollTo(summary, in: app)
@@ -500,7 +500,8 @@ final class HealthUITests: XCTestCase {
         capture("add-document")
         app.buttons["addDocument.choose"].tap()
         sleep(5)
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.17, dy: 0.43)).tap()
+        let firstPhoto = app.frame.width > 800 ? CGVector(dx: 0.22, dy: 0.47) : CGVector(dx: 0.17, dy: 0.43)
+        app.surface.coordinate(withNormalizedOffset: firstPhoto).tap()
         let preview = app.descendants(matching: .any)["addDocument.preview"]
         XCTAssertTrue(preview.waitForExistence(timeout: 15))
         XCTAssertFalse(app.buttons["Save"].isEnabled)
@@ -564,10 +565,10 @@ final class HealthUITests: XCTestCase {
         XCTAssertTrue(log.isHittable)
         XCTAssertTrue(app.staticTexts["weight.latest"].exists)
         capture("landscape-weight")
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapBack()
         let symptom = app.buttons["health.symptomCheck"]
         XCTAssertTrue(symptom.waitForExistence(timeout: 10))
-        app.swipeDown()
+        app.surface.swipeDown()
         nudgeIntoView(symptom, in: app)
         symptom.tap()
         let check = app.buttons["symptom.check"]
@@ -587,7 +588,7 @@ final class HealthUITests: XCTestCase {
         app.buttons["health.symptomInstead"].tap()
         XCTAssertTrue(app.buttons["symptom.unproductiveRetching"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["symptom.lilyContact"].exists)
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapBack()
         app.buttons["health.logFirstWeight"].tap()
         let field = app.textFields["logWeight.weight"]
         XCTAssertTrue(field.waitForExistence(timeout: 10))

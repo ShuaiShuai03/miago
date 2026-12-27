@@ -420,8 +420,7 @@ private struct JourneyContent: View {
                 Button("See all") {
                     router.push(.memories)
                 }
-                .buttonStyle(.plain)
-                .frame(minHeight: 44)
+                .buttonStyle(.miagoHeaderLink)
                 .accessibilityIdentifier("journey.seeAllMemories")
             } content: {
                 if photos.isEmpty {

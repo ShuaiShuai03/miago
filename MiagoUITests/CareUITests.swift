@@ -9,7 +9,7 @@ final class CareUITests: XCTestCase {
     private func launch(pet: String = "Mochi", segment: String = "medical", open route: String? = nil, extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
         var arguments = [
-            "-MiagoInMemory", "-MiagoSeed", "sample", "-MiagoNotificationStatus", "allowed",
+            "-MiagoInMemory", "-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-MiagoSeed", "sample", "-MiagoNotificationStatus", "allowed",
             "-MiagoPet", pet, "-MiagoTab", "care", "-MiagoCareSegment", segment
         ]
         if let route { arguments += ["-MiagoOpen", route] }
@@ -51,9 +51,11 @@ final class CareUITests: XCTestCase {
     private func scrollTo(_ element: XCUIElement, in app: XCUIApplication) {
         var attempts = 0
         while !(element.exists && element.isHittable) && attempts < 8 {
-            app.swipeUp(velocity: .slow)
+            app.surface.swipeUp(velocity: .slow)
             attempts += 1
         }
+        element.waitUntilSettled()
+        app.liftClearOfBottomBar(element)
     }
 
     @MainActor
@@ -192,7 +194,9 @@ final class CareUITests: XCTestCase {
         XCTAssertTrue(header.label.contains("Spot-on · 1 pipette · every month"), header.label)
         let strip = element("treatment.strip", in: app)
         XCTAssertTrue(strip.exists)
-        XCTAssertTrue((strip.value as? String ?? "").contains("due"), String(describing: strip.value))
+        let doseHour = 9
+        let expectedMark = Calendar.current.component(.hour, from: Date()) >= doseHour ? "due" : "coming up"
+        XCTAssertTrue((strip.value as? String ?? "").contains(expectedMark), String(describing: strip.value))
         XCTAssertTrue(element("treatment.adherence", in: app).label.contains("on time this year"))
         XCTAssertTrue(element("treatment.labelNote", in: app).label.contains("Miago doesn’t suggest doses"))
         XCTAssertTrue(app.buttons["treatment.logDose"].exists)
@@ -354,8 +358,9 @@ final class CareUITests: XCTestCase {
         let hour = Int(digits) ?? 0
         XCTAssertGreaterThan(hour, 0, String(describing: wheel.value))
         wheel.adjust(toPickerWheelValue: String(hour > 1 ? hour - 1 : hour + 1))
-        app.buttons["PopoverDismissRegion"].tap()
+        app.dismissPopover(thenTouch: element("routine.why", in: app))
         XCTAssertTrue(wheel.waitForNonExistence(timeout: 5))
+        app.buttons["Save"].waitUntilSettled()
         app.buttons["Save"].tap()
         XCTAssertTrue(app.navigationBars["Brushing"].waitForNonExistence(timeout: 10))
         XCTAssertNotEqual(brushing.label, before)
@@ -369,8 +374,9 @@ final class CareUITests: XCTestCase {
         XCTAssertTrue(savedWheel.waitForExistence(timeout: 5))
         let savedHour = Int((savedWheel.value as? String ?? "").prefix { $0.isNumber }) ?? 0
         XCTAssertEqual(savedHour, hour > 1 ? hour - 1 : hour + 1)
-        app.buttons["PopoverDismissRegion"].tap()
+        app.dismissPopover(thenTouch: element("routine.why", in: app))
         XCTAssertTrue(savedWheel.waitForNonExistence(timeout: 5))
+        app.buttons["Close"].waitUntilSettled()
         app.buttons["Close"].tap()
         XCTAssertTrue(app.navigationBars["Brushing"].waitForNonExistence(timeout: 10))
 

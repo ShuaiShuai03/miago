@@ -11,7 +11,7 @@ final class OnboardingUITests: XCTestCase {
     @MainActor
     private func launch(_ extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-MiagoInMemory"] + extra
+        app.launchArguments = ["-MiagoInMemory", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"] + extra
         app.launch()
         return app
     }
@@ -88,7 +88,7 @@ final class OnboardingUITests: XCTestCase {
         tap("onboarding.addPet", in: app)
         tap("onboarding.skipPhoto", in: app)
         typeName("Biscuit", in: app)
-        app.navigationBars.buttons.firstMatch.tap()
+        app.tapBack()
         tap("onboarding.close", in: app)
         let discard = app.buttons["Discard"].firstMatch
         XCTAssertTrue(discard.waitForExistence(timeout: timeout))
@@ -108,7 +108,7 @@ final class OnboardingUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Preparing for a pet"].waitForExistence(timeout: timeout))
         XCTAssertTrue(app.descendants(matching: .any)["preparing.progress"].firstMatch.waitForExistence(timeout: timeout))
         XCTAssertFalse(app.buttons["onboarding.preparing.start"].exists)
-        app.navigationBars.buttons.firstMatch.tap()
+        app.tapBack()
         let journey = tab("Journey", in: app)
         XCTAssertTrue(journey.waitForExistence(timeout: timeout))
         XCTAssertTrue(journey.isSelected)

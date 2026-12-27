@@ -6,6 +6,28 @@ import UIKit
 enum SampleData {
     static func seed(_ name: String, into context: ModelContext, now: Date = .now) {
         switch name {
+        case "audit":
+            let mochi = makeMochi(now: now)
+            let biscuit = makeBiscuit(now: now)
+            let sunny = makeSunny(now: now)
+            let luna = makeSunny(now: now)
+            luna.name = "Luna"
+            luna.status = .remembered
+            luna.passedDate = day(-40, 12, 0, from: now)
+            for (index, pet) in [mochi, biscuit, sunny, luna].enumerated() {
+                pet.sortIndex = index
+                context.insert(pet)
+            }
+            let check = SymptomCheckRecord(date: day(0, 9, 0, from: now), symptomIDs: ["vomiting"], duration: .today, urgency: .monitor)
+            check.followUpDate = day(1, 9, 0, from: now)
+            check.pet = mochi
+            context.insert(check)
+            let report = HealthAssessment.run(input: mochi.assessmentInput(), now: now, calendar: calendar)
+            if let payload = try? report.encoded() {
+                let record = AssessmentRecord(date: now, payload: payload, watchCount: report.counts.watch + report.counts.urgent, onTrackCount: report.counts.onTrack, missingCount: report.counts.notEnoughData)
+                record.pet = mochi
+                context.insert(record)
+            }
         case "sample":
             let mochi = makeMochi(now: now)
             let biscuit = makeBiscuit(now: now)

@@ -12,7 +12,7 @@ final class BrandUITests: XCTestCase {
     @MainActor
     func testWelcomeShowsTheLogoLockup() {
         let app = XCUIApplication()
-        app.launchArguments = ["-MiagoInMemory"]
+        app.launchArguments = ["-MiagoInMemory", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         XCTAssertTrue(app.buttons["onboarding.addPet"].waitForExistence(timeout: 20))
         XCTAssertTrue(app.staticTexts["Miago"].firstMatch.exists || app.otherElements["Miago"].firstMatch.exists)
@@ -22,11 +22,11 @@ final class BrandUITests: XCTestCase {
     @MainActor
     func testSettingsShowsTheLogoLockup() {
         let app = XCUIApplication()
-        app.launchArguments = ["-MiagoInMemory", "-MiagoSeed", "sample", "-MiagoOpen", "settings"]
+        app.launchArguments = ["-MiagoInMemory", "-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-MiagoSeed", "sample", "-MiagoOpen", "settings"]
         app.launch()
         let version = app.descendants(matching: .any)["settings.version"].firstMatch
         XCTAssertTrue(version.waitForExistence(timeout: 20))
-        app.swipeUp()
+        app.surface.swipeUp()
         XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Miago'")).firstMatch.waitForExistence(timeout: 5))
         attach("brand-settings")
     }
@@ -34,7 +34,7 @@ final class BrandUITests: XCTestCase {
     @MainActor
     func testHomeScreenIcon() {
         let app = XCUIApplication()
-        app.launchArguments = ["-MiagoInMemory"]
+        app.launchArguments = ["-MiagoInMemory", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 20))
         XCUIDevice.shared.press(.home)

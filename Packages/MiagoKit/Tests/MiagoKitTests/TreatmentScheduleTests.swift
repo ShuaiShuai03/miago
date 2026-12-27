@@ -112,6 +112,33 @@ import Testing
         #expect(history.map(\.state) == [.given, .givenLate(daysLate: 2)])
     }
 
+    @Test func doseSkippedBeforeItsTimeCountsAsRecent() {
+        let schedule = TreatmentSchedule(kind: .medicine, frequency: .daily, startDate: Fixture.date(2026, 12, 20, 8), minutesOfDay: [480])
+        let early = Fixture.date(2026, 12, 27, 0, 40)
+        let logs = [DoseRecord(scheduledDate: Fixture.date(2026, 12, 27, 8), status: .skipped, skipReason: .refused)]
+        let last = TreatmentScheduling.lastOccurrences(schedule: schedule, logs: logs, count: 3, now: early, calendar: calendar)
+        #expect(last.last?.scheduledDate == Fixture.date(2026, 12, 27, 8))
+        #expect(last.last?.state == .skipped)
+    }
+
+    @Test func doseLaterTodayIsListedAsComingUpAndTomorrowIsNot() {
+        let schedule = TreatmentSchedule(kind: .medicine, frequency: .daily, startDate: Fixture.date(2026, 12, 20, 8), minutesOfDay: [480])
+        let early = Fixture.date(2026, 12, 27, 0, 40)
+        let last = TreatmentScheduling.lastOccurrences(schedule: schedule, logs: [], count: 3, now: early, calendar: calendar)
+        #expect(last.last?.scheduledDate == Fixture.date(2026, 12, 27, 8))
+        #expect(last.last?.state == .upcoming)
+        #expect(last.allSatisfy { $0.scheduledDate < Fixture.date(2026, 12, 28) })
+    }
+
+    @Test func courseStartingLaterTodayListsADoseGivenEarly() {
+        let schedule = TreatmentSchedule(kind: .medicine, frequency: .daily, startDate: Fixture.date(2026, 12, 27, 8), minutesOfDay: [480])
+        let early = Fixture.date(2026, 12, 27, 0, 40)
+        let logs = [DoseRecord(scheduledDate: Fixture.date(2026, 12, 27, 8), status: .given, givenAt: Fixture.date(2026, 12, 27, 0, 30))]
+        let last = TreatmentScheduling.lastOccurrences(schedule: schedule, logs: logs, count: 6, now: early, calendar: calendar)
+        #expect(last.count == 1)
+        #expect(last.first?.state.isGiven == true)
+    }
+
     @Test func lastSixAdherenceAndDaysSinceLastGiven() {
         let course = dailyCourse()
         let lastSix = TreatmentScheduling.lastOccurrences(schedule: course.schedule, logs: course.logs, count: 6, now: now, calendar: calendar)

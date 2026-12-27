@@ -9,6 +9,7 @@ struct PetDetailsStep: View {
     let onContinue: () -> Void
 
     @Environment(AppSettings.self) private var settings
+    @State private var settingRowWidth: CGFloat = 400
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @FocusState private var focus: Field?
     @State private var showsErrors = false
@@ -401,7 +402,8 @@ struct PetDetailsStep: View {
         detail: Text,
         @ViewBuilder trailing: () -> Trailing
     ) -> some View {
-        let layout = dynamicTypeSize.isAccessibilitySize
+        let stacks = dynamicTypeSize.isAccessibilitySize || settingRowWidth < 330
+        let layout = stacks
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.s8))
             : AnyLayout(HStackLayout(alignment: .center, spacing: Space.s12))
         return layout {
@@ -419,11 +421,18 @@ struct PetDetailsStep: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             trailing()
+                .padding(.leading, stacks && !dynamicTypeSize.isAccessibilitySize ? 34 + Space.s12 : 0)
         }
         .padding(.vertical, Space.s12)
         .padding(.horizontal, Space.s16)
         .frame(minHeight: 56)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(Rectangle())
+        .onGeometryChange(for: CGFloat.self) { proxy in
+            proxy.size.width
+        } action: { width in
+            settingRowWidth = width
+        }
     }
 
     private func fieldLabel(_ text: LocalizedStringKey) -> some View {

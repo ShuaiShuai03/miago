@@ -51,6 +51,7 @@ struct BreedLimitsScreen: View {
                 )
             }
         }
+        .sheetGeometryProbe()
         .navigationTitle("How suggestions work")
         .navigationBarTitleDisplayMode(.inline)
     }

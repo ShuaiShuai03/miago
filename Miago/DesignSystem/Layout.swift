@@ -36,10 +36,12 @@ struct ScreenScroll<Content: View>: View {
                                 ForEach(subviews[..<split]) { $0 }
                             }
                             .frame(width: columns.leading, alignment: .topLeading)
+                            .fixedSize(horizontal: false, vertical: true)
                             VStack(alignment: .leading, spacing: spacing) {
                                 ForEach(subviews[split...]) { $0 }
                             }
                             .frame(width: columns.trailing, alignment: .topLeading)
+                            .fixedSize(horizontal: false, vertical: true)
                         }
                     }
                     .padding(.horizontal, LayoutMetrics.screenPadding)
@@ -125,22 +127,27 @@ struct GroupLabel: View {
 struct BottomActionBar<Content: View>: View {
     @ViewBuilder var content: () -> Content
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var columns: PageLayout.Columns?
+
+    private var stack: AnyLayout {
+        verticalSizeClass == .compact && !dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(HStackLayout(spacing: Space.s8))
+            : AnyLayout(VStackLayout(spacing: Space.s8))
+    }
 
     var body: some View {
         Group {
             if PagesEnvironment.isTwoPage(horizontalSizeClass), let columns {
-                HStack(spacing: 0) {
-                    Color.clear.frame(width: columns.leading + columns.gutter, height: 1)
-                    VStack(spacing: Space.s8) {
-                        content()
-                    }
-                    .frame(width: columns.trailing)
-                }
-                .padding(.horizontal, LayoutMetrics.screenPadding)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            } else {
                 VStack(spacing: Space.s8) {
+                    content()
+                }
+                .frame(maxWidth: columns.trailing)
+                .frame(maxWidth: .infinity, alignment: .trailing)
+                .padding(.horizontal, LayoutMetrics.screenPadding)
+            } else {
+                stack {
                     content()
                 }
                 .frame(maxWidth: LayoutMetrics.readableWidth)
@@ -150,7 +157,16 @@ struct BottomActionBar<Content: View>: View {
         }
         .padding(.top, Space.s12)
         .padding(.bottom, Space.s8)
-        .background(.mCanvas)
+        .background(alignment: .trailing) {
+            if PagesEnvironment.isTwoPage(horizontalSizeClass), let columns {
+                Color.mCanvas
+                    .frame(width: columns.trailing + LayoutMetrics.screenPadding + columns.gutter / 2)
+                    .ignoresSafeArea(edges: .bottom)
+            } else {
+                Color.mCanvas
+                    .ignoresSafeArea(edges: .bottom)
+            }
+        }
         .onGeometryChange(for: PageLayout.Columns.self) { proxy in
             PageLayout.columns(width: proxy.size.width, margin: LayoutMetrics.screenPadding, fold: PageLayout.fold(in: proxy))
         } action: { value in
@@ -168,7 +184,7 @@ extension View {
 
     func miagoSheet(detents: Set<PresentationDetent> = [.large]) -> some View {
         self
-            .presentationDetents(detents)
+            .presentationDetents(Set(detents.map { $0 == .medium ? .custom(RoomyMediumDetent.self) : $0 }))
             .presentationDragIndicator(.visible)
             .presentationBackground(.mCanvas)
             .presentationCornerRadius(Radius.r28)
@@ -201,12 +217,52 @@ struct SheetScaffold<Content: View>: View {
                 }
                 if let confirmTitle, let onConfirm {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button(confirmTitle, action: onConfirm)
-                            .fontWeight(.semibold)
-                            .disabled(confirmDisabled)
+                        Button(action: onConfirm) {
+                            SheetConfirmLabel(title: confirmTitle)
+                        }
+                        .fontWeight(.semibold)
+                        .disabled(confirmDisabled)
                     }
                 }
             }
+        }
+    }
+}
+
+nonisolated struct RoomyMediumDetent: CustomPresentationDetent {
+    static let shortScreenLimit: CGFloat = 700
+
+    static func height(in context: Context) -> CGFloat? {
+        fraction(forMaximum: context.maxDetentValue) * context.maxDetentValue
+    }
+
+    static func fraction(forMaximum maximum: CGFloat) -> CGFloat {
+        maximum < shortScreenLimit ? 0.8 : 0.5
+    }
+}
+
+struct SheetConfirmLabel: View {
+    let title: LocalizedStringKey
+
+    var body: some View {
+        if #available(iOS 27.1, *) {
+            StripAwareConfirmLabel(title: title)
+        } else {
+            Text(title)
+        }
+    }
+}
+
+@available(iOS 27.1, *)
+private struct StripAwareConfirmLabel: View {
+    let title: LocalizedStringKey
+    @Environment(\.toolbarVerticalEdge) private var toolbarVerticalEdge
+
+    var body: some View {
+        if toolbarVerticalEdge == nil {
+            Text(title)
+        } else {
+            Label(title, systemImage: "checkmark")
         }
     }
 }

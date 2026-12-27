@@ -8,7 +8,7 @@ final class TodayUITests: XCTestCase {
     @MainActor
     private func launch(pet: String) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-MiagoInMemory", "-MiagoSeed", "sample", "-MiagoPet", pet]
+        app.launchArguments = ["-MiagoInMemory", "-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-MiagoSeed", "sample", "-MiagoPet", pet]
         app.launch()
         XCTAssertTrue(app.staticTexts["today.greeting"].waitForExistence(timeout: 20))
         return app
@@ -136,7 +136,7 @@ final class TodayUITests: XCTestCase {
         let activity = app.buttons["quickLog.activity"]
         XCTAssertTrue(activity.waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["Log for Mochi"].exists)
-        if !activity.isHittable { app.swipeUp() }
+        if !activity.isHittable { app.surface.swipeUp() }
         XCTAssertTrue(waitUntilHittable(activity))
         activity.tap()
 
@@ -259,7 +259,7 @@ final class TodayUITests: XCTestCase {
         tap(item, in: app)
         let turnOff = app.buttons["reminderDetail.turnOff"]
         XCTAssertTrue(turnOff.waitForExistence(timeout: 10))
-        if !turnOff.isHittable { app.swipeUp() }
+        if !turnOff.isHittable { app.surface.swipeUp() }
         XCTAssertTrue(waitUntilHittable(turnOff))
         turnOff.tap()
         let confirm = app.buttons["Turn off"]
@@ -300,7 +300,7 @@ final class TodayUITests: XCTestCase {
         XCTAssertFalse(app.buttons["petSwitcher.inMemory"].exists)
         profile.tap()
         XCTAssertTrue(app.navigationBars["Profile"].waitForExistence(timeout: 10))
-        app.navigationBars["Profile"].buttons.firstMatch.tap()
+        app.tapBack()
 
         let gear = app.buttons["today.settings"]
         XCTAssertTrue(waitUntilHittable(gear))

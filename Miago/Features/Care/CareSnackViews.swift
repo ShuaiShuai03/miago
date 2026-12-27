@@ -274,7 +274,7 @@ struct CareSnacksTrailing: View {
                 Button("Edit") {
                     showsPlanEditor = true
                 }
-                .frame(minHeight: 44)
+                .buttonStyle(.miagoHeaderLink)
                 .accessibilityLabel(Text("Edit snack plan"))
                 .accessibilityIdentifier("care.snacks.editPlan")
             } content: {

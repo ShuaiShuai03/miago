@@ -19,6 +19,7 @@ struct OnboardingStepLayout<Content: View, Aside: View, Actions: View>: View {
     @State private var containerWidth: CGFloat = 0
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.verticalSizeClass) private var verticalSizeClass
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     init(
         spacing: CGFloat = Space.s16,
@@ -47,7 +48,53 @@ struct OnboardingStepLayout<Content: View, Aside: View, Actions: View>: View {
             && OnboardingMetrics.fitsTwoColumns(containerWidth: containerWidth)
     }
 
+    private var usesPages: Bool {
+        PagesEnvironment.isTwoPage(horizontalSizeClass)
+    }
+
     var body: some View {
+        Group {
+            if usesPages {
+                paged
+            } else {
+                flowing
+            }
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if !actionsScrollWithContent {
+                BottomActionBar(content: actions)
+            }
+        }
+        .onGeometryChange(for: CGFloat.self) { proxy in
+            proxy.size.width
+        } action: { width in
+            containerWidth = width
+        }
+        .sheetGeometryProbe()
+    }
+
+    @ViewBuilder
+    private var paged: some View {
+        if showsSecondColumn {
+            ScreenPages(spacing: spacing, leading: {
+                content()
+            }, trailing: {
+                aside()
+                if actionsScrollWithContent {
+                    VStack(spacing: Space.s8) {
+                        actions()
+                    }
+                }
+            })
+        } else {
+            ScreenScroll(spacing: spacing) {
+                content()
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var flowing: some View {
         let layout = usesTwoColumns
             ? AnyLayout(HStackLayout(alignment: .top, spacing: OnboardingMetrics.columnSpacing))
             : AnyLayout(VStackLayout(alignment: .leading, spacing: spacing))
@@ -70,16 +117,6 @@ struct OnboardingStepLayout<Content: View, Aside: View, Actions: View>: View {
                     .frame(maxWidth: .infinity, alignment: .topLeading)
                 }
             }
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            if !actionsScrollWithContent {
-                BottomActionBar(content: actions)
-            }
-        }
-        .onGeometryChange(for: CGFloat.self) { proxy in
-            proxy.size.width
-        } action: { width in
-            containerWidth = width
         }
     }
 }

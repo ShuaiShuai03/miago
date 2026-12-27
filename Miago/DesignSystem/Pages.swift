@@ -102,14 +102,16 @@ struct ScreenPages<Header: View, Leading: View, Trailing: View>: View {
         switch style {
         case .scrollTogether:
             ScrollView {
-                VStack(alignment: .leading, spacing: spacing) {
-                    header()
-                    HStack(alignment: .top, spacing: columns.gutter) {
-                        VStack(alignment: .leading, spacing: spacing) { leading() }
-                            .frame(width: columns.leading, alignment: .topLeading)
-                        VStack(alignment: .leading, spacing: spacing) { trailing() }
-                            .frame(width: columns.trailing, alignment: .topLeading)
+                HStack(alignment: .top, spacing: columns.gutter) {
+                    VStack(alignment: .leading, spacing: spacing) {
+                        header()
+                        leading()
                     }
+                    .frame(width: columns.leading, alignment: .topLeading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    VStack(alignment: .leading, spacing: spacing) { trailing() }
+                        .frame(width: columns.trailing, alignment: .topLeading)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.horizontal, margin)
                 .padding(.vertical, Space.s16)

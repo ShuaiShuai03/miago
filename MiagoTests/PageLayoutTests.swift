@@ -54,3 +54,16 @@ import Testing
         #expect(ScreenScroll<Never>.splitIndex([false, true, true, false]) == 1)
     }
 }
+
+@Suite("Sheet height")
+struct RoomyMediumDetentTests {
+    @Test func shortScreensGetATallerMediumSheet() {
+        #expect(RoomyMediumDetent.fraction(forMaximum: 640) == 0.8)
+        #expect(RoomyMediumDetent.fraction(forMaximum: 620) == 0.8)
+    }
+
+    @Test func tallScreensKeepHalfHeight() {
+        #expect(RoomyMediumDetent.fraction(forMaximum: 700) == 0.5)
+        #expect(RoomyMediumDetent.fraction(forMaximum: 790) == 0.5)
+    }
+}

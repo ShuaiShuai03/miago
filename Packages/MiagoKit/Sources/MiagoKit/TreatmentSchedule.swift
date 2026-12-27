@@ -254,8 +254,12 @@ public enum TreatmentScheduling {
         let earliestLog = logs.map(\.scheduledDate).min() ?? schedule.startDate
         let firstRelevant = min(schedule.startDate, earliestLog)
         let start = schedule.frequency.unit == .once ? firstRelevant : max(firstRelevant, lookbackStart(schedule: schedule, count: count, now: now, calendar: calendar))
-        guard start <= now else { return [] }
-        let all = occurrences(schedule: schedule, logs: logs, in: DateInterval(start: start, end: now), now: now, calendar: calendar)
+        let endOfToday = calendar.startOfDay(for: calendar.adding(days: 1, to: now)).addingTimeInterval(-1)
+        let latestLog = logs.map(\.scheduledDate).max() ?? now
+        let end = max(now, endOfToday, latestLog)
+        guard start <= end else { return [] }
+        let all = occurrences(schedule: schedule, logs: logs, in: DateInterval(start: start, end: end), now: now, calendar: calendar)
+            .filter { $0.scheduledDate <= now || $0.state.isResolved || calendar.isDate($0.scheduledDate, inSameDayAs: now) }
         return Array(all.suffix(count))
     }
 

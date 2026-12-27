@@ -7,7 +7,11 @@ struct DebugGeometryProbe: ViewModifier {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     static var isEnabled: Bool {
-        ProcessInfo.processInfo.arguments.contains("-MiagoGeometryProbe")
+        ProcessInfo.processInfo.arguments.contains("-MiagoGeometryProbe") || isHidden
+    }
+
+    static var isHidden: Bool {
+        ProcessInfo.processInfo.arguments.contains("-MiagoGeometryProbeHidden")
     }
 
     func body(content: Content) -> some View {
@@ -17,13 +21,21 @@ struct DebugGeometryProbe: ViewModifier {
                     let insets = proxy.safeAreaInsets
                     let size = proxy.size
                     let fold = Self.foldDescription(proxy)
-                    let text = "fold \(fold) size \(Int(size.width))x\(Int(size.height)) safe t\(Int(insets.top)) l\(Int(insets.leading)) b\(Int(insets.bottom)) r\(Int(insets.trailing)) h:\(label(horizontal)) v:\(label(vertical)) type:\(String(describing: typeSize))"
-                    Text(verbatim: text)
-                        .font(.caption2.monospaced())
-                        .padding(4)
-                        .background(.yellow.opacity(0.85))
-                        .foregroundStyle(.black)
-                        .accessibilityIdentifier("debug.geometry")
+                    let text = "fold \(fold) size \(Int(size.width))x\(Int(size.height)) safe t\(Int(insets.top)) l\(Int(insets.leading)) b\(Int(insets.bottom)) r\(Int(insets.trailing)) h:\(label(horizontal)) v:\(label(vertical)) type:\(String(describing: typeSize)) origin \(Int(proxy.frame(in: .global).minX)),\(Int(proxy.frame(in: .global).minY))"
+                    if Self.isHidden {
+                        Color.clear
+                            .frame(width: 1, height: 1)
+                            .accessibilityElement()
+                            .accessibilityLabel(Text(verbatim: text))
+                            .accessibilityIdentifier("debug.geometry")
+                    } else {
+                        Text(verbatim: text)
+                            .font(.caption2.monospaced())
+                            .padding(4)
+                            .background(.yellow.opacity(0.85))
+                            .foregroundStyle(.black)
+                            .accessibilityIdentifier("debug.geometry")
+                    }
                 }
                 .allowsHitTesting(false)
             }
@@ -54,6 +66,18 @@ struct DebugGeometryProbe: ViewModifier {
 extension View {
     func debugGeometryProbe() -> some View {
         modifier(DebugGeometryProbe())
+    }
+
+    func sheetGeometryProbe() -> some View {
+        modifier(DebugGeometryProbe())
+    }
+}
+#else
+import SwiftUI
+
+extension View {
+    func sheetGeometryProbe() -> some View {
+        self
     }
 }
 #endif

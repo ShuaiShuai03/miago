@@ -8,7 +8,7 @@ final class JourneyUITests: XCTestCase {
     @MainActor
     private func launch(pet: String? = nil, open route: String? = nil, extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        var arguments = ["-MiagoInMemory", "-MiagoSeed", "sample", "-MiagoTab", "journey"]
+        var arguments = ["-MiagoInMemory", "-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-MiagoSeed", "sample", "-MiagoTab", "journey"]
         if let pet { arguments += ["-MiagoPet", pet] }
         if let route { arguments += ["-MiagoOpen", route] }
         app.launchArguments = arguments + extra
@@ -25,9 +25,11 @@ final class JourneyUITests: XCTestCase {
     private func scrollTo(_ element: XCUIElement, in app: XCUIApplication) {
         var attempts = 0
         while !(element.exists && element.isHittable) && attempts < 10 {
-            app.swipeUp(velocity: .slow)
+            app.surface.swipeUp(velocity: .slow)
             attempts += 1
         }
+        element.waitUntilSettled()
+        app.liftClearOfBottomBar(element)
     }
 
     @MainActor
@@ -46,7 +48,7 @@ final class JourneyUITests: XCTestCase {
 
     @MainActor
     private func goBack(in app: XCUIApplication) {
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapBack()
     }
 
     @MainActor
@@ -213,8 +215,8 @@ final class JourneyUITests: XCTestCase {
         let setup = app.buttons["preparing.item.homeSetup"]
         scrollTo(setup, in: app)
         XCTAssertTrue(setup.label.contains("For one cat, two boxes in separate places."), setup.label)
-        app.swipeDown(velocity: .fast)
-        app.swipeDown(velocity: .fast)
+        app.surface.swipeDown(velocity: .fast)
+        app.surface.swipeDown(velocity: .fast)
         app.buttons["Dog"].tap()
         scrollTo(setup, in: app)
         XCTAssertFalse(setup.label.contains("boxes"), setup.label)

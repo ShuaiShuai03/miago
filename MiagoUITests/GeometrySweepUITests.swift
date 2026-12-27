@@ -8,7 +8,7 @@ final class GeometrySweepUITests: XCTestCase {
         }
         let seconds = Double(ProcessInfo.processInfo.environment["MIAGO_SWEEP_SECONDS"] ?? UserDefaults.standard.string(forKey: "MiagoSweepSeconds") ?? "90") ?? 90
         let app = XCUIApplication()
-        app.launchArguments = ["-MiagoInMemory", "-MiagoSeed", "sample", "-MiagoGeometryProbe"]
+        app.launchArguments = ["-MiagoInMemory", "-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-MiagoSeed", "sample", "-MiagoGeometryProbe"]
         app.launch()
         let readout = app.staticTexts["debug.geometry"]
         XCTAssertTrue(readout.waitForExistence(timeout: 20))
