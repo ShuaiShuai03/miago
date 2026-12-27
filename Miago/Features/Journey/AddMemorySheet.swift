@@ -1,13 +1,250 @@
 import MiagoKit
+import PhotosUI
 import SwiftData
 import SwiftUI
 
 struct AddMemorySheet: View {
     let isLetter: Bool
+    @Query(sort: \Pet.sortIndex) private var pets: [Pet]
+    @Environment(AppSettings.self) private var settings
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        Text(verbatim: "AddMemorySheet")
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .miagoScreenBackground()
+        if let pet = CurrentPet.resolve(pets, settings: settings) {
+            MemoryForm(pet: pet, existing: nil, isLetter: isLetter) {
+                dismiss()
+            }
+        } else {
+            SheetScaffold(title: "New memory") {
+                EmptyStateView(title: "No pet yet", message: "Add a pet first, then their story can start here.")
+            }
+        }
+    }
+}
+
+struct MemoryForm: View {
+    let pet: Pet
+    let existing: Memory?
+    let isLetter: Bool
+    var onDone: () -> Void
+    @Environment(\.modelContext) private var context
+    @State private var caption: String
+    @State private var date: Date
+    @State private var photo: Data?
+    @State private var isMilestone: Bool
+    @State private var pickerItem: PhotosPickerItem?
+    @State private var isLoadingPhoto = false
+    @State private var photoFailed = false
+    @FocusState private var letterFocused: Bool
+    @ScaledMetric(relativeTo: .body) private var photoHeight: CGFloat = 180
+
+    init(pet: Pet, existing: Memory?, isLetter: Bool, onDone: @escaping () -> Void) {
+        self.pet = pet
+        self.existing = existing
+        self.isLetter = isLetter
+        self.onDone = onDone
+        _caption = State(initialValue: existing?.caption ?? "")
+        _date = State(initialValue: existing?.date ?? .now)
+        _photo = State(initialValue: existing?.photo)
+        _isMilestone = State(initialValue: existing?.isMilestone ?? false)
+    }
+
+    private var trimmed: String { caption.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+    private var canSave: Bool {
+        guard !isLoadingPhoto else { return false }
+        return isLetter ? !trimmed.isEmpty : (photo != nil || !trimmed.isEmpty)
+    }
+
+    private var title: LocalizedStringKey {
+        if isLetter { return existing == nil ? "A note" : "Edit note" }
+        return existing == nil ? "New memory" : "Edit memory"
+    }
+
+    var body: some View {
+        SheetScaffold(title: title, confirmTitle: "Save", confirmDisabled: !canSave, onConfirm: save) {
+            if isLetter {
+                letter
+            } else {
+                memory
+            }
+        }
+        .onChange(of: pickerItem) { _, item in
+            guard let item else { return }
+            loadPhoto(item)
+        }
+    }
+
+    @ViewBuilder private var letter: some View {
+        VStack(alignment: .leading, spacing: Space.s4) {
+            Text("Write a note to \(pet.displayName)")
+                .font(.mTitle3)
+                .foregroundStyle(.mTextPrimary)
+                .accessibilityAddTraits(.isHeader)
+            Text("Say whatever you would like to say. Take your time.")
+                .font(.mSubheadline)
+                .foregroundStyle(.mTextSecondary)
+        }
+        TextEditor(text: $caption)
+            .font(.mBody)
+            .focused($letterFocused)
+            .scrollContentBackground(.hidden)
+            .padding(Space.s12)
+            .frame(minHeight: 260)
+            .background(.mCard, in: RoundedRectangle(cornerRadius: Radius.r16, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: Radius.r16, style: .continuous)
+                    .strokeBorder(Tone.memorial.foreground.opacity(0.35), lineWidth: 1)
+            }
+            .accessibilityLabel(Text("Your note"))
+            .accessibilityIdentifier("memory.letter")
+        dateRow(tone: .memorial)
+        HStack(alignment: .firstTextBaseline, spacing: Space.s4) {
+            Image(systemName: "heart.fill")
+                .font(.caption2)
+                .accessibilityHidden(true)
+            Text("This note is only for you. It is kept with \(pet.displayName)’s story.")
+                .font(.mCaption)
+        }
+        .foregroundStyle(Tone.memorial.foreground)
+    }
+
+    @ViewBuilder private var memory: some View {
+        photoArea
+        if photoFailed {
+            BannerView(
+                "Couldn’t use that photo",
+                message: "Nothing was changed. Try a different one.",
+                tone: .neutral,
+                icon: "exclamationmark.circle.fill"
+            )
+        }
+        MiagoField(label: "Caption") {
+            TextField("What happened?", text: $caption, axis: .vertical)
+                .lineLimit(1...4)
+                .padding(.vertical, Space.s12)
+                .accessibilityIdentifier("memory.caption")
+        }
+        VStack(spacing: 0) {
+            datePicker(tone: .accent)
+            Divider().overlay(Color.mBorder).padding(.leading, Space.s16)
+            ToggleRow(icon: "star.fill", title: Text("Mark as a milestone"), isOn: $isMilestone)
+                .accessibilityIdentifier("memory.milestone")
+        }
+        .background(.mCard, in: RoundedRectangle(cornerRadius: Radius.r20, style: .continuous))
+        .miagoCardShadow()
+    }
+
+    private func dateRow(tone: Tone) -> some View {
+        datePicker(tone: tone)
+            .background(.mCard, in: RoundedRectangle(cornerRadius: Radius.r20, style: .continuous))
+            .miagoCardShadow()
+    }
+
+    private func datePicker(tone: Tone) -> some View {
+        DatePicker(selection: $date, in: ...Date.now, displayedComponents: .date) {
+            HStack(spacing: Space.s12) {
+                IconTile(systemName: "calendar", tone: tone, size: 34)
+                Text("Date")
+                    .font(.mBody)
+                    .foregroundStyle(.mTextPrimary)
+            }
+        }
+        .tint(tone.foreground)
+        .padding(.vertical, Space.s12)
+        .padding(.horizontal, Space.s16)
+        .frame(minHeight: 56)
+        .accessibilityIdentifier("memory.date")
+    }
+
+    @ViewBuilder private var photoArea: some View {
+        if photo != nil {
+            VStack(spacing: Space.s4) {
+                Color.clear
+                    .frame(height: photoHeight)
+                    .frame(maxWidth: .infinity)
+                    .overlay { PhotoView(data: photo) }
+                    .clipShape(RoundedRectangle(cornerRadius: Radius.r20, style: .continuous))
+                    .overlay {
+                        if isLoadingPhoto { ProgressView() }
+                    }
+                    .accessibilityLabel(Text("Chosen photo"))
+                HStack(spacing: Space.s8) {
+                    PhotosPicker("Change photo", selection: $pickerItem, matching: .images)
+                        .buttonStyle(.miago(.plain, fullWidth: false))
+                        .accessibilityIdentifier("memory.changePhoto")
+                    Button("Remove photo") {
+                        photo = nil
+                        pickerItem = nil
+                    }
+                    .buttonStyle(.miago(.plain, fullWidth: false))
+                    .accessibilityIdentifier("memory.removePhoto")
+                }
+            }
+        } else {
+            let label = AddPhotoLabel(isLoading: isLoadingPhoto, height: photoHeight)
+            PhotosPicker(selection: $pickerItem, matching: .images) {
+                label
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("memory.addPhoto")
+        }
+    }
+
+    private func loadPhoto(_ item: PhotosPickerItem) {
+        isLoadingPhoto = true
+        photoFailed = false
+        Task {
+            let data = try? await item.loadTransferable(type: Data.self)
+            let prepared = data.flatMap { UIImage(data: $0) }.flatMap { PhotoCodec.prepared($0) }
+            if let prepared {
+                photo = prepared
+            } else {
+                photoFailed = true
+            }
+            isLoadingPhoto = false
+        }
+    }
+
+    private func save() {
+        JourneyActions.saveMemory(
+            existing,
+            for: pet,
+            caption: caption,
+            date: date,
+            photo: isLetter ? nil : photo,
+            isMilestone: isLetter ? false : isMilestone,
+            isLetter: isLetter,
+            in: context
+        )
+        onDone()
+    }
+}
+
+private struct AddPhotoLabel: View {
+    let isLoading: Bool
+    let height: CGFloat
+
+    var body: some View {
+        VStack(spacing: Space.s8) {
+            if isLoading {
+                ProgressView()
+            } else {
+                Image(systemName: "photo.badge.plus")
+                    .font(.title2)
+                    .accessibilityHidden(true)
+            }
+            Text("Add a photo")
+                .font(.mSubheadline)
+        }
+        .foregroundStyle(.mTextSecondary)
+        .frame(maxWidth: .infinity)
+        .frame(height: height)
+        .background(.mSunken, in: RoundedRectangle(cornerRadius: Radius.r20, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: Radius.r20, style: .continuous)
+                .strokeBorder(.mBorderStrong, style: StrokeStyle(lineWidth: 1, dash: [5, 4]))
+        }
+        .contentShape(RoundedRectangle(cornerRadius: Radius.r20, style: .continuous))
     }
 }
