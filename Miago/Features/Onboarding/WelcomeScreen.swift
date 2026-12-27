@@ -89,19 +89,8 @@ struct WelcomeScreen: View {
     }
 
     private var wordmark: some View {
-        HStack(spacing: Space.s8) {
-            Image(systemName: "pawprint.fill")
-                .font(.system(size: 17, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: 36, height: 36)
-                .background(.white.opacity(0.24), in: RoundedRectangle(cornerRadius: Radius.r12, style: .continuous))
-                .accessibilityHidden(true)
-            Text("Miago")
-                .font(.mTitle3)
-                .foregroundStyle(.white)
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isHeader)
+        LogoLockup(markSize: 36, font: .mTitle3, markColor: .white, textColor: .white)
+            .accessibilityAddTraits(.isHeader)
     }
 
     private var content: some View {

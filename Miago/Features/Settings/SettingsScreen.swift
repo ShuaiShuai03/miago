@@ -101,6 +101,10 @@ struct SettingsScreen: View {
                 }
             }
 
+            LogoLockup(markSize: 28, font: .mHeadline)
+                .frame(maxWidth: .infinity)
+                .padding(.top, Space.s8)
+
             Text("Miago is free, has no ads and needs no account.")
                 .font(.mFootnote)
                 .foregroundStyle(.mTextSecondary)

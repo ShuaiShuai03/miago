@@ -45,6 +45,8 @@ targets:
         UIBackgroundModes: [remote-notification]
         UILaunchScreen:
           UIColorName: Canvas
+          UIImageName: LaunchMark
+          UIImageRespectsSafeAreaInsets: true
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         MiagoICloudContainer: $(MIAGO_ICLOUD_CONTAINER)
     entitlements:
