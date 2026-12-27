@@ -192,21 +192,6 @@ struct MemoryStrip: View {
     }
 }
 
-struct ActivityShareSheet: UIViewControllerRepresentable {
-    let items: [Any]
-
-    func makeUIViewController(context: Context) -> UIActivityViewController {
-        UIActivityViewController(activityItems: items, applicationActivities: nil)
-    }
-
-    func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
-}
-
-struct SharedFile: Identifiable {
-    let id = UUID()
-    let url: URL
-}
-
 struct ExternalLinkRow: View {
     let title: String
     let publisher: String

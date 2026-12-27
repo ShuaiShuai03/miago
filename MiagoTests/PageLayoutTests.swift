@@ -39,4 +39,18 @@ import Testing
         let columns = PageLayout.columns(width: 700, margin: 16, fold: fold)
         #expect(columns == PageLayout.columns(width: 700, margin: 16, fold: nil))
     }
+
+    @Test func scrollContentSplitsNearTheMiddle() {
+        #expect(ScreenScroll<Never>.splitIndex([false, false, false, false]) == 2)
+        #expect(ScreenScroll<Never>.splitIndex([false, false, false]) == 2)
+        #expect(ScreenScroll<Never>.splitIndex([false]) == 1)
+        #expect(ScreenScroll<Never>.splitIndex([]) == 0)
+    }
+
+    @Test func aHeadingIsNeverSeparatedFromWhatFollows() {
+        #expect(ScreenScroll<Never>.splitIndex([false, true, false, false]) == 3)
+        #expect(ScreenScroll<Never>.splitIndex([true, false, true, false]) == 2)
+        #expect(ScreenScroll<Never>.splitIndex([false, false, true, false]) == 2)
+        #expect(ScreenScroll<Never>.splitIndex([false, true, true, false]) == 1)
+    }
 }

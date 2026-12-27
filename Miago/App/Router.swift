@@ -95,6 +95,15 @@ final class AppRouter {
         }
     }
 
+    func replaceTop(with route: Route) {
+        switch selectedTab {
+        case .today: todayPath = Array(todayPath.dropLast()) + [route]
+        case .health: healthPath = Array(healthPath.dropLast()) + [route]
+        case .care: carePath = Array(carePath.dropLast()) + [route]
+        case .journey: journeyPath = Array(journeyPath.dropLast()) + [route]
+        }
+    }
+
     func open(_ route: Route, in tab: AppTab) {
         sheet = nil
         selectedTab = tab

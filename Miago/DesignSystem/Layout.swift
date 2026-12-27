@@ -8,23 +8,75 @@ nonisolated enum LayoutMetrics {
     static let cardSpacing: CGFloat = Space.s12
 }
 
+enum ScreenScrollPages: Sendable {
+    case automatic
+    case single
+}
+
+extension ContainerValues {
+    @Entry var keepsWithNext: Bool = false
+}
+
 struct ScreenScroll<Content: View>: View {
     var spacing: CGFloat = LayoutMetrics.sectionSpacing
     var maxWidth: CGFloat = LayoutMetrics.readableWidth
+    var pages: ScreenScrollPages = .automatic
     @ViewBuilder var content: () -> Content
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: spacing) {
-                content()
+        if pages == .automatic, PagesEnvironment.isTwoPage(horizontalSizeClass) {
+            FoldReader { size, fold in
+                let columns = PageLayout.columns(width: size.width, margin: LayoutMetrics.screenPadding, fold: fold)
+                ScrollView {
+                    Group(subviews: content()) { subviews in
+                        let split = Self.splitIndex(subviews.map { $0.containerValues.keepsWithNext })
+                        HStack(alignment: .top, spacing: columns.gutter) {
+                            VStack(alignment: .leading, spacing: spacing) {
+                                ForEach(subviews[..<split]) { $0 }
+                            }
+                            .frame(width: columns.leading, alignment: .topLeading)
+                            VStack(alignment: .leading, spacing: spacing) {
+                                ForEach(subviews[split...]) { $0 }
+                            }
+                            .frame(width: columns.trailing, alignment: .topLeading)
+                        }
+                    }
+                    .padding(.horizontal, LayoutMetrics.screenPadding)
+                    .padding(.vertical, Space.s16)
+                }
+                .scrollDismissesKeyboard(.interactively)
             }
-            .frame(maxWidth: maxWidth, alignment: .leading)
-            .padding(.horizontal, LayoutMetrics.screenPadding)
-            .padding(.vertical, Space.s16)
-            .frame(maxWidth: .infinity)
+            .miagoScreenBackground()
+        } else {
+            ScrollView {
+                VStack(alignment: .leading, spacing: spacing) {
+                    content()
+                }
+                .frame(maxWidth: maxWidth, alignment: .leading)
+                .padding(.horizontal, LayoutMetrics.screenPadding)
+                .padding(.vertical, Space.s16)
+                .frame(maxWidth: .infinity)
+            }
+            .scrollDismissesKeyboard(.interactively)
+            .miagoScreenBackground()
         }
-        .scrollDismissesKeyboard(.interactively)
-        .miagoScreenBackground()
+    }
+
+    nonisolated static func splitIndex(_ keepsWithNext: [Bool]) -> Int {
+        let count = keepsWithNext.count
+        guard count > 1 else { return count }
+        var index = (count + 1) / 2
+        while index < count, index > 0, keepsWithNext[index - 1] {
+            index += 1
+        }
+        if index >= count {
+            index = (count + 1) / 2
+            while index > 1, keepsWithNext[index - 1] {
+                index -= 1
+            }
+        }
+        return index
     }
 }
 
@@ -66,6 +118,7 @@ struct GroupLabel: View {
             .foregroundStyle(.mTextSecondary)
             .padding(.horizontal, Space.s4)
             .accessibilityAddTraits(.isHeader)
+            .containerValue(\.keepsWithNext, true)
     }
 }
 
@@ -111,7 +164,7 @@ struct SheetScaffold<Content: View>: View {
 
     var body: some View {
         NavigationStack {
-            ScreenScroll(spacing: Space.s16) {
+            ScreenScroll(spacing: Space.s16, pages: .single) {
                 content()
             }
             .navigationTitle(title)

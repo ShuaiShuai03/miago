@@ -61,6 +61,7 @@ struct SectionHeader<Trailing: View>: View {
                 .foregroundStyle(.mAccent)
         }
         .padding(.horizontal, Space.s4)
+        .containerValue(\.keepsWithNext, true)
     }
 }
 

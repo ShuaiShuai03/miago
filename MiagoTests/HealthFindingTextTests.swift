@@ -174,10 +174,10 @@ enum HealthTestSupport {
 
         let trend = try #require(report.finding(.weightTrend))
         #expect(FindingText.title(trend, context: context) == "Weight trending up")
-        #expect(medicines.status == .watch)
-        #expect(FindingText.title(medicines, context: context) == "A dose is overdue")
-        #expect(report.findings.filter { $0.status == .watch }.prefix(2).map(\.id) == [.medicines, .bodyCondition])
-        #expect(FindingText.headline(report, context: context) == "A dose needs attention and weight is above ideal.")
+        #expect(medicines.status == .onTrack)
+        #expect(FindingText.title(medicines, context: context) == "Medicines given on schedule")
+        #expect(report.findings.filter { $0.status == .watch }.prefix(2).map(\.id) == [.bodyCondition, .treats])
+        #expect(FindingText.headline(report, context: context) == "Weight is above ideal and treats were over the allowance on 4 of the last 7 days.")
         #expect(FindingText.dataSources(report.dataSources, context: context).hasPrefix("From her profile, 3 weights"))
 
         let methodLines = body.method.map { FindingText.method($0, context: context) }
