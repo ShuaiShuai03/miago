@@ -168,5 +168,6 @@ enum KeepsakeBook {
     private static func drawFooter(page: Int, name: String, in bounds: CGRect) {
         let secondary = color("TextTertiary", fallback: .gray)
         draw("\(name) · \(page)", font: font(10, .regular), color: secondary, in: CGRect(x: margin, y: bounds.height - margin + 14, width: bounds.width - margin * 2, height: 16), alignment: .center)
+        BrandPDF.drawLockup(trailing: bounds.width - margin, bottom: bounds.height - margin + 30, height: 12)
     }
 }

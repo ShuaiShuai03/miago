@@ -267,7 +267,9 @@ enum VetSummary {
                 y += bodyHeight + 16
             }
 
-            footer.draw(with: CGRect(x: margin, y: page.height - margin - footerHeight, width: width, height: footerHeight), options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil)
+            let lockup = BrandPDF.lockupSize(height: 14)
+            footer.draw(with: CGRect(x: margin, y: page.height - margin - footerHeight, width: width - lockup.width - 12, height: footerHeight), options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil)
+            BrandPDF.drawLockup(trailing: page.width - margin, bottom: page.height - margin)
         }
     }
 
