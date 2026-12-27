@@ -64,7 +64,9 @@ enum SampleData {
         ]
         pet.bodyConditions = [BodyConditionEntry(date: day(-6, 10, 15, from: now), ribs: .needPressure, waist: .slight, tummy: .slightTuck, score: 6)]
 
-        let flea = Treatment(kind: .parasite, name: String(localized: "Flea and tick treatment"), frequency: .monthly, startDate: day(-335, 8, 0, from: now))
+        let fleaToday = day(0, 8, 0, from: now)
+        let fleaStart = calendar.date(byAdding: .month, value: -11, to: fleaToday) ?? fleaToday
+        let flea = Treatment(kind: .parasite, name: String(localized: "Flea and tick treatment"), frequency: .monthly, startDate: fleaStart)
         flea.doseAmount = 1
         flea.doseUnit = String(localized: "pipette")
         flea.form = String(localized: "Spot-on")
@@ -72,10 +74,10 @@ enum SampleData {
         flea.prescriber = "Dr Lin"
         flea.clinic = "City Paws"
         var fleaDoses: [DoseLog] = []
-        for month in 1...11 {
-            guard let scheduled = calendar.date(byAdding: .month, value: month - 11, to: day(-30, 8, 0, from: now)) else { continue }
-            if month == 5 { continue }
-            let lateDays = month == 10 ? 3 : 0
+        for month in 0...10 {
+            guard let scheduled = calendar.date(byAdding: .month, value: month, to: fleaStart) else { continue }
+            if month == 4 { continue }
+            let lateDays = month == 9 ? 3 : 0
             let given = calendar.date(byAdding: .day, value: lateDays, to: scheduled) ?? scheduled
             fleaDoses.append(DoseLog(scheduledDate: scheduled, status: .given, givenAt: calendar.date(byAdding: .hour, value: 1, to: given), loggedAt: given))
         }
