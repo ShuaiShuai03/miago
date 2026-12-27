@@ -124,17 +124,38 @@ struct GroupLabel: View {
 
 struct BottomActionBar<Content: View>: View {
     @ViewBuilder var content: () -> Content
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @State private var columns: PageLayout.Columns?
 
     var body: some View {
-        VStack(spacing: Space.s8) {
-            content()
+        Group {
+            if PagesEnvironment.isTwoPage(horizontalSizeClass), let columns {
+                HStack(spacing: 0) {
+                    Color.clear.frame(width: columns.leading + columns.gutter, height: 1)
+                    VStack(spacing: Space.s8) {
+                        content()
+                    }
+                    .frame(width: columns.trailing)
+                }
+                .padding(.horizontal, LayoutMetrics.screenPadding)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                VStack(spacing: Space.s8) {
+                    content()
+                }
+                .frame(maxWidth: LayoutMetrics.readableWidth)
+                .padding(.horizontal, LayoutMetrics.screenPadding)
+                .frame(maxWidth: .infinity)
+            }
         }
-        .frame(maxWidth: LayoutMetrics.readableWidth)
-        .padding(.horizontal, LayoutMetrics.screenPadding)
         .padding(.top, Space.s12)
         .padding(.bottom, Space.s8)
-        .frame(maxWidth: .infinity)
         .background(.mCanvas)
+        .onGeometryChange(for: PageLayout.Columns.self) { proxy in
+            PageLayout.columns(width: proxy.size.width, margin: LayoutMetrics.screenPadding, fold: PageLayout.fold(in: proxy))
+        } action: { value in
+            columns = value
+        }
     }
 }
 

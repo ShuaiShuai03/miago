@@ -18,6 +18,13 @@ nonisolated enum PageLayout {
         var trailing: CGFloat
     }
 
+    static func fold(in proxy: GeometryProxy) -> CGRect? {
+        if #available(iOS 27.1, *) {
+            return proxy.reservedRegions(kind: .division, options: [.includeInactive]).first?.frame
+        }
+        return nil
+    }
+
     static func columns(width: CGFloat, margin: CGFloat, fold: CGRect?) -> Columns {
         let usable = max(0, width - margin * 2)
         if let fold, fold.height > fold.width, fold.minX > margin + 160, fold.maxX < width - margin - 160 {
@@ -37,15 +44,8 @@ struct FoldReader<Content: View>: View {
 
     var body: some View {
         GeometryReader { proxy in
-            content(proxy.size, Self.fold(in: proxy))
+            content(proxy.size, PageLayout.fold(in: proxy))
         }
-    }
-
-    private static func fold(in proxy: GeometryProxy) -> CGRect? {
-        if #available(iOS 27.1, *) {
-            return proxy.reservedRegions(kind: .division, options: [.includeInactive]).first?.frame
-        }
-        return nil
     }
 }
 
