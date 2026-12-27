@@ -36,3 +36,15 @@ xcodebuild -project Miago.xcodeproj -scheme Miago -destination 'platform=iOS Sim
 ```
 
 UI tests launch the app with `-MiagoInMemory` and optionally `-MiagoSeed sample`, which uses an in-memory store and separate settings.
+
+## Building screens
+
+- The approved design is the Figma prototype. Screens match its layout, wording, hierarchy and tone. Each screen is one file in its `Miago/Features/<Area>` folder; the view names and initialisers are fixed by `Miago/App/RootView.swift`.
+- Use the design system only: `ScreenScroll`, `ScreenSection`, `GroupLabel`, `SheetScaffold`, `bottomActions`, `miagoCard()`, `RowGroup` + `ListRow`, `BannerView`/`Banner.View`, `Chip`, `IconTile`, `CheckCircle`, `RingProgress`, `CitationRow`, `SourceLine`, `WhyLine`, `EmptyStateView`, `SkeletonBlock`, `MiagoField`, `FlowLayout`, `PetAvatar`, `PetContextRow`, `HeroPhoto`, `PhotoView`, button styles `.miagoPrimary/.miagoSecondary/.miagoTonal/.miagoMedical/.miagoDestructive/.miagoPlain/.miagoSmall`, `Tone`, `Space`, `Radius`, fonts `.m…`, colours `.m…`. Add a component to `DesignSystem` only when two areas need it.
+- Tone: medical is teal (`Tone.medical`) and time-sensitive; snacks are amber (`Tone.caution`) and quiet; routine is the apricot accent; rose (`Tone.urgent`) is only for "see a vet now"; dusk lavender (`Tone.memorial`) is for comfort care and remembrance, with gentler wording.
+- Navigation: `@Environment(AppRouter.self)`; `router.push(.route)`, `router.present(.sheet)`, `router.replaceSheet(with:)`. Sheets close with `@Environment(\.dismiss)`.
+- Current pet: `@Query(sort: \Pet.sortIndex) var pets`, `@Environment(AppSettings.self) var settings`, `CurrentPet.resolve(pets, settings: settings)`. Screens show an `EmptyStateView` when the data they need is missing.
+- Data: SwiftData through `@Environment(\.modelContext)`. Set the child's `pet` (or `treatment`) and insert it. Display values through `Fmt` and the label extensions in `Services/Formatting.swift`; weights respect `settings.weightUnit`.
+- Logic comes from `MiagoKit`; screens turn its typed results into sentences. No health thresholds, schedules or reminder rules in views.
+- Width-adaptive, Dynamic Type through accessibility sizes, dark mode, VoiceOver labels on icon-only controls, 44 pt touch targets. Main controls get an `accessibilityIdentifier` named `area.element` for UI tests.
+- Debug launch arguments for checking a screen: `-MiagoInMemory -MiagoSeed sample|cat|puppy|senior`, `-MiagoPet <name>`, `-MiagoTab today|health|care|journey`, `-MiagoCareSegment medical|snacks|routine`, `-MiagoOpen <route>` or `-MiagoOpen sheet:<name>` (names are in `Miago/App/DebugLaunch.swift`), `-MiagoBreedOutcome match|mixed|unclear|failed`, and the system `-AppleLanguages (zh-Hans)`.

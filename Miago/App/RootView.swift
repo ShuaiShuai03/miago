@@ -31,6 +31,11 @@ struct RootView: View {
             SheetDestination(route: route)
                 .environment(router)
         }
+        .task {
+            #if DEBUG
+            DebugLaunch.apply(router: router, settings: settings, pets: pets)
+            #endif
+        }
         .onChange(of: pets.map(\.id)) { _, ids in
             if let selected = settings.selectedPetID, !ids.contains(selected) {
                 settings.selectedPetID = nil
