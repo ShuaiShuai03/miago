@@ -45,7 +45,7 @@ final class OnboardingUITests: XCTestCase {
         let field = app.textFields["onboarding.name"]
         XCTAssertTrue(field.waitForExistence(timeout: timeout))
         field.tap()
-        field.typeText(name)
+        field.typeText(name + "\n")
     }
 
     @MainActor

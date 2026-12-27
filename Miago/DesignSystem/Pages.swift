@@ -10,7 +10,7 @@ nonisolated enum PageLayout {
         return twoPageDefault
     }
 
-    static let twoPageDefault = false
+    static let twoPageDefault = true
 
     struct Columns: Equatable, Sendable {
         var leading: CGFloat

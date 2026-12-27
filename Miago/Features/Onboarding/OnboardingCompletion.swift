@@ -64,6 +64,11 @@ enum OnboardingCompletion {
             throw error
         }
         settings.selectedPetID = pet.id
+        if pet.status == .active {
+            CareActions.addSuggestedRoutines(to: pet, in: context, now: now)
+        } else {
+            CareActions.saved(context)
+        }
         return pet
     }
 
