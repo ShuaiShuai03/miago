@@ -36,6 +36,7 @@ struct MiagoApp: App {
             defaults = .standard
         }
         let settings = AppSettings(defaults: defaults)
+        LanguageSwitch.apply(settings.language)
         let result = Persistence.makeContainer(inMemory: options.inMemory, cloudSync: settings.iCloudSyncEnabled)
         self.options = options
         self.container = result.container
@@ -53,6 +54,8 @@ struct MiagoApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                .id(settings.language)
+                .environment(\.locale, LanguageSwitch.locale(for: settings.language))
                 .environment(settings)
                 .environment(\.syncState, syncState)
                 .preferredColorScheme(settings.appearance.colorScheme)

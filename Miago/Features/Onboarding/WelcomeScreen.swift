@@ -25,7 +25,7 @@ struct WelcomeScreen: View {
     private func stacked(_ proxy: GeometryProxy) -> some View {
         ScrollView {
             VStack(spacing: 0) {
-                hero(wordmarkInsets: EdgeInsets())
+                hero(wordmarkInsets: EdgeInsets(top: proxy.safeAreaInsets.top, leading: 0, bottom: 0, trailing: 0))
                     .frame(minHeight: minimumHeroHeight(in: proxy.size), maxHeight: .infinity)
                 content
                     .frame(maxWidth: LayoutMetrics.readableWidth, alignment: .leading)
@@ -77,6 +77,13 @@ struct WelcomeScreen: View {
                     startPoint: .center,
                     endPoint: .bottom
                 )
+            }
+            .overlay(alignment: .topTrailing) {
+                LanguageButton(showsName: true)
+                    .foregroundStyle(.white)
+                    .glassEffect(.regular.interactive(), in: .capsule)
+                    .padding(.trailing, LayoutMetrics.screenPadding + wordmarkInsets.trailing)
+                    .padding(.top, Space.s12 + wordmarkInsets.top)
             }
             .overlay(alignment: .bottomLeading) {
                 wordmark

@@ -18,7 +18,7 @@ extension ReferenceTopic {
 extension Reference {
     var detail: String {
         if let year {
-            return "\(publisher), \(year.formatted(.number.grouping(.never)))"
+            return "\(publisher), \(year.formatted(.number.grouping(.never).locale(LanguageSwitch.locale)))"
         }
         return publisher
     }

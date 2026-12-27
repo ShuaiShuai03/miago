@@ -40,6 +40,12 @@ final class AppSettings {
     var quietStartMinute: Int { didSet { defaults.set(quietStartMinute, forKey: Keys.quietStart) } }
     var quietEndMinute: Int { didSet { defaults.set(quietEndMinute, forKey: Keys.quietEnd) } }
     var notificationsSayWhy: Bool { didSet { defaults.set(notificationsSayWhy, forKey: Keys.sayWhy) } }
+    var language: AppLanguage {
+        didSet {
+            LanguageSwitch.persist(language, in: defaults)
+            LanguageSwitch.apply(language)
+        }
+    }
     var hasOnboarded: Bool { didSet { defaults.set(hasOnboarded, forKey: Keys.hasOnboarded) } }
     var lastSyncDate: Date? { didSet { defaults.set(lastSyncDate, forKey: Keys.lastSync) } }
 
@@ -65,6 +71,7 @@ final class AppSettings {
         quietStartMinute = defaults.integer(forKey: Keys.quietStart)
         quietEndMinute = defaults.integer(forKey: Keys.quietEnd)
         notificationsSayWhy = defaults.bool(forKey: Keys.sayWhy)
+        language = LanguageSwitch.stored(in: defaults)
         hasOnboarded = defaults.bool(forKey: Keys.hasOnboarded)
         lastSyncDate = defaults.object(forKey: Keys.lastSync) as? Date
     }

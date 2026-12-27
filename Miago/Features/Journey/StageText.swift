@@ -75,7 +75,7 @@ enum StageText {
 
     static func approximateYears(_ value: Double) -> String {
         let rounded = (value * 2).rounded() / 2
-        let number = rounded.formatted(.number.precision(.fractionLength(0...1)))
+        let number = rounded.formatted(.number.precision(.fractionLength(0...1)).locale(LanguageSwitch.locale))
         return rounded == 1 ? String(localized: "1 year") : String(localized: "\(number) years")
     }
 
@@ -111,7 +111,7 @@ enum StageText {
         case .welcomeHome:
             let period = String(localized: "the first \(welcomeDaysTotal) days")
             guard let homeDate else { return period.sentenceCased }
-            return String(localized: "\(homeDate.formatted(.dateTime.month(.abbreviated).year())) · \(period)")
+            return String(localized: "\(homeDate.formatted(.dateTime.month(.abbreviated).year().locale(LanguageSwitch.locale))) · \(period)")
         case .juvenile:
             let end = bandStart(species, .youngAdult) ?? ""
             return String(localized: "Birth to \(end)")

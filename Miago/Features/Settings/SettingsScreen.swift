@@ -44,17 +44,16 @@ struct SettingsScreen: View {
                     .accessibilityIdentifier("settings.units")
 
                     Button {
-                        if let url = SystemSettingsLink.app { openURL(url) }
+                        router.present(.language)
                     } label: {
                         DetailRow(
                             icon: "globe",
                             title: Text("Language"),
                             subtitle: Text("English and 简体中文"),
-                            value: Text(verbatim: Self.currentLanguageName)
+                            value: Text(verbatim: settings.language == .system ? AppLanguage.systemLanguageName : settings.language.nativeName)
                         )
                     }
                     .buttonStyle(.plain)
-                    .accessibilityHint(Text("Opens Miago in iOS Settings, where you choose the app language"))
                     .accessibilityIdentifier("settings.language")
 
                     Menu {
@@ -153,12 +152,6 @@ struct SettingsScreen: View {
         case .light: Text("Light")
         case .dark: Text("Dark")
         }
-    }
-
-    private static var currentLanguageName: String {
-        let code = Bundle.main.preferredLocalizations.first ?? "en"
-        let locale = Locale(identifier: code)
-        return locale.localizedString(forIdentifier: code)?.capitalized(with: locale) ?? code
     }
 
     private static var versionText: String {

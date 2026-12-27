@@ -241,7 +241,7 @@ enum StageGuideText {
         case (.cat, .senior):
             lines.append(String(localized: "Cats are counted as senior after their \(ordinal(LifeStages.catSeniorAfterYears)) birthday."))
             if let date = result?.seniorStartDate, result?.stage != .senior {
-                lines.append(String(localized: "For \(petName) that is from \(date.formatted(.dateTime.month(.wide).year()))."))
+                lines.append(String(localized: "For \(petName) that is from \(date.formatted(.dateTime.month(.wide).year().locale(LanguageSwitch.locale)))."))
             }
         case (.dog, .juvenile):
             let end = StageText.bandStart(.dog, .youngAdult) ?? ""

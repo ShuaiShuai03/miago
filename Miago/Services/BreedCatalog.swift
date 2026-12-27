@@ -10,7 +10,7 @@ nonisolated struct Breed: Codable, Identifiable, Hashable, Sendable {
     var sizeClass: SizeClass?
 
     var name: String {
-        let language = Locale.current.language.languageCode?.identifier ?? "en"
+        let language = LanguageSwitch.locale.language.languageCode?.identifier ?? "en"
         return language == "zh" && !nameZhHans.isEmpty ? nameZhHans : nameEn
     }
 }

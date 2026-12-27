@@ -50,9 +50,11 @@
 		4A9A0DF1DD135AE7993B1975 /* SettingsAIScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BBC1C3F5A3BA451C4859A4A /* SettingsAIScreen.swift */; };
 		4AF923A7D71A2E9A7CDBBA4A /* DataExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 961B60431A8D79B1BFC00292 /* DataExport.swift */; };
 		4B0B0B33C5C4610035C835E7 /* CareMedicalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F853788C8B65FC7387F1153B /* CareMedicalTests.swift */; };
+		4B61E4EE4FD0C2E86EE1B8B0 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD0F62E88E536D5BBEFCAE4B /* AppLanguage.swift */; };
 		509B8DBC005A67EB78CC4932 /* ReminderDetailSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 733641455672D4FF5C9F9904 /* ReminderDetailSheet.swift */; };
 		51D25416FCAC0166B7FCC452 /* NotificationScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD044C687EB7077C16EF0D4F /* NotificationScheduler.swift */; };
 		52B1E3475C9E75FF5E0EDD36 /* ProfileLifeStageText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654B41C778B38FC0E0B92FD5 /* ProfileLifeStageText.swift */; };
+		53C3B107C95CF358E24C5134 /* LanguageSwitchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 594E0228F81B2E0FD5E7A8A8 /* LanguageSwitchTests.swift */; };
 		5553559A7C2094884DF3B382 /* LicencesScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 914096BE6C74E93E042D6CE3 /* LicencesScreen.swift */; };
 		559C6CDE5A963A22649613DE /* HealthLogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2197D90D376D0B0DD481AAA2 /* HealthLogTests.swift */; };
 		5A5123A02D71592A8B9B380C /* HealthFindingTextTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 338A59AA8F4BD5A747A86693 /* HealthFindingTextTests.swift */; };
@@ -90,6 +92,7 @@
 		87751AC87554B02A4C7FD331 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B89401BFA19FC38B46C517DB /* InfoPlist.xcstrings */; };
 		89F95B70C8DECE7BD7961173 /* LogActivitySheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29DACD2DD0620000AC17968C /* LogActivitySheet.swift */; };
 		8CD2281DAF06EA8046EF4743 /* HealthDisclaimerScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = D39C8BE00821BFBABC5D4FAA /* HealthDisclaimerScreen.swift */; };
+		8FA1D63CA5217B263AAC0E55 /* LanguageSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8882720AF3C21759337DB8FE /* LanguageSheet.swift */; };
 		8FD9620852C50B335A244F36 /* ReminderText.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABBF162A126F398892768D0B /* ReminderText.swift */; };
 		91101D489F559D03426401FB /* SettingsReferencesScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4350123ACD3AF0024023AC47 /* SettingsReferencesScreen.swift */; };
 		92418EDC43B699FA2845772B /* JourneyActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12CD6C187AAEAC0A1E48E1AD /* JourneyActions.swift */; };
@@ -105,6 +108,7 @@
 		A04435182E5FD41FE3A62AA5 /* CareScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = EABC6585095B26CB61EEC181 /* CareScreen.swift */; };
 		A0C5FC3DA6CEC93A3070269E /* Breeds.json in Resources */ = {isa = PBXBuildFile; fileRef = CB0E1789D4930DBEF19DEB27 /* Breeds.json */; };
 		A16A17772077A1044A64662B /* JourneyScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B4E5F603598256EF97850C /* JourneyScreen.swift */; };
+		A48A11721FD89C7D717AE503 /* LanguageUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA1BA21865336C3B191F3102 /* LanguageUITests.swift */; };
 		A6EEE7948CF4F673B741E8B5 /* HealthLogScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF87E08F343F0DB68D26FFEF /* HealthLogScreen.swift */; };
 		A7AE0FFB69DB286AE56F22E2 /* DataExportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01E219FAA4ED2688D0C6134E /* DataExportTests.swift */; };
 		A7BFFB5FFC545D4FB1E113BC /* LogDoseSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A590168FAD0FB7821244D62 /* LogDoseSheet.swift */; };
@@ -241,6 +245,7 @@
 		51F0FADDBD697F9950001892 /* SettingsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsUITests.swift; sourceTree = "<group>"; };
 		5543C06D34FDC5D0F1B71397 /* CareMedicalViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CareMedicalViews.swift; sourceTree = "<group>"; };
 		57F468171497EE8755653D56 /* CareText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CareText.swift; sourceTree = "<group>"; };
+		594E0228F81B2E0FD5E7A8A8 /* LanguageSwitchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageSwitchTests.swift; sourceTree = "<group>"; };
 		597F7FB042AF9CA453B65235 /* OnboardingCompletion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingCompletion.swift; sourceTree = "<group>"; };
 		5C1B8D1AFA7D995256A177E2 /* CareSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CareSupport.swift; sourceTree = "<group>"; };
 		5F2A07122ED87E1A414FBEDA /* BreedPickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreedPickerSheet.swift; sourceTree = "<group>"; };
@@ -266,6 +271,7 @@
 		8509DB77931A257E4D985E7E /* JourneyChecklists.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JourneyChecklists.swift; sourceTree = "<group>"; };
 		856903858E3BB0228FBC5D32 /* BreedIdentifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreedIdentifier.swift; sourceTree = "<group>"; };
 		8765484BE27F1CCAB590847B /* WelcomeHomeScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeHomeScreen.swift; sourceTree = "<group>"; };
+		8882720AF3C21759337DB8FE /* LanguageSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageSheet.swift; sourceTree = "<group>"; };
 		89BF4DF57D61544460D0F146 /* JourneyStageTextTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JourneyStageTextTests.swift; sourceTree = "<group>"; };
 		8A0AEEDC62927D2929D8DB97 /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
 		8B2306623343543460B60A8E /* TodayText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayText.swift; sourceTree = "<group>"; };
@@ -296,6 +302,7 @@
 		AA9268595F4044BB3C6D296F /* AddSnackSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddSnackSheet.swift; sourceTree = "<group>"; };
 		AA974BEC5FB3192158DED5C7 /* LogWeightSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogWeightSheet.swift; sourceTree = "<group>"; };
 		ABBF162A126F398892768D0B /* ReminderText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderText.swift; sourceTree = "<group>"; };
+		AD0F62E88E536D5BBEFCAE4B /* AppLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguage.swift; sourceTree = "<group>"; };
 		AF23BB8DDF7F36349F05F715 /* BreedLimitsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreedLimitsScreen.swift; sourceTree = "<group>"; };
 		AF88871BDEA7C65FB6577649 /* LogNoteSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogNoteSheet.swift; sourceTree = "<group>"; };
 		B083D724E8F39B71D7B13D5D /* Elements.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Elements.swift; sourceTree = "<group>"; };
@@ -326,6 +333,7 @@
 		D39C8BE00821BFBABC5D4FAA /* HealthDisclaimerScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthDisclaimerScreen.swift; sourceTree = "<group>"; };
 		D7CFD69E124FD658B09D1CBC /* NotificationPermission.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationPermission.swift; sourceTree = "<group>"; };
 		D8818FB38463E2BDFE89242D /* SeniorCheckInScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeniorCheckInScreen.swift; sourceTree = "<group>"; };
+		DA1BA21865336C3B191F3102 /* LanguageUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageUITests.swift; sourceTree = "<group>"; };
 		DA43488CBF6E7E1E6A88AD23 /* CareSnackViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CareSnackViews.swift; sourceTree = "<group>"; };
 		DB74400D5CA2516341AB82D2 /* CareUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CareUITests.swift; sourceTree = "<group>"; };
 		DC1384D7CDBF6790798078BF /* CareSnackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CareSnackTests.swift; sourceTree = "<group>"; };
@@ -429,6 +437,7 @@
 			isa = PBXGroup;
 			children = (
 				D39C8BE00821BFBABC5D4FAA /* HealthDisclaimerScreen.swift */,
+				8882720AF3C21759337DB8FE /* LanguageSheet.swift */,
 				914096BE6C74E93E042D6CE3 /* LicencesScreen.swift */,
 				D7CFD69E124FD658B09D1CBC /* NotificationPermission.swift */,
 				3BBC1C3F5A3BA451C4859A4A /* SettingsAIScreen.swift */,
@@ -454,6 +463,7 @@
 				0F1F2D4F07E78A9C535D4D37 /* JourneyChecklistTests.swift */,
 				89BF4DF57D61544460D0F146 /* JourneyStageTextTests.swift */,
 				F6A664C8FB641194CDC93667 /* JourneyTextTests.swift */,
+				594E0228F81B2E0FD5E7A8A8 /* LanguageSwitchTests.swift */,
 				176F12699854D497CB7D17C1 /* LocalisationTests.swift */,
 				E41F1EE74B6B2C1403F569CD /* NotificationPlannerTests.swift */,
 				477941F5805B27B8ED0E1A9B /* OnboardingCompletionTests.swift */,
@@ -500,6 +510,7 @@
 		85FF537CF6D0D2C806934D53 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				AD0F62E88E536D5BBEFCAE4B /* AppLanguage.swift */,
 				21D390EBAD2ABCD7A37A6BF2 /* AppSettings.swift */,
 				B53B8D8E55A314A03E0C476B /* DebugGeometryProbe.swift */,
 				79646EEA7E371D27DB12EAB4 /* DebugLaunch.swift */,
@@ -683,6 +694,7 @@
 				A62223433E1E935E09E02C24 /* GeometrySweepUITests.swift */,
 				46ECF77F674F487C519D1FB4 /* HealthUITests.swift */,
 				7D70300593E585E26456A345 /* JourneyUITests.swift */,
+				DA1BA21865336C3B191F3102 /* LanguageUITests.swift */,
 				EFCF6F27FE355EBCF4055312 /* LaunchUITests.swift */,
 				2E409DBD4D15B4E44CE4CF9F /* LocalisationUITests.swift */,
 				7AE434FAB4BC84566FB2B133 /* OnboardingUITests.swift */,
@@ -833,6 +845,7 @@
 				77780951BB02FA289E526B25 /* JourneyChecklistTests.swift in Sources */,
 				AC75D7526C24B4039AB29B55 /* JourneyStageTextTests.swift in Sources */,
 				0CDE34340C551077FECC8F04 /* JourneyTextTests.swift in Sources */,
+				53C3B107C95CF358E24C5134 /* LanguageSwitchTests.swift in Sources */,
 				B900EF8F2B953922075E0FDB /* LocalisationTests.swift in Sources */,
 				F95D52FF480BB850843FA81B /* NotificationPlannerTests.swift in Sources */,
 				0C17D200A0B783F24308C3C5 /* OnboardingCompletionTests.swift in Sources */,
@@ -853,6 +866,7 @@
 				78E80B7B429B488C96EDAC29 /* AddPhotoStep.swift in Sources */,
 				4A0C52874E46BAA472166559 /* AddSnackSheet.swift in Sources */,
 				964B4A78524CA3C28C4E689C /* AddTreatmentSheet.swift in Sources */,
+				4B61E4EE4FD0C2E86EE1B8B0 /* AppLanguage.swift in Sources */,
 				861D1919EF808CD9A73864E7 /* AppSettings.swift in Sources */,
 				C4CAD386A4529203147E115C /* AssessmentResultScreen.swift in Sources */,
 				EA1CA2FF5999DED30DD502CB /* AssessmentRunScreen.swift in Sources */,
@@ -899,6 +913,7 @@
 				A16A17772077A1044A64662B /* JourneyScreen.swift in Sources */,
 				6E7BDC951B5654B00F0BF318 /* JourneyText.swift in Sources */,
 				7EFCF7217824109E64684FB5 /* KeepsakeBook.swift in Sources */,
+				8FA1D63CA5217B263AAC0E55 /* LanguageSheet.swift in Sources */,
 				633FD44F5912FF10A77D28F5 /* Layout.swift in Sources */,
 				5553559A7C2094884DF3B382 /* LicencesScreen.swift in Sources */,
 				89F95B70C8DECE7BD7961173 /* LogActivitySheet.swift in Sources */,
@@ -977,6 +992,7 @@
 				744D775481189499F5AD9968 /* GeometrySweepUITests.swift in Sources */,
 				CAD8039C826D82018C2FE686 /* HealthUITests.swift in Sources */,
 				49B763A8D3E3F0273A594FE3 /* JourneyUITests.swift in Sources */,
+				A48A11721FD89C7D717AE503 /* LanguageUITests.swift in Sources */,
 				FF08A2F0EF93BA897618200F /* LaunchUITests.swift in Sources */,
 				759209D7BC63179FA0378D71 /* LocalisationUITests.swift in Sources */,
 				36572DDB41394047B5DC830D /* OnboardingUITests.swift in Sources */,

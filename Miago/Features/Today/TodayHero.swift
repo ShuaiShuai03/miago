@@ -88,6 +88,9 @@ struct TodayHero: View {
                 .foregroundStyle(.white)
                 .glassEffect(.regular.interactive(), in: .capsule)
             Spacer(minLength: Space.s8)
+            LanguageButton()
+                .foregroundStyle(.white)
+                .glassEffect(.regular.interactive(), in: .circle)
             TodaySettingsButton(action: onSettings)
                 .foregroundStyle(.white)
                 .glassEffect(.regular.interactive(), in: .circle)
@@ -175,10 +178,17 @@ struct TodayCompactHeader: View {
     }
 
     private var gear: some View {
-        TodaySettingsButton(action: onSettings)
-            .foregroundStyle(.mTextPrimary)
-            .frame(width: 44, height: 44)
-            .background(.mCard, in: Circle())
-            .miagoCardShadow()
+        HStack(spacing: Space.s8) {
+            LanguageButton()
+                .foregroundStyle(.mTextPrimary)
+                .frame(width: 44, height: 44)
+                .background(.mCard, in: Circle())
+                .miagoCardShadow()
+            TodaySettingsButton(action: onSettings)
+                .foregroundStyle(.mTextPrimary)
+                .frame(width: 44, height: 44)
+                .background(.mCard, in: Circle())
+                .miagoCardShadow()
+        }
     }
 }

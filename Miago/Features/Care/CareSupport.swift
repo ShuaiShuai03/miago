@@ -12,23 +12,23 @@ enum CareFmt {
     }
 
     static func dayMonth(_ date: Date) -> String {
-        date.formatted(.dateTime.day().month(.abbreviated))
+        date.formatted(.dateTime.day().month(.abbreviated).locale(LanguageSwitch.locale))
     }
 
     static func year(_ date: Date) -> String {
-        date.formatted(.dateTime.year())
+        date.formatted(.dateTime.year().locale(LanguageSwitch.locale))
     }
 
     static func month(_ date: Date) -> String {
-        date.formatted(.dateTime.month(.abbreviated))
+        date.formatted(.dateTime.month(.abbreviated).locale(LanguageSwitch.locale))
     }
 
     static func dayNumber(_ date: Date) -> String {
-        date.formatted(.dateTime.day())
+        date.formatted(.dateTime.day().locale(LanguageSwitch.locale))
     }
 
     static func hour(_ date: Date) -> String {
-        date.formatted(.dateTime.hour()).lowercased()
+        date.formatted(.dateTime.hour().locale(LanguageSwitch.locale)).lowercased()
     }
 
     static func weekday(_ weekday: Int, calendar: Calendar = .current) -> String {
@@ -53,7 +53,7 @@ enum CareFmt {
     }
 
     static func kcalNumber(_ value: Double) -> String {
-        Int(value.rounded()).formatted()
+        Int(value.rounded()).formatted(.number.locale(LanguageSwitch.locale))
     }
 
     static func pieces(_ value: Double, unit: String) -> String {

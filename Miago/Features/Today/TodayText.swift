@@ -76,7 +76,7 @@ enum TodayText {
         case 8: String(localized: "eight")
         case 9: String(localized: "nine")
         case 10: String(localized: "ten")
-        default: count.formatted()
+        default: count.formatted(.number.locale(LanguageSwitch.locale))
         }
     }
 

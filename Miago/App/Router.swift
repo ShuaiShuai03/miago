@@ -62,6 +62,7 @@ enum SheetRoute: Identifiable, Hashable, Sendable {
     case addMemory(isLetter: Bool)
     case dayEntry
     case addDocument
+    case language
     case addPet(preparing: Bool)
     case identifyBreed(pet: UUID)
 

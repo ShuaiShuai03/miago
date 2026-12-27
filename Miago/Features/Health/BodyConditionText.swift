@@ -161,7 +161,7 @@ enum WeightTrendText {
         guard let year = reference.year else {
             return "\(reference.title), \(reference.publisher)"
         }
-        let shownYear = year.formatted(.number.grouping(.never))
+        let shownYear = year.formatted(.number.grouping(.never).locale(LanguageSwitch.locale))
         return reference.title.contains(shownYear) ? reference.title : "\(reference.title), \(shownYear)"
     }
 

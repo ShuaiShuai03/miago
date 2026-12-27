@@ -242,7 +242,7 @@ enum CareDoseStrip {
     static func spokenDate(for occurrence: DoseOccurrence, frequency: Frequency) -> String {
         switch frequency.unit {
         case .month, .year:
-            return occurrence.scheduledDate.formatted(.dateTime.month(.wide))
+            return occurrence.scheduledDate.formatted(.dateTime.month(.wide).locale(LanguageSwitch.locale))
         case .day where frequency.timesPerDay > 1 && frequency.interval == 1:
             return "\(CareFmt.dayMonth(occurrence.scheduledDate)) \(CareFmt.time(occurrence.scheduledDate))"
         case .once, .day, .week:

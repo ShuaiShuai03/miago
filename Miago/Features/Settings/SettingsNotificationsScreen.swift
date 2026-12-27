@@ -149,11 +149,11 @@ struct SettingsNotificationsScreen: View {
 enum QuietHoursText {
     static func hour(_ minuteOfDay: Int) -> String {
         let date = Fmt.date(on: .now, minuteOfDay: minuteOfDay)
-        let hourOnly = date.formatted(Date.FormatStyle().hour())
+        let hourOnly = date.formatted(Date.FormatStyle().hour().locale(LanguageSwitch.locale))
         if minuteOfDay % 60 == 0, hourOnly.contains(where: \.isLetter) {
             return hourOnly.lowercased()
         }
-        return date.formatted(Date.FormatStyle().hour().minute()).lowercased()
+        return date.formatted(Date.FormatStyle().hour().minute().locale(LanguageSwitch.locale)).lowercased()
     }
 }
 

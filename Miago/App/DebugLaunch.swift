@@ -87,6 +87,7 @@ enum DebugLaunch {
         case "addLetter": return .addMemory(isLetter: true)
         case "dayEntry": return .dayEntry
         case "addDocument": return .addDocument
+        case "language": return .language
         case "addPet": return .addPet(preparing: false)
         case "addPetPreparing": return .addPet(preparing: true)
         case "identifyBreed": return pet.map { .identifyBreed(pet: $0.id) }

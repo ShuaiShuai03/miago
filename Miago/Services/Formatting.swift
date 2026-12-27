@@ -7,10 +7,10 @@ nonisolated enum Fmt {
         switch unit {
         case .kilograms:
             Measurement(value: kilograms, unit: UnitMass.kilograms)
-                .formatted(.measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0...1))))
+                .formatted(.measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0...1))).locale(LanguageSwitch.locale))
         case .pounds:
             Measurement(value: kilograms, unit: UnitMass.kilograms).converted(to: .pounds)
-                .formatted(.measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0...1))))
+                .formatted(.measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0...1))).locale(LanguageSwitch.locale))
         }
     }
 
@@ -24,6 +24,7 @@ nonisolated enum Fmt {
 
     static func unitSymbol(_ unit: WeightUnit) -> String {
         let formatter = MeasurementFormatter()
+        formatter.locale = LanguageSwitch.locale
         formatter.unitStyle = .short
         return formatter.string(from: unit == .kilograms ? UnitMass.kilograms : UnitMass.pounds)
     }
@@ -33,11 +34,11 @@ nonisolated enum Fmt {
     }
 
     static func number(_ value: Double, maxFraction: Int = 1) -> String {
-        value.formatted(.number.precision(.fractionLength(0...maxFraction)))
+        value.formatted(.number.precision(.fractionLength(0...maxFraction)).locale(LanguageSwitch.locale))
     }
 
     static func percent(_ fraction: Double) -> String {
-        fraction.formatted(.percent.precision(.fractionLength(0)))
+        fraction.formatted(.percent.precision(.fractionLength(0)).locale(LanguageSwitch.locale))
     }
 
     static func age(from birthDate: Date, to now: Date = .now, calendar: Calendar = .current) -> String {
@@ -45,7 +46,9 @@ nonisolated enum Fmt {
         let formatter = DateComponentsFormatter()
         formatter.unitsStyle = .full
         formatter.maximumUnitCount = 1
-        formatter.calendar = calendar
+        var localized = calendar
+        localized.locale = LanguageSwitch.locale
+        formatter.calendar = localized
         if let years = components.year, years >= 1 {
             return String(localized: "age.years", defaultValue: "\(years) years", comment: "A pet's age in whole years, as in 3 years")
         } else if let months = components.month, months >= 1 {
@@ -61,17 +64,17 @@ nonisolated enum Fmt {
     static func day(_ date: Date) -> String {
         let calendar = Calendar.current
         if calendar.isDate(date, equalTo: .now, toGranularity: .year) {
-            return date.formatted(.dateTime.day().month(.abbreviated))
+            return date.formatted(.dateTime.day().month(.abbreviated).locale(LanguageSwitch.locale))
         }
-        return date.formatted(.dateTime.day().month(.abbreviated).year())
+        return date.formatted(.dateTime.day().month(.abbreviated).year().locale(LanguageSwitch.locale))
     }
 
     static func fullDay(_ date: Date) -> String {
-        date.formatted(.dateTime.day().month(.abbreviated).year())
+        date.formatted(.dateTime.day().month(.abbreviated).year().locale(LanguageSwitch.locale))
     }
 
     static func time(_ date: Date) -> String {
-        date.formatted(.dateTime.hour().minute())
+        date.formatted(.dateTime.hour().minute().locale(LanguageSwitch.locale))
     }
 
     static func relativeDay(_ date: Date, now: Date = .now, calendar: Calendar = .current) -> String {
@@ -113,7 +116,7 @@ nonisolated enum Fmt {
     }
 
     static func list(_ items: [String]) -> String {
-        items.formatted(.list(type: .and, width: .narrow))
+        items.formatted(.list(type: .and, width: .narrow).locale(LanguageSwitch.locale))
     }
 
     static func sentences(_ parts: [String]) -> String {

@@ -883,7 +883,7 @@ enum FindingText {
                 formula: String(localized: "\(BodyConditionText.scoreOfNine(base + pointsAboveIdeal)) → about \(Fmt.number(percent, maxFraction: 0))% over")
             )
         case .idealWeightEstimated(let currentKg, let percentOverIdeal, let idealKg):
-            let divisor = (1 + percentOverIdeal / 100).formatted(.number.precision(.fractionLength(2)))
+            let divisor = (1 + percentOverIdeal / 100).formatted(.number.precision(.fractionLength(2)).locale(LanguageSwitch.locale))
             return FindingMethodLine(
                 text: String(localized: "Dividing the current weight by that share gives an estimated ideal weight."),
                 formula: String(localized: "\(Fmt.weight(currentKg, unit: context.weightUnit)) ÷ \(divisor) = about \(Fmt.weight(idealKg, unit: context.weightUnit)) ideal")

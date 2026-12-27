@@ -153,6 +153,7 @@ struct SheetDestination: View {
         case .addMemory(let isLetter): AddMemorySheet(isLetter: isLetter).miagoSheet()
         case .dayEntry: DayEntrySheet().miagoSheet()
         case .addDocument: AddDocumentSheet().miagoSheet(detents: [.medium, .large])
+        case .language: LanguageSheet().miagoSheet(detents: [.medium])
         case .addPet(let preparing): AddPetFlow(preparing: preparing)
         case .identifyBreed(let pet): IdentifyBreedFlow(petID: pet)
         }
