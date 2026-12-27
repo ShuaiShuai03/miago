@@ -1,0 +1,10 @@
+set -eu
+here="$(cd "$(dirname "$0")" && pwd)"
+bin="$here/.data/bin"
+mkdir -p "$bin"
+swiftc -O -parse-as-library -o "$bin/CropAnimals" "$here/Sources/ImageSupport.swift" "$here/Sources/CropAnimals.swift"
+swiftc -O -parse-as-library -o "$bin/TrainBreedModel" "$here/Sources/SplitSupport.swift" "$here/Sources/TrainBreedModel.swift"
+swiftc -O -parse-as-library -o "$bin/EvaluateBreedModel" "$here/Sources/ImageSupport.swift" "$here/Sources/SplitSupport.swift" "$here/Sources/EvaluateBreedModel.swift"
+swiftc -O -parse-as-library -o "$bin/CheckBreedModel" "$here/Sources/ImageSupport.swift" "$here/Sources/CheckBreedModel.swift"
+swiftc -O -parse-as-library -o "$bin/DescribeBreedModel" "$here/Sources/DescribeBreedModel.swift"
+swiftc -O -parse-as-library -o "$bin/SimplifyChinese" "$here/Sources/SimplifyChinese.swift"

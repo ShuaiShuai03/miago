@@ -1,6 +1,15 @@
 {
  "source": "Wikidata (CC0)",
+ "sourceUrl": "https://www.wikidata.org/",
  "retrieved": "2026-12-27",
+ "lifespanSource": {
+  "citation": "McMillan et al. 2024, Scientific Reports 14:531, Supplementary Table 3 (CC BY 4.0)",
+  "doi": "10.1038/s41598-023-50458-w",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "field": "medianLifespanYears",
+  "note": "Median age at death (Kaplan-Meier median survival) for dogs in the United Kingdom."
+ },
  "breeds": [
   {
    "id": "Q7955",

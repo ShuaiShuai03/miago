@@ -2,6 +2,7 @@ import CoreGraphics
 import Foundation
 import MiagoKit
 import Testing
+import UIKit
 @testable import Miago
 
 @Suite struct BreedDecisionTests {
@@ -85,5 +86,53 @@ import Testing
         #expect(edge.minY == 0)
         #expect(edge.maxX <= size.width)
         #expect(edge.maxY <= size.height)
+    }
+}
+
+@MainActor
+@Suite struct BundledBreedModelTests {
+    @Test func theBundledModelInfoMatchesTheCatalogue() throws {
+        let info = try #require(BreedModelInfo.load())
+        #expect(info.classes.count >= 40)
+        #expect(Set(info.classes.map(\.label)).count == info.classes.count)
+        for item in info.classes {
+            let breed = try #require(BreedCatalog.shared.breed(item.breedID), "no catalogue entry for \(item.label)")
+            #expect(breed.species == item.species)
+        }
+        #expect(info.thresholds.strong > info.thresholds.mixedBelow)
+        #expect(info.thresholds.mixedBelow > info.thresholds.possible)
+        #expect(info.thresholds.possible > info.thresholds.listFloor)
+    }
+
+    @Test func samplePhotosGetHonestSuggestions() async throws {
+        let identifier = try #require(VisionBreedIdentifier())
+        let corgi = try #require(UIImage(named: "SampleCorgi"))
+        let golden = try #require(UIImage(named: "SampleSunny"))
+        let cat = try #require(UIImage(named: "SampleMochi"))
+        var lines: [String] = []
+        for (name, image, species) in [("corgi", corgi, Species.dog), ("golden", golden, Species.dog), ("cat", cat, Species.cat)] {
+            let outcome = await identifier.identify(image)
+            switch outcome {
+            case .match(let found, let candidates), .mixed(let found, let candidates):
+                #expect(found == species, "\(name) detected as \(found)")
+                #expect(!candidates.isEmpty)
+                #expect(candidates.allSatisfy { BreedCatalog.shared.breed($0.breedID)?.species == species })
+                lines.append("\(name): \(candidates.map { "\(BreedCatalog.shared.name($0.breedID)) \($0.confidence.rawValue) \(Int(($0.probability * 100).rounded()))%" }.joined(separator: ", "))")
+            case .unclear(_, let reasons):
+                lines.append("\(name): unclear \(reasons.map(\.rawValue))")
+            case .failed:
+                Issue.record("\(name): identification failed: \(VisionBreedIdentifier.lastError ?? "no detail")")
+            }
+        }
+        let blank = UIGraphicsImageRenderer(size: CGSize(width: 600, height: 600)).image { context in
+            UIColor.darkGray.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 600, height: 600))
+        }
+        guard case .unclear(_, let reasons) = await identifier.identify(blank) else {
+            Issue.record("a blank image must be unclear")
+            return
+        }
+        #expect(reasons.contains(.noAnimal))
+        print("BREED-RESULTS " + lines.joined(separator: " | "))
     }
 }

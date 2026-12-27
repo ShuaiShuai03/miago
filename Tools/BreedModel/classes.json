@@ -1,0 +1,1469 @@
+{
+ "classLimit": 360,
+ "perCategoryLimit": 160,
+ "minimumImagesPerClass": 80,
+ "categoryExcludePattern": "in art\\b|\\bart of\\b|hybrid|crossbreed|cross-breed|\\bmix\\b|\\bmixes\\b|histor|skeleton|skull|anatomy|fur-skin|video|audio|stamps|statue|sculpture|monument|memorial|painting|drawing|illustration|logo|black and white|groups of|public house|restaurant|motel|museum|skirts|racing|baiting|EMS Code|comparison|herald|coats of arms|Wort und Bild|Verein|toys|figurine|cartoon|grave|taxiderm|disease|diagram|\\bmaps?\\b|paws and claws|non-standard|undesirable",
+ "titleExcludePattern": "drawing|painting|statue|sculpture|\\blogo\\b|diagram|illustration|engraving|skeleton|skull|x-ray|\\bmap\\b|stamp|taxiderm|cartoon|\\bicon\\b",
+ "classes": [
+  {
+   "id": "abyssinian",
+   "label": "Abyssinian",
+   "species": "cat",
+   "role": "train",
+   "oxford": "Abyssinian",
+   "wikidata": "Q7955",
+   "commons": [
+    {
+     "category": "Abyssinian cats",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "Australian Mist",
+    "Somali (cat)"
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "bengal",
+   "label": "Bengal",
+   "species": "cat",
+   "role": "train",
+   "oxford": "Bengal",
+   "wikidata": "Q42583",
+   "commons": [
+    {
+     "category": "Bengal cats",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "Cheetoh cats",
+    "Genetta cats",
+    "Pantherina cats",
+    "Serengeti (cat)"
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "birman",
+   "label": "Birman",
+   "species": "cat",
+   "role": "train",
+   "oxford": "Birman",
+   "wikidata": "Q42563",
+   "commons": [
+    {
+     "category": "Birman cats",
+     "depth": 2
+    }
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "bombay",
+   "label": "Bombay",
+   "species": "cat",
+   "role": "train",
+   "oxford": "Bombay",
+   "wikidata": "Q42566",
+   "commons": [
+    {
+     "category": "Bombay cats",
+     "depth": 2
+    }
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "british-shorthair",
+   "label": "British Shorthair",
+   "species": "cat",
+   "role": "train",
+   "oxford": "British_Shorthair",
+   "wikidata": "Q29273",
+   "commons": [
+    {
+     "category": "British Shorthair cats",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "British Longhair cats",
+    "Scottish Straight cats"
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "egyptian-mau",
+   "label": "Egyptian Mau",
+   "species": "cat",
+   "role": "train",
+   "oxford": "Egyptian_Mau",
+   "wikidata": "Q7295",
+   "commons": [
+    {
+     "category": "Egyptian Mau",
+     "depth": 2
+    }
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "maine-coon",
+   "label": "Maine Coon",
+   "species": "cat",
+   "role": "train",
+   "oxford": "Maine_Coon",
+   "wikidata": "Q42659",
+   "commons": [
+    {
+     "category": "Maine Coon cats",
+     "depth": 2
+    }
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "persian",
+   "label": "Persian",
+   "species": "cat",
+   "role": "train",
+   "oxford": "Persian",
+   "wikidata": "Q42610",
+   "commons": [
+    {
+     "category": "Persian cats",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "Exotic Shorthair cats",
+    "Himalayan cats",
+    "Minuet cat"
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "ragdoll",
+   "label": "Ragdoll",
+   "species": "cat",
+   "role": "train",
+   "oxford": "Ragdoll",
+   "wikidata": "Q42688",
+   "commons": [
+    {
+     "category": "Ragdoll cats",
+     "depth": 2
+    }
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "russian-blue",
+   "label": "Russian Blue",
+   "species": "cat",
+   "role": "train",
+   "oxford": "Russian_Blue",
+   "wikidata": "Q42654",
+   "commons": [
+    {
+     "category": "Russian Blue cats",
+     "depth": 2
+    }
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "siamese",
+   "label": "Siamese",
+   "species": "cat",
+   "role": "train",
+   "oxford": "Siamese",
+   "wikidata": "Q42604",
+   "commons": [
+    {
+     "category": "Siamese cats",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "F. D. C. Willard",
+    "Thai cats",
+    "Javanese cats",
+    "Mekong Bobtails",
+    "Seychellois"
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "sphynx",
+   "label": "Sphynx",
+   "species": "cat",
+   "role": "train",
+   "oxford": "Sphynx",
+   "wikidata": "Q42712",
+   "commons": [
+    {
+     "category": "Sphynx (cat)",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "Bambino (cat breed)",
+    "Elf cats",
+    "Minskin"
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "american-bulldog",
+   "label": "American Bulldog",
+   "species": "dog",
+   "role": "train",
+   "oxford": "american_bulldog",
+   "wikidata": "Q37604",
+   "commons": [
+    {
+     "category": "American Bulldog",
+     "depth": 2
+    }
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "american-pit-bull-terrier",
+   "label": "American Pit Bull Terrier",
+   "species": "dog",
+   "role": "train",
+   "oxford": "american_pit_bull_terrier",
+   "wikidata": "Q37612",
+   "commons": [
+    {
+     "category": "American Pit Bull Terrier",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "Pitbull attacks"
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "basset-hound",
+   "label": "Basset Hound",
+   "species": "dog",
+   "role": "train",
+   "oxford": "basset_hound",
+   "wikidata": "Q37716",
+   "commons": [
+    {
+     "category": "Basset Hound",
+     "depth": 2
+    }
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "beagle",
+   "label": "Beagle",
+   "species": "dog",
+   "role": "train",
+   "oxford": "beagle",
+   "wikidata": "Q21102",
+   "commons": [
+    {
+     "category": "Beagle (dog)",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "Kennels and dogs of J.B. Thomas, National Beagle Club of America"
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "boxer",
+   "label": "Boxer",
+   "species": "dog",
+   "role": "train",
+   "oxford": "boxer",
+   "wikidata": "Q38496",
+   "commons": [
+    {
+     "category": "Boxer (dog)",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "Boxer bones"
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "chihuahua",
+   "label": "Chihuahua",
+   "species": "dog",
+   "role": "train",
+   "oxford": "chihuahua",
+   "wikidata": "Q653",
+   "commons": [
+    {
+     "category": "Chihuahua (dog)",
+     "depth": 2
+    }
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "english-cocker-spaniel",
+   "label": "English Cocker Spaniel",
+   "species": "dog",
+   "role": "train",
+   "oxford": "english_cocker_spaniel",
+   "wikidata": "Q38533",
+   "commons": [
+    {
+     "category": "English Cocker Spaniel",
+     "depth": 2
+    }
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "english-setter",
+   "label": "English Setter",
+   "species": "dog",
+   "role": "train",
+   "oxford": "english_setter",
+   "wikidata": "Q38309",
+   "commons": [
+    {
+     "category": "English Setter",
+     "depth": 2
+    }
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "german-shorthaired-pointer",
+   "label": "German Shorthaired Pointer",
+   "species": "dog",
+   "role": "train",
+   "oxford": "german_shorthaired",
+   "wikidata": "Q38084",
+   "commons": [
+    {
+     "category": "German Shorthaired Pointer",
+     "depth": 2
+    }
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "great-pyrenees",
+   "label": "Great Pyrenees",
+   "species": "dog",
+   "role": "train",
+   "oxford": "great_pyrenees",
+   "wikidata": "Q37803",
+   "commons": [
+    {
+     "category": "Pyrenean Mountain Dog",
+     "depth": 2
+    }
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "havanese",
+   "label": "Havanese",
+   "species": "dog",
+   "role": "train",
+   "oxford": "havanese",
+   "wikidata": "Q38449",
+   "commons": [
+    {
+     "category": "Bichon Havanais",
+     "depth": 2
+    }
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "japanese-chin",
+   "label": "Japanese Chin",
+   "species": "dog",
+   "role": "train",
+   "oxford": "japanese_chin",
+   "wikidata": "Q38146",
+   "commons": [
+    {
+     "category": "Japanese Chin",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "Ooku no hiki some by Utagawa Kuniyoshi"
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "keeshond",
+   "label": "Keeshond",
+   "species": "dog",
+   "role": "train",
+   "oxford": "keeshond",
+   "wikidata": "Q38843",
+   "commons": [
+    {
+     "category": "Keeshond",
+     "depth": 2
+    }
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "leonberger",
+   "label": "Leonberger",
+   "species": "dog",
+   "role": "train",
+   "oxford": "leonberger",
+   "wikidata": "Q38487",
+   "commons": [
+    {
+     "category": "Leonberger",
+     "depth": 2
+    }
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "miniature-pinscher",
+   "label": "Miniature Pinscher",
+   "species": "dog",
+   "role": "train",
+   "oxford": "miniature_pinscher",
+   "wikidata": "Q38990",
+   "commons": [
+    {
+     "category": "Miniature Pinscher",
+     "depth": 2
+    }
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "newfoundland",
+   "label": "Newfoundland",
+   "species": "dog",
+   "role": "train",
+   "oxford": "newfoundland",
+   "wikidata": "Q38706",
+   "commons": [
+    {
+     "category": "Newfoundland (dog)",
+     "depth": 2
+    }
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "pomeranian",
+   "label": "Pomeranian",
+   "species": "dog",
+   "role": "train",
+   "oxford": "pomeranian",
+   "wikidata": "Q39579",
+   "commons": [
+    {
+     "category": "Pomeranian",
+     "depth": 2
+    }
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "pug",
+   "label": "Pug",
+   "species": "dog",
+   "role": "train",
+   "oxford": "pug",
+   "wikidata": "Q38698",
+   "commons": [
+    {
+     "category": "Pug",
+     "depth": 2
+    }
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "saint-bernard",
+   "label": "Saint Bernard",
+   "species": "dog",
+   "role": "train",
+   "oxford": "saint_bernard",
+   "wikidata": "Q38090",
+   "commons": [
+    {
+     "category": "St. Bernard dog",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "Musée et Chiens du Saint-Bernard"
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "samoyed",
+   "label": "Samoyed",
+   "species": "dog",
+   "role": "train",
+   "oxford": "samoyed",
+   "wikidata": "Q39002",
+   "commons": [
+    {
+     "category": "Samoyed (dog)",
+     "depth": 2
+    }
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "scottish-terrier",
+   "label": "Scottish Terrier",
+   "species": "dog",
+   "role": "train",
+   "oxford": "scottish_terrier",
+   "wikidata": "Q39035",
+   "commons": [
+    {
+     "category": "Scottish Terrier",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "Skotten (sparbössa)"
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "shiba-inu",
+   "label": "Shiba Inu",
+   "species": "dog",
+   "role": "train",
+   "oxford": "shiba_inu",
+   "wikidata": "Q39315",
+   "commons": [
+    {
+     "category": "Shiba Inu",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "Cheems the Dog"
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "staffordshire-bull-terrier",
+   "label": "Staffordshire Bull Terrier",
+   "species": "dog",
+   "role": "train",
+   "oxford": "staffordshire_bull_terrier",
+   "wikidata": "Q39285",
+   "commons": [
+    {
+     "category": "Staffordshire Bull Terrier",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "Irish Staffordshire Bull Terrier",
+    "Pitbull attacks"
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "soft-coated-wheaten-terrier",
+   "label": "Soft-coated Wheaten Terrier",
+   "species": "dog",
+   "role": "train",
+   "oxford": "wheaten_terrier",
+   "wikidata": "Q38047",
+   "commons": [
+    {
+     "category": "Irish Soft Coated Wheaten Terrier",
+     "depth": 2
+    }
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "yorkshire-terrier",
+   "label": "Yorkshire Terrier",
+   "species": "dog",
+   "role": "train",
+   "oxford": "yorkshire_terrier",
+   "wikidata": "Q39330",
+   "commons": [
+    {
+     "category": "Yorkshire Terrier",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "Biewer Terrier"
+   ],
+   "classLimit": 140,
+   "perCategoryLimit": 60
+  },
+  {
+   "id": "labrador-retriever",
+   "label": "Labrador Retriever",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Labrador Retriever",
+     "depth": 0
+    },
+    {
+     "category": "Yellow Labrador Retrievers",
+     "depth": 1
+    },
+    {
+     "category": "Black Labrador Retrievers",
+     "depth": 1
+    },
+    {
+     "category": "Chocolate Labrador Retrievers",
+     "depth": 1
+    },
+    {
+     "category": "Labrador Retriever",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "Krypto"
+   ],
+   "wikidata": "Q38726"
+  },
+  {
+   "id": "golden-retriever",
+   "label": "Golden Retriever",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Golden Retriever",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "Liberty (dog)",
+    "Pomnik Szczęśliwego Psa"
+   ],
+   "wikidata": "Q38686"
+  },
+  {
+   "id": "german-shepherd",
+   "label": "German Shepherd",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "German Shepherd Dog",
+     "depth": 2
+    }
+   ],
+   "wikidata": "Q38280"
+  },
+  {
+   "id": "poodle",
+   "label": "Poodle",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Poodles",
+     "depth": 0
+    },
+    {
+     "category": "Standard Poodle",
+     "depth": 1
+    },
+    {
+     "category": "Miniature Poodle",
+     "depth": 1
+    },
+    {
+     "category": "Toy Poodle",
+     "depth": 1
+    },
+    {
+     "category": "Medium Poodle",
+     "depth": 1
+    },
+    {
+     "category": "Poodles",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "Munito",
+    "Boye (dog)"
+   ],
+   "wikidata": "Q38904"
+  },
+  {
+   "id": "french-bulldog",
+   "label": "French Bulldog",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "French Bulldog",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "French Growler Bulldog Toy"
+   ],
+   "wikidata": "Q29149"
+  },
+  {
+   "id": "pembroke-welsh-corgi",
+   "label": "Pembroke Welsh Corgi",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Pembroke Welsh Corgi",
+     "depth": 2
+    }
+   ],
+   "wikidata": "Q38783"
+  },
+  {
+   "id": "siberian-husky",
+   "label": "Siberian Husky",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Siberian Husky",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "Balto",
+    "Siberian-Askal",
+    "Dogs of the Terra Nova Expedition"
+   ],
+   "wikidata": "Q39295"
+  },
+  {
+   "id": "border-collie",
+   "label": "Border Collie",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Border Collie",
+     "depth": 2
+    }
+   ],
+   "wikidata": "Q37710"
+  },
+  {
+   "id": "dachshund",
+   "label": "Dachshund",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Dachshund",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "Sausage Dog Walks"
+   ],
+   "wikidata": "Q29099"
+  },
+  {
+   "id": "shih-tzu",
+   "label": "Shih Tzu",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Shih Tzu",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "Askal-Shih Tzu"
+   ],
+   "wikidata": "Q39357"
+  },
+  {
+   "id": "bichon-frise",
+   "label": "Bichon Frise",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Bichon Frisé",
+     "depth": 2
+    }
+   ],
+   "wikidata": "Q37600"
+  },
+  {
+   "id": "alaskan-malamute",
+   "label": "Alaskan Malamute",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Alaskan Malamute",
+     "depth": 2
+    }
+   ],
+   "wikidata": "Q21206"
+  },
+  {
+   "id": "maltese",
+   "label": "Maltese",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Maltese dog",
+     "depth": 2
+    }
+   ],
+   "wikidata": "Q38751"
+  },
+  {
+   "id": "miniature-schnauzer",
+   "label": "Miniature Schnauzer",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Miniature Schnauzer",
+     "depth": 2
+    }
+   ],
+   "wikidata": "Q38999"
+  },
+  {
+   "id": "rottweiler",
+   "label": "Rottweiler",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Rottweiler",
+     "depth": 2
+    }
+   ],
+   "wikidata": "Q39093"
+  },
+  {
+   "id": "dobermann",
+   "label": "Dobermann",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Dobermann",
+     "depth": 2
+    }
+   ],
+   "wikidata": "Q38358"
+  },
+  {
+   "id": "bulldog",
+   "label": "Bulldog",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Bulldog",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "Old English Bulldogs",
+    "Bull-baiting"
+   ],
+   "wikidata": "Q38383"
+  },
+  {
+   "id": "cavalier-king-charles-spaniel",
+   "label": "Cavalier King Charles Spaniel",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Cavalier King Charles Spaniel",
+     "depth": 2
+    }
+   ],
+   "wikidata": "Q38072"
+  },
+  {
+   "id": "australian-shepherd",
+   "label": "Australian Shepherd",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Australian Shepherd",
+     "depth": 2
+    }
+   ],
+   "wikidata": "Q37629"
+  },
+  {
+   "id": "akita",
+   "label": "Akita",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Akita Inu",
+     "depth": 2
+    },
+    {
+     "category": "American Akita",
+     "depth": 1
+    }
+   ],
+   "exclude": [
+    "Hachiko",
+    "Akita Dog Visitor Center",
+    "Akita Inu Museum"
+   ],
+   "wikidata": "Q29164"
+  },
+  {
+   "id": "chow-chow",
+   "label": "Chow Chow",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Chow Chow",
+     "depth": 2
+    }
+   ],
+   "wikidata": "Q29013"
+  },
+  {
+   "id": "pekingese",
+   "label": "Pekingese",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Pekingese",
+     "depth": 2
+    }
+   ],
+   "wikidata": "Q38959"
+  },
+  {
+   "id": "shar-pei",
+   "label": "Shar Pei",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Shar-Pei",
+     "depth": 2
+    }
+   ],
+   "wikidata": "Q38972"
+  },
+  {
+   "id": "great-dane",
+   "label": "Great Dane",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Great Dane",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "Bismarcks dogs",
+    "Just Nuisance",
+    "Avenue des Danois (Nantes)"
+   ],
+   "wikidata": "Q5414"
+  },
+  {
+   "id": "bernese-mountain-dog",
+   "label": "Bernese Mountain Dog",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Bernese Mountain Dog",
+     "depth": 2
+    }
+   ],
+   "wikidata": "Q37608"
+  },
+  {
+   "id": "jack-russell-terrier",
+   "label": "Jack Russell Terrier",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Jack Russell Terrier",
+     "depth": 2
+    }
+   ],
+   "wikidata": "Q38287"
+  },
+  {
+   "id": "chinese-rural-dog",
+   "label": "Chinese Rural Dog",
+   "species": "dog",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Chinese TianYuan Dog",
+     "depth": 1
+    },
+    {
+     "category": "Tong gau",
+     "depth": 1
+    }
+   ],
+   "wikidata": "Q10872404"
+  },
+  {
+   "id": "american-shorthair",
+   "label": "American Shorthair",
+   "species": "cat",
+   "role": "train",
+   "commons": [
+    {
+     "category": "American Shorthair cats",
+     "depth": 3
+    }
+   ],
+   "wikidata": "Q7962"
+  },
+  {
+   "id": "scottish-fold",
+   "label": "Scottish Fold",
+   "species": "cat",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Scottish Fold cats",
+     "depth": 3
+    }
+   ],
+   "exclude": [
+    "Scottish Straight cats",
+    "FoldEx",
+    "Scottish Kilt cats"
+   ],
+   "wikidata": "Q42636"
+  },
+  {
+   "id": "exotic-shorthair",
+   "label": "Exotic Shorthair",
+   "species": "cat",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Exotic Shorthair cats",
+     "depth": 3
+    }
+   ],
+   "exclude": [
+    "FoldEx"
+   ],
+   "wikidata": "Q42555"
+  },
+  {
+   "id": "dragon-li",
+   "label": "Dragon Li",
+   "species": "cat",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Dragon Li cats",
+     "depth": 2
+    }
+   ],
+   "wikidata": "Q7334"
+  },
+  {
+   "id": "norwegian-forest-cat",
+   "label": "Norwegian Forest Cat",
+   "species": "cat",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Norwegian Forest Cats",
+     "depth": 0
+    },
+    {
+     "category": "Norwegian Forest Cats by coat color",
+     "depth": 3,
+     "limit": 40
+    },
+    {
+     "category": "Norwegian Forest Cat portraits",
+     "depth": 1,
+     "limit": 60
+    },
+    {
+     "category": "Norwegian Forest Cat heads",
+     "depth": 1,
+     "limit": 40
+    },
+    {
+     "category": "Norwegian Forest Cats in snow",
+     "depth": 0,
+     "limit": 40
+    },
+    {
+     "category": "Female Norwegian Forest Cats",
+     "depth": 1,
+     "limit": 40
+    },
+    {
+     "category": "Norwegian Forest Cats in trees",
+     "depth": 0,
+     "limit": 20
+    },
+    {
+     "category": "Froskeland Cattery",
+     "depth": 0,
+     "limit": 60
+    },
+    {
+     "category": "Titran’s cattery",
+     "depth": 0,
+     "limit": 60
+    },
+    {
+     "category": "Norwegian Forest Cat kittens",
+     "depth": 0,
+     "limit": 40
+    }
+   ],
+   "wikidata": "Q42667"
+  },
+  {
+   "id": "siberian-cat",
+   "label": "Siberian",
+   "species": "cat",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Siberian (cat)",
+     "depth": 3
+    }
+   ],
+   "exclude": [
+    "Neva Masquerade cats"
+   ],
+   "wikidata": "Q42630"
+  },
+  {
+   "id": "devon-rex",
+   "label": "Devon Rex",
+   "species": "cat",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Devon Rex",
+     "depth": 3
+    }
+   ],
+   "wikidata": "Q42570"
+  },
+  {
+   "id": "burmese",
+   "label": "Burmese",
+   "species": "cat",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Burmese cats",
+     "depth": 3
+    }
+   ],
+   "exclude": [
+    "Australian Mist",
+    "Asian cats",
+    "Tibetan (cat breed)",
+    "Inle Lake Burmese Cat Sanctuary"
+   ],
+   "wikidata": "Q42573"
+  },
+  {
+   "id": "munchkin",
+   "label": "Munchkin",
+   "species": "cat",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Munchkin cats",
+     "depth": 2
+    }
+   ],
+   "exclude": [
+    "Kinkalow",
+    "Minskin",
+    "Minuet cat",
+    "Genetta cats",
+    "Scottish Kilt cats",
+    "Bambino (cat breed)"
+   ],
+   "wikidata": "Q686698"
+  },
+  {
+   "id": "oriental-shorthair",
+   "label": "Oriental Shorthair",
+   "species": "cat",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Oriental Shorthair cats",
+     "depth": 3
+    }
+   ],
+   "exclude": [
+    "Siamese cats",
+    "Peterbalds",
+    "Oriental Longhair cats",
+    "Foreign White cats",
+    "Colorpoint Shorthair"
+   ],
+   "wikidata": "Q42696"
+  },
+  {
+   "id": "turkish-angora",
+   "label": "Turkish Angora",
+   "species": "cat",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Turkish Angora",
+     "depth": 3
+    }
+   ],
+   "wikidata": "Q42720"
+  },
+  {
+   "id": "domestic-cat",
+   "label": "Domestic Cat",
+   "species": "cat",
+   "role": "train",
+   "commons": [
+    {
+     "category": "Domestic short-haired cats",
+     "depth": 0,
+     "limit": 80
+    },
+    {
+     "category": "Black domestic short-haired cats",
+     "depth": 2,
+     "limit": 60
+    },
+    {
+     "category": "Tabby domestic short-haired cats",
+     "depth": 2,
+     "limit": 60
+    },
+    {
+     "category": "Red tabby domestic short-haired cats",
+     "depth": 1,
+     "limit": 50
+    },
+    {
+     "category": "White domestic short-haired cats",
+     "depth": 1,
+     "limit": 40
+    },
+    {
+     "category": "Cream tabby domestic short-haired cats",
+     "depth": 1,
+     "limit": 30
+    },
+    {
+     "category": "Tortoiseshell domestic short-haired cats",
+     "depth": 2,
+     "limit": 40
+    },
+    {
+     "category": "Blue domestic short-haired cats",
+     "depth": 2,
+     "limit": 40
+    },
+    {
+     "category": "Colourpoint domestic short-haired cats",
+     "depth": 1,
+     "limit": 20
+    },
+    {
+     "category": "Black tabby cats",
+     "depth": 0,
+     "limit": 80
+    },
+    {
+     "category": "Tabby and white cats",
+     "depth": 0,
+     "limit": 40
+    },
+    {
+     "category": "Blue tabby cats",
+     "depth": 0,
+     "limit": 30
+    },
+    {
+     "category": "Red tabby cats",
+     "depth": 0,
+     "limit": 30
+    },
+    {
+     "category": "Long-haired red tabby cats",
+     "depth": 0,
+     "limit": 30
+    },
+    {
+     "category": "Long-haired white cats",
+     "depth": 0,
+     "limit": 30
+    },
+    {
+     "category": "Long-haired cream tabby cats",
+     "depth": 0,
+     "limit": 20
+    },
+    {
+     "category": "Studio portrait photographs of domestic long-haired cats",
+     "depth": 0,
+     "limit": 10
+    },
+    {
+     "category": "Feral cats",
+     "depth": 0,
+     "limit": 60
+    },
+    {
+     "category": "Mixed-breed cats",
+     "depth": 0,
+     "limit": 30
+    },
+    {
+     "category": "Unidentified cat breeds",
+     "depth": 0,
+     "limit": 40
+    }
+   ],
+   "classLimit": 700,
+   "wikidata": "Q126478118"
+  },
+  {
+   "id": "mixed-breed-dog",
+   "label": "Mixed-breed dog",
+   "species": "dog",
+   "role": "heldout",
+   "commons": [
+    {
+     "category": "Mixed-breed dogs",
+     "depth": 0,
+     "limit": 300
+    },
+    {
+     "category": "Mixed-breed puppies",
+     "depth": 0,
+     "limit": 40
+    },
+    {
+     "category": "Askal",
+     "depth": 0,
+     "limit": 80
+    },
+    {
+     "category": "Askal in Bulacan",
+     "depth": 0,
+     "limit": 60
+    },
+    {
+     "category": "Askal in Pampanga",
+     "depth": 0,
+     "limit": 30
+    },
+    {
+     "category": "Vira-lata caramelo",
+     "depth": 0,
+     "limit": 42
+    },
+    {
+     "category": "Potcake dog",
+     "depth": 0,
+     "limit": 12
+    }
+   ],
+   "classLimit": 600,
+   "wikidata": "Q38945"
+  }
+ ]
+}

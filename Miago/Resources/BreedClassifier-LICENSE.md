@@ -9,7 +9,7 @@ You may copy, share and adapt the model, including commercially, as long as you 
 The model was trained on photographs from two sources.
 
 1. **The Oxford-IIIT Pet Dataset** by Omkar M. Parkhi, Andrea Vedaldi, Andrew Zisserman and C. V. Jawahar ("Cats and Dogs", IEEE Conference on Computer Vision and Pattern Recognition, 2012), <https://www.robots.ox.ac.uk/~vgg/data/pets/>, licensed under CC BY-SA 4.0.
-2. **Wikimedia Commons contributors.** Every Commons photograph used is listed with its title, author as stated on its file page, licence and link in [`Tools/BreedModel/ATTRIBUTION.csv`](../../Tools/BreedModel/ATTRIBUTION.csv). Those files are in the public domain or under CC0, CC BY or CC BY-SA licences (versions 2.0 to 4.0, including national versions). Files under any other licence were not used.
+2. **Wikimedia Commons contributors.** Every Commons photograph used is listed with its title, author as stated on its file page, licence and link in [`Tools/BreedModel/ATTRIBUTION.csv`](../../Tools/BreedModel/ATTRIBUTION.csv). Those files are in the public domain or under CC0, CC BY (versions 1.0 to 4.0) or CC BY-SA (versions 2.0 to 4.0) licences, including national versions. Files under any other licence were not used. The list also marks the held-out photographs that were used only to evaluate the model.
 
 Changes made: each photograph was cropped to the single animal that Apple's Vision framework detected in it, scaled down, and used to train the weights of a classifier. The photographs themselves are not in the model file and are not shipped with the app.
 

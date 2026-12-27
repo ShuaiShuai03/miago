@@ -1,0 +1,53 @@
+{
+ "minimumSitelinks": 5,
+ "extraItems": {
+  "Q39579": "dog",
+  "Q10872404": "dog"
+ },
+ "extinctCategories": [
+  "Category:Extinct dog breeds",
+  "Category:Extinct cat breeds"
+ ],
+ "excludedTypes": {
+  "Q38672": "dog type",
+  "Q4167410": "disambiguation page",
+  "Q13406463": "list article"
+ },
+ "exclude": {
+  "Q38584": "wild canid, not a companion breed",
+  "Q38884": "wild canid, not a companion breed",
+  "Q2887401": "group of breeds; the individual basset breeds are listed",
+  "Q1196071": "group of breeds; the individual collie breeds are listed",
+  "Q12206278": "dog type, not a breed",
+  "Q13548384": "dog type, not a breed",
+  "Q858459": "umbrella item; Pembroke and Cardigan Welsh Corgi are listed",
+  "Q14766993": "variety of Shar Pei, which is listed",
+  "Q17023476": "landrace duplicate of Tugou (Q10872404)",
+  "Q12664827": "variety of Dachshund, which is listed",
+  "Q30891717": "extinct breed"
+ },
+ "manualChineseNames": {
+  "Q38487": "莱昂贝格犬"
+ },
+ "lifespanNameAliases": {
+  "Belgian Malenois": "Q38494",
+  "Belgian Tervuren": "Q38679",
+  "Bichon Frise": "Q37600",
+  "Brussels Griffon": "Q38889",
+  "Chinese Crested": "Q37892",
+  "Chinese Shar Pei": "Q38972",
+  "Doberman Pinscher": "Q38358",
+  "German Shepherd Dog": "Q38280",
+  "Great Pyrenees": "Q37803",
+  "Kelpie": "Q37520",
+  "Lowchen": "Q38027",
+  "Mastiff": "Q38418",
+  "Newfoundland": "Q38706",
+  "Petite Basset Griffon Vendeen": "Q39080",
+  "Silky Terrier": "Q37524",
+  "Swedish Valhund": "Q39075",
+  "Collie": "",
+  "Foxhound": "",
+  "Large Munsterlander": "Q38777"
+ }
+}

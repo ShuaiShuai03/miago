@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-27",
+ "classifier": "Create ML MLImageClassifier, Vision scenePrint revision 2 features, multilayer perceptron head with one hidden layer of 256 units",
+ "thresholds": {
+  "strong": 0.8,
+  "possible": 0.15,
+  "listFloor": 0.05,
+  "mixedBelow": 0.5,
+  "minBoxAreaFraction": 0.03,
+  "minMeanLuminance": 0.12,
+  "minSharpness": 40
+ },
+ "extra": {
+  "flatBelow": 0.3,
+  "minCropSidePixels": 100,
+  "maximumCandidatesListed": 3
+ },
+ "cropDetail": {
+  "detector": "Vision RecognizeAnimalsRequest revision 2 on the upright image, decoded at no more than 1600 pixels on the long side",
+  "accept": "exactly one observation whose highest-confidence label is the cat or dog label",
+  "coordinates": "pixels in the upright image, origin top left",
+  "side": "floor(min(max(boxWidth, boxHeight) * 1.2, min(imageWidth, imageHeight)))",
+  "left": "min(max(round(boxMidX - side / 2), 0), imageWidth - side)",
+  "top": "min(max(round(boxMidY - side / 2), 0), imageHeight - side)",
+  "rounding": "to nearest, halves away from zero",
+  "clamp": "the square is shifted to stay inside the image and is never larger than the shorter image side; nothing is padded",
+  "minimumCropSidePixels": 100,
+  "scaling": "scale the square to 360 x 360; training crops were stored at 360 x 360, JPEG quality 0.9",
+  "reference": "CropGeometry.squareCrop in Tools/BreedModel/Sources/ImageSupport.swift"
+ },
+ "notes": [
+  "All thresholds apply to probabilities restricted to the classes of the detected species and renormalised to sum to 1. They were measured on those renormalised values, not on raw outputs.",
+  "Thresholds were chosen on the validation split and then measured on the test split, which was never used for training or for choosing anything.",
+  "strong: 0.8 is the lowest threshold on a 0.05 grid at which top-1 precision is at least 0.9 on the validation split, on the test split and on the Wikimedia Commons half of the test split taken alone. See measured.strong and measured.test.precisionAtOrAboveThreshold.",
+  "possible and listFloor: see measured.test.alternativeCandidates for how often a second or third candidate in each probability band is the true breed. A listed candidate below possible is Unlikely.",
+  "mixedBelow: below 0.5 the top breed is wrong more often than right even for animals of a known breed. It applies to both species. For a cat this means no pedigree breed stands out, not that the cat is a cross.",
+  "A mixed-breed dog can still get a strong match; see measured.mixedBreedDogs and measured.outcomes.mixedBreedDogs for how often.",
+  "measured.extraSuggestions.flatBelow is an optional lower cut for very flat probabilities; the app can ignore it and use mixedBelow alone.",
+  "minBoxAreaFraction is the animal box area divided by the image area, using the Vision box before the margin is added. Also reject a crop smaller than measured.extraSuggestions.minCropSidePixels a side in the image as decoded for detection.",
+  "minMeanLuminance is the mean of the square crop drawn at 256 x 256 into an 8-bit device-grey bitmap, divided by 255.",
+  "minSharpness is the variance of the 4-neighbour Laplacian (up + down + left + right - 4 x centre) over the interior pixels of the same 256 x 256 8-bit grey crop, in grey levels squared. It is measured after the crop has been scaled to the 360 x 360 model input size.",
+  "The luminance and sharpness limits come from test crops that were darkened or blurred by software; see measured.photoChecks.darkenedOrBlurredTest. Real low-light photos were not measured.",
+  "No frame-edge or whole-body check is proposed: test accuracy did not fall in a consistent way when the animal box touched the frame edges; see measured.photoChecks.testAccuracyByEdgesTouched.",
+  "Class labels are the ids used in Tools/BreedModel/classes.json. breedID values are Wikidata ids that exist in Breeds.json. The non-pedigree cat class maps to Q126478118 and the mixed-breed dog entry, which is not a model class, is Q38945.",
+  "The model was trained with the animal detector at revision 2. Revision 3, new in iOS 27, was not used or measured.",
+  "Licence: CC BY-SA 4.0. See BreedClassifier-LICENSE.md."
+ ]
+}

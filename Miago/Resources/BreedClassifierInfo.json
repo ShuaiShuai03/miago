@@ -1,0 +1,1953 @@
+{
+ "version": "2026-12-27",
+ "modelFile": "BreedClassifier",
+ "crop": {
+  "marginFraction": 0.1,
+  "square": true,
+  "clampToImage": true
+ },
+ "classes": [
+  {
+   "label": "abyssinian",
+   "breedID": "Q7955",
+   "species": "cat"
+  },
+  {
+   "label": "akita",
+   "breedID": "Q29164",
+   "species": "dog"
+  },
+  {
+   "label": "alaskan-malamute",
+   "breedID": "Q21206",
+   "species": "dog"
+  },
+  {
+   "label": "american-bulldog",
+   "breedID": "Q37604",
+   "species": "dog"
+  },
+  {
+   "label": "american-pit-bull-terrier",
+   "breedID": "Q37612",
+   "species": "dog"
+  },
+  {
+   "label": "australian-shepherd",
+   "breedID": "Q37629",
+   "species": "dog"
+  },
+  {
+   "label": "basset-hound",
+   "breedID": "Q37716",
+   "species": "dog"
+  },
+  {
+   "label": "beagle",
+   "breedID": "Q21102",
+   "species": "dog"
+  },
+  {
+   "label": "bengal",
+   "breedID": "Q42583",
+   "species": "cat"
+  },
+  {
+   "label": "bernese-mountain-dog",
+   "breedID": "Q37608",
+   "species": "dog"
+  },
+  {
+   "label": "bichon-frise",
+   "breedID": "Q37600",
+   "species": "dog"
+  },
+  {
+   "label": "birman",
+   "breedID": "Q42563",
+   "species": "cat"
+  },
+  {
+   "label": "bombay",
+   "breedID": "Q42566",
+   "species": "cat"
+  },
+  {
+   "label": "border-collie",
+   "breedID": "Q37710",
+   "species": "dog"
+  },
+  {
+   "label": "boxer",
+   "breedID": "Q38496",
+   "species": "dog"
+  },
+  {
+   "label": "british-shorthair",
+   "breedID": "Q29273",
+   "species": "cat"
+  },
+  {
+   "label": "bulldog",
+   "breedID": "Q38383",
+   "species": "dog"
+  },
+  {
+   "label": "burmese",
+   "breedID": "Q42573",
+   "species": "cat"
+  },
+  {
+   "label": "cavalier-king-charles-spaniel",
+   "breedID": "Q38072",
+   "species": "dog"
+  },
+  {
+   "label": "chihuahua",
+   "breedID": "Q653",
+   "species": "dog"
+  },
+  {
+   "label": "chow-chow",
+   "breedID": "Q29013",
+   "species": "dog"
+  },
+  {
+   "label": "dachshund",
+   "breedID": "Q29099",
+   "species": "dog"
+  },
+  {
+   "label": "devon-rex",
+   "breedID": "Q42570",
+   "species": "cat"
+  },
+  {
+   "label": "dobermann",
+   "breedID": "Q38358",
+   "species": "dog"
+  },
+  {
+   "label": "domestic-cat",
+   "breedID": "Q126478118",
+   "species": "cat"
+  },
+  {
+   "label": "egyptian-mau",
+   "breedID": "Q7295",
+   "species": "cat"
+  },
+  {
+   "label": "english-cocker-spaniel",
+   "breedID": "Q38533",
+   "species": "dog"
+  },
+  {
+   "label": "english-setter",
+   "breedID": "Q38309",
+   "species": "dog"
+  },
+  {
+   "label": "french-bulldog",
+   "breedID": "Q29149",
+   "species": "dog"
+  },
+  {
+   "label": "german-shepherd",
+   "breedID": "Q38280",
+   "species": "dog"
+  },
+  {
+   "label": "german-shorthaired-pointer",
+   "breedID": "Q38084",
+   "species": "dog"
+  },
+  {
+   "label": "golden-retriever",
+   "breedID": "Q38686",
+   "species": "dog"
+  },
+  {
+   "label": "great-dane",
+   "breedID": "Q5414",
+   "species": "dog"
+  },
+  {
+   "label": "great-pyrenees",
+   "breedID": "Q37803",
+   "species": "dog"
+  },
+  {
+   "label": "havanese",
+   "breedID": "Q38449",
+   "species": "dog"
+  },
+  {
+   "label": "jack-russell-terrier",
+   "breedID": "Q38287",
+   "species": "dog"
+  },
+  {
+   "label": "japanese-chin",
+   "breedID": "Q38146",
+   "species": "dog"
+  },
+  {
+   "label": "keeshond",
+   "breedID": "Q38843",
+   "species": "dog"
+  },
+  {
+   "label": "labrador-retriever",
+   "breedID": "Q38726",
+   "species": "dog"
+  },
+  {
+   "label": "leonberger",
+   "breedID": "Q38487",
+   "species": "dog"
+  },
+  {
+   "label": "maine-coon",
+   "breedID": "Q42659",
+   "species": "cat"
+  },
+  {
+   "label": "maltese",
+   "breedID": "Q38751",
+   "species": "dog"
+  },
+  {
+   "label": "miniature-pinscher",
+   "breedID": "Q38990",
+   "species": "dog"
+  },
+  {
+   "label": "miniature-schnauzer",
+   "breedID": "Q38999",
+   "species": "dog"
+  },
+  {
+   "label": "newfoundland",
+   "breedID": "Q38706",
+   "species": "dog"
+  },
+  {
+   "label": "norwegian-forest-cat",
+   "breedID": "Q42667",
+   "species": "cat"
+  },
+  {
+   "label": "oriental-shorthair",
+   "breedID": "Q42696",
+   "species": "cat"
+  },
+  {
+   "label": "pembroke-welsh-corgi",
+   "breedID": "Q38783",
+   "species": "dog"
+  },
+  {
+   "label": "persian",
+   "breedID": "Q42610",
+   "species": "cat"
+  },
+  {
+   "label": "pomeranian",
+   "breedID": "Q39579",
+   "species": "dog"
+  },
+  {
+   "label": "poodle",
+   "breedID": "Q38904",
+   "species": "dog"
+  },
+  {
+   "label": "pug",
+   "breedID": "Q38698",
+   "species": "dog"
+  },
+  {
+   "label": "ragdoll",
+   "breedID": "Q42688",
+   "species": "cat"
+  },
+  {
+   "label": "rottweiler",
+   "breedID": "Q39093",
+   "species": "dog"
+  },
+  {
+   "label": "russian-blue",
+   "breedID": "Q42654",
+   "species": "cat"
+  },
+  {
+   "label": "saint-bernard",
+   "breedID": "Q38090",
+   "species": "dog"
+  },
+  {
+   "label": "samoyed",
+   "breedID": "Q39002",
+   "species": "dog"
+  },
+  {
+   "label": "scottish-fold",
+   "breedID": "Q42636",
+   "species": "cat"
+  },
+  {
+   "label": "scottish-terrier",
+   "breedID": "Q39035",
+   "species": "dog"
+  },
+  {
+   "label": "shiba-inu",
+   "breedID": "Q39315",
+   "species": "dog"
+  },
+  {
+   "label": "shih-tzu",
+   "breedID": "Q39357",
+   "species": "dog"
+  },
+  {
+   "label": "siamese",
+   "breedID": "Q42604",
+   "species": "cat"
+  },
+  {
+   "label": "siberian-cat",
+   "breedID": "Q42630",
+   "species": "cat"
+  },
+  {
+   "label": "siberian-husky",
+   "breedID": "Q39295",
+   "species": "dog"
+  },
+  {
+   "label": "soft-coated-wheaten-terrier",
+   "breedID": "Q38047",
+   "species": "dog"
+  },
+  {
+   "label": "sphynx",
+   "breedID": "Q42712",
+   "species": "cat"
+  },
+  {
+   "label": "staffordshire-bull-terrier",
+   "breedID": "Q39285",
+   "species": "dog"
+  },
+  {
+   "label": "turkish-angora",
+   "breedID": "Q42720",
+   "species": "cat"
+  },
+  {
+   "label": "yorkshire-terrier",
+   "breedID": "Q39330",
+   "species": "dog"
+  }
+ ],
+ "thresholds": {
+  "strong": 0.8,
+  "possible": 0.15,
+  "listFloor": 0.05,
+  "mixedBelow": 0.5,
+  "minBoxAreaFraction": 0.03,
+  "minMeanLuminance": 0.12,
+  "minSharpness": 40
+ },
+ "measured": {
+  "probabilities": "Model outputs restricted to the classes of the detected species and renormalised to sum to 1.",
+  "model": {
+   "fileBytes": 860275,
+   "inputPixels": [
+    360,
+    360
+   ],
+   "inputName": "image",
+   "probabilitiesOutputName": "targetProbability",
+   "classifier": "Create ML MLImageClassifier, Vision scenePrint revision 2 features, multilayer perceptron head with one hidden layer of 256 units",
+   "licence": "CC BY-SA 4.0",
+   "trainingImages": 11086,
+   "validationImages": 1412
+  },
+  "cropDetail": {
+   "detector": "Vision RecognizeAnimalsRequest revision 2 on the upright image, decoded at no more than 1600 pixels on the long side",
+   "accept": "exactly one observation whose highest-confidence label is the cat or dog label",
+   "coordinates": "pixels in the upright image, origin top left",
+   "side": "floor(min(max(boxWidth, boxHeight) * 1.2, min(imageWidth, imageHeight)))",
+   "left": "min(max(round(boxMidX - side / 2), 0), imageWidth - side)",
+   "top": "min(max(round(boxMidY - side / 2), 0), imageHeight - side)",
+   "rounding": "to nearest, halves away from zero",
+   "clamp": "the square is shifted to stay inside the image and is never larger than the shorter image side; nothing is padded",
+   "minimumCropSidePixels": 100,
+   "scaling": "scale the square to 360 x 360; training crops were stored at 360 x 360, JPEG quality 0.9",
+   "reference": "CropGeometry.squareCrop in Tools/BreedModel/Sources/ImageSupport.swift"
+  },
+  "test": {
+   "images": 1401,
+   "top1": 0.773,
+   "top3": 0.9365,
+   "bySpecies": {
+    "cat": {
+     "images": 439,
+     "top1": 0.7449,
+     "top3": 0.9248
+    },
+    "dog": {
+     "images": 962,
+     "top1": 0.7859,
+     "top3": 0.9418
+    }
+   },
+   "bySource": {
+    "oxford": {
+     "images": 689,
+     "top1": 0.8549,
+     "top3": 0.9666
+    },
+    "commons": {
+     "images": 712,
+     "top1": 0.6938,
+     "top3": 0.9073
+    }
+   },
+   "perClass": {
+    "abyssinian": {
+     "images": 28,
+     "top1": 0.8929,
+     "top3": 0.9286
+    },
+    "akita": {
+     "images": 15,
+     "top1": 0.5333,
+     "top3": 0.7333
+    },
+    "alaskan-malamute": {
+     "images": 9,
+     "top1": 0.2222,
+     "top3": 1.0
+    },
+    "american-bulldog": {
+     "images": 24,
+     "top1": 0.6667,
+     "top3": 0.9167
+    },
+    "american-pit-bull-terrier": {
+     "images": 28,
+     "top1": 0.6786,
+     "top3": 0.9286
+    },
+    "australian-shepherd": {
+     "images": 17,
+     "top1": 0.7647,
+     "top3": 1.0
+    },
+    "basset-hound": {
+     "images": 26,
+     "top1": 0.7308,
+     "top3": 0.8846
+    },
+    "beagle": {
+     "images": 26,
+     "top1": 0.8462,
+     "top3": 1.0
+    },
+    "bengal": {
+     "images": 29,
+     "top1": 0.8966,
+     "top3": 0.931
+    },
+    "bernese-mountain-dog": {
+     "images": 16,
+     "top1": 0.9375,
+     "top3": 1.0
+    },
+    "bichon-frise": {
+     "images": 10,
+     "top1": 0.6,
+     "top3": 0.9
+    },
+    "birman": {
+     "images": 25,
+     "top1": 0.64,
+     "top3": 0.96
+    },
+    "bombay": {
+     "images": 18,
+     "top1": 1.0,
+     "top3": 1.0
+    },
+    "border-collie": {
+     "images": 26,
+     "top1": 0.6538,
+     "top3": 0.8846
+    },
+    "boxer": {
+     "images": 28,
+     "top1": 0.8571,
+     "top3": 0.9286
+    },
+    "british-shorthair": {
+     "images": 28,
+     "top1": 0.75,
+     "top3": 0.9643
+    },
+    "bulldog": {
+     "images": 22,
+     "top1": 0.7727,
+     "top3": 1.0
+    },
+    "burmese": {
+     "images": 15,
+     "top1": 0.4,
+     "top3": 0.7333
+    },
+    "cavalier-king-charles-spaniel": {
+     "images": 15,
+     "top1": 0.8667,
+     "top3": 0.9333
+    },
+    "chihuahua": {
+     "images": 29,
+     "top1": 0.8621,
+     "top3": 0.9655
+    },
+    "chow-chow": {
+     "images": 10,
+     "top1": 0.7,
+     "top3": 1.0
+    },
+    "dachshund": {
+     "images": 28,
+     "top1": 0.6786,
+     "top3": 0.9286
+    },
+    "devon-rex": {
+     "images": 8,
+     "top1": 1.0,
+     "top3": 1.0
+    },
+    "dobermann": {
+     "images": 11,
+     "top1": 0.6364,
+     "top3": 0.8182
+    },
+    "domestic-cat": {
+     "images": 30,
+     "top1": 0.6667,
+     "top3": 0.9667
+    },
+    "egyptian-mau": {
+     "images": 22,
+     "top1": 0.6364,
+     "top3": 0.9091
+    },
+    "english-cocker-spaniel": {
+     "images": 26,
+     "top1": 0.6923,
+     "top3": 0.8846
+    },
+    "english-setter": {
+     "images": 24,
+     "top1": 0.875,
+     "top3": 1.0
+    },
+    "french-bulldog": {
+     "images": 17,
+     "top1": 0.8235,
+     "top3": 0.9412
+    },
+    "german-shepherd": {
+     "images": 30,
+     "top1": 0.7667,
+     "top3": 0.9333
+    },
+    "german-shorthaired-pointer": {
+     "images": 24,
+     "top1": 0.9583,
+     "top3": 0.9583
+    },
+    "golden-retriever": {
+     "images": 30,
+     "top1": 0.7667,
+     "top3": 0.9333
+    },
+    "great-dane": {
+     "images": 19,
+     "top1": 0.6316,
+     "top3": 0.7895
+    },
+    "great-pyrenees": {
+     "images": 23,
+     "top1": 0.8261,
+     "top3": 1.0
+    },
+    "havanese": {
+     "images": 22,
+     "top1": 0.6364,
+     "top3": 0.9545
+    },
+    "jack-russell-terrier": {
+     "images": 26,
+     "top1": 0.6538,
+     "top3": 0.8846
+    },
+    "japanese-chin": {
+     "images": 16,
+     "top1": 0.75,
+     "top3": 1.0
+    },
+    "keeshond": {
+     "images": 15,
+     "top1": 1.0,
+     "top3": 1.0
+    },
+    "labrador-retriever": {
+     "images": 30,
+     "top1": 0.7667,
+     "top3": 0.9333
+    },
+    "leonberger": {
+     "images": 18,
+     "top1": 1.0,
+     "top3": 1.0
+    },
+    "maine-coon": {
+     "images": 26,
+     "top1": 0.7692,
+     "top3": 0.8462
+    },
+    "maltese": {
+     "images": 9,
+     "top1": 0.7778,
+     "top3": 0.7778
+    },
+    "miniature-pinscher": {
+     "images": 18,
+     "top1": 0.8889,
+     "top3": 0.9444
+    },
+    "miniature-schnauzer": {
+     "images": 15,
+     "top1": 0.6667,
+     "top3": 0.9333
+    },
+    "newfoundland": {
+     "images": 17,
+     "top1": 0.9412,
+     "top3": 1.0
+    },
+    "norwegian-forest-cat": {
+     "images": 26,
+     "top1": 0.6154,
+     "top3": 0.8846
+    },
+    "oriental-shorthair": {
+     "images": 23,
+     "top1": 0.8261,
+     "top3": 1.0
+    },
+    "pembroke-welsh-corgi": {
+     "images": 9,
+     "top1": 0.7778,
+     "top3": 1.0
+    },
+    "persian": {
+     "images": 23,
+     "top1": 0.7826,
+     "top3": 0.8696
+    },
+    "pomeranian": {
+     "images": 16,
+     "top1": 0.9375,
+     "top3": 0.9375
+    },
+    "poodle": {
+     "images": 20,
+     "top1": 0.8,
+     "top3": 0.9
+    },
+    "pug": {
+     "images": 20,
+     "top1": 1.0,
+     "top3": 1.0
+    },
+    "ragdoll": {
+     "images": 27,
+     "top1": 0.7037,
+     "top3": 1.0
+    },
+    "rottweiler": {
+     "images": 15,
+     "top1": 0.8,
+     "top3": 0.9333
+    },
+    "russian-blue": {
+     "images": 29,
+     "top1": 0.9655,
+     "top3": 1.0
+    },
+    "saint-bernard": {
+     "images": 20,
+     "top1": 0.85,
+     "top3": 0.9
+    },
+    "samoyed": {
+     "images": 18,
+     "top1": 1.0,
+     "top3": 1.0
+    },
+    "scottish-fold": {
+     "images": 22,
+     "top1": 0.7727,
+     "top3": 0.9545
+    },
+    "scottish-terrier": {
+     "images": 16,
+     "top1": 0.875,
+     "top3": 0.9375
+    },
+    "shiba-inu": {
+     "images": 18,
+     "top1": 0.8889,
+     "top3": 0.9444
+    },
+    "shih-tzu": {
+     "images": 15,
+     "top1": 0.4667,
+     "top3": 0.9333
+    },
+    "siamese": {
+     "images": 26,
+     "top1": 0.7308,
+     "top3": 0.9231
+    },
+    "siberian-cat": {
+     "images": 15,
+     "top1": 0.2667,
+     "top3": 0.7333
+    },
+    "siberian-husky": {
+     "images": 25,
+     "top1": 0.92,
+     "top3": 1.0
+    },
+    "soft-coated-wheaten-terrier": {
+     "images": 18,
+     "top1": 0.8889,
+     "top3": 1.0
+    },
+    "sphynx": {
+     "images": 10,
+     "top1": 0.9,
+     "top3": 1.0
+    },
+    "staffordshire-bull-terrier": {
+     "images": 18,
+     "top1": 0.5556,
+     "top3": 0.9444
+    },
+    "turkish-angora": {
+     "images": 9,
+     "top1": 0.4444,
+     "top3": 0.6667
+    },
+    "yorkshire-terrier": {
+     "images": 15,
+     "top1": 1.0,
+     "top3": 1.0
+    }
+   },
+   "confusedPairs": [
+    {
+     "pair": [
+      "birman",
+      "ragdoll"
+     ],
+     "errors": 12,
+     "firstAsSecond": 6,
+     "secondAsFirst": 6,
+     "imagesInPair": 52
+    },
+    {
+     "pair": [
+      "alaskan-malamute",
+      "siberian-husky"
+     ],
+     "errors": 9,
+     "firstAsSecond": 7,
+     "secondAsFirst": 2,
+     "imagesInPair": 34
+    },
+    {
+     "pair": [
+      "havanese",
+      "shih-tzu"
+     ],
+     "errors": 9,
+     "firstAsSecond": 3,
+     "secondAsFirst": 6,
+     "imagesInPair": 37
+    },
+    {
+     "pair": [
+      "maine-coon",
+      "norwegian-forest-cat"
+     ],
+     "errors": 8,
+     "firstAsSecond": 4,
+     "secondAsFirst": 4,
+     "imagesInPair": 52
+    },
+    {
+     "pair": [
+      "australian-shepherd",
+      "border-collie"
+     ],
+     "errors": 7,
+     "firstAsSecond": 2,
+     "secondAsFirst": 5,
+     "imagesInPair": 43
+    },
+    {
+     "pair": [
+      "basset-hound",
+      "beagle"
+     ],
+     "errors": 6,
+     "firstAsSecond": 3,
+     "secondAsFirst": 3,
+     "imagesInPair": 52
+    },
+    {
+     "pair": [
+      "english-cocker-spaniel",
+      "english-setter"
+     ],
+     "errors": 6,
+     "firstAsSecond": 4,
+     "secondAsFirst": 2,
+     "imagesInPair": 50
+    },
+    {
+     "pair": [
+      "golden-retriever",
+      "great-pyrenees"
+     ],
+     "errors": 6,
+     "firstAsSecond": 4,
+     "secondAsFirst": 2,
+     "imagesInPair": 53
+    },
+    {
+     "pair": [
+      "norwegian-forest-cat",
+      "siberian-cat"
+     ],
+     "errors": 6,
+     "firstAsSecond": 1,
+     "secondAsFirst": 5,
+     "imagesInPair": 41
+    },
+    {
+     "pair": [
+      "american-bulldog",
+      "staffordshire-bull-terrier"
+     ],
+     "errors": 5,
+     "firstAsSecond": 2,
+     "secondAsFirst": 3,
+     "imagesInPair": 42
+    }
+   ],
+   "calibration": [
+    {
+     "from": 0.0,
+     "to": 0.2,
+     "images": 1,
+     "share": 0.0007,
+     "top1Correct": 0.0
+    },
+    {
+     "from": 0.2,
+     "to": 0.3,
+     "images": 16,
+     "share": 0.0114,
+     "top1Correct": 0.3125
+    },
+    {
+     "from": 0.3,
+     "to": 0.4,
+     "images": 84,
+     "share": 0.06,
+     "top1Correct": 0.3214
+    },
+    {
+     "from": 0.4,
+     "to": 0.5,
+     "images": 113,
+     "share": 0.0807,
+     "top1Correct": 0.4248
+    },
+    {
+     "from": 0.5,
+     "to": 0.6,
+     "images": 129,
+     "share": 0.0921,
+     "top1Correct": 0.5194
+    },
+    {
+     "from": 0.6,
+     "to": 0.7,
+     "images": 135,
+     "share": 0.0964,
+     "top1Correct": 0.7037
+    },
+    {
+     "from": 0.7,
+     "to": 0.8,
+     "images": 147,
+     "share": 0.1049,
+     "top1Correct": 0.7075
+    },
+    {
+     "from": 0.8,
+     "to": 0.9,
+     "images": 182,
+     "share": 0.1299,
+     "top1Correct": 0.8956
+    },
+    {
+     "from": 0.9,
+     "to": 0.95,
+     "images": 155,
+     "share": 0.1106,
+     "top1Correct": 0.929
+    },
+    {
+     "from": 0.95,
+     "to": 1.0,
+     "images": 439,
+     "share": 0.3133,
+     "top1Correct": 0.9795
+    }
+   ],
+   "precisionAtOrAboveThreshold": [
+    {
+     "threshold": 0.3,
+     "images": 1384,
+     "coverage": 0.9879,
+     "precision": 0.7789
+    },
+    {
+     "threshold": 0.35,
+     "images": 1345,
+     "coverage": 0.96,
+     "precision": 0.7963
+    },
+    {
+     "threshold": 0.4,
+     "images": 1300,
+     "coverage": 0.9279,
+     "precision": 0.8085
+    },
+    {
+     "threshold": 0.45,
+     "images": 1246,
+     "coverage": 0.8894,
+     "precision": 0.8226
+    },
+    {
+     "threshold": 0.5,
+     "images": 1187,
+     "coverage": 0.8473,
+     "precision": 0.845
+    },
+    {
+     "threshold": 0.55,
+     "images": 1121,
+     "coverage": 0.8001,
+     "precision": 0.8671
+    },
+    {
+     "threshold": 0.6,
+     "images": 1058,
+     "coverage": 0.7552,
+     "precision": 0.8847
+    },
+    {
+     "threshold": 0.65,
+     "images": 982,
+     "coverage": 0.7009,
+     "precision": 0.8992
+    },
+    {
+     "threshold": 0.7,
+     "images": 923,
+     "coverage": 0.6588,
+     "precision": 0.9112
+    },
+    {
+     "threshold": 0.75,
+     "images": 847,
+     "coverage": 0.6046,
+     "precision": 0.9292
+    },
+    {
+     "threshold": 0.8,
+     "images": 776,
+     "coverage": 0.5539,
+     "precision": 0.9497
+    },
+    {
+     "threshold": 0.85,
+     "images": 707,
+     "coverage": 0.5046,
+     "precision": 0.9562
+    },
+    {
+     "threshold": 0.9,
+     "images": 594,
+     "coverage": 0.424,
+     "precision": 0.9663
+    },
+    {
+     "threshold": 0.95,
+     "images": 439,
+     "coverage": 0.3133,
+     "precision": 0.9795
+    }
+   ],
+   "alternativeCandidates": [
+    {
+     "from": 0.0,
+     "to": 0.02,
+     "candidates": 1082,
+     "isTrueBreed": 0.0074
+    },
+    {
+     "from": 0.02,
+     "to": 0.05,
+     "candidates": 405,
+     "isTrueBreed": 0.0247
+    },
+    {
+     "from": 0.05,
+     "to": 0.1,
+     "candidates": 438,
+     "isTrueBreed": 0.0594
+    },
+    {
+     "from": 0.1,
+     "to": 0.15,
+     "candidates": 244,
+     "isTrueBreed": 0.1189
+    },
+    {
+     "from": 0.15,
+     "to": 0.2,
+     "candidates": 211,
+     "isTrueBreed": 0.1517
+    },
+    {
+     "from": 0.2,
+     "to": 0.3,
+     "candidates": 263,
+     "isTrueBreed": 0.2433
+    },
+    {
+     "from": 0.3,
+     "to": 0.5,
+     "candidates": 159,
+     "isTrueBreed": 0.3774
+    },
+    {
+     "from": 0.5,
+     "to": 1.0,
+     "candidates": 0,
+     "isTrueBreed": null
+    }
+   ]
+  },
+  "validation": {
+   "images": 1412,
+   "top1": 0.7535,
+   "top3": 0.9235,
+   "precisionAtOrAboveThreshold": [
+    {
+     "threshold": 0.3,
+     "images": 1385,
+     "coverage": 0.9809,
+     "precision": 0.7646
+    },
+    {
+     "threshold": 0.35,
+     "images": 1360,
+     "coverage": 0.9632,
+     "precision": 0.7735
+    },
+    {
+     "threshold": 0.4,
+     "images": 1324,
+     "coverage": 0.9377,
+     "precision": 0.7885
+    },
+    {
+     "threshold": 0.45,
+     "images": 1272,
+     "coverage": 0.9008,
+     "precision": 0.8027
+    },
+    {
+     "threshold": 0.5,
+     "images": 1207,
+     "coverage": 0.8548,
+     "precision": 0.8177
+    },
+    {
+     "threshold": 0.55,
+     "images": 1120,
+     "coverage": 0.7932,
+     "precision": 0.8438
+    },
+    {
+     "threshold": 0.6,
+     "images": 1066,
+     "coverage": 0.755,
+     "precision": 0.863
+    },
+    {
+     "threshold": 0.65,
+     "images": 1002,
+     "coverage": 0.7096,
+     "precision": 0.8832
+    },
+    {
+     "threshold": 0.7,
+     "images": 932,
+     "coverage": 0.6601,
+     "precision": 0.9088
+    },
+    {
+     "threshold": 0.75,
+     "images": 869,
+     "coverage": 0.6154,
+     "precision": 0.9206
+    },
+    {
+     "threshold": 0.8,
+     "images": 805,
+     "coverage": 0.5701,
+     "precision": 0.9329
+    },
+    {
+     "threshold": 0.85,
+     "images": 721,
+     "coverage": 0.5106,
+     "precision": 0.9459
+    },
+    {
+     "threshold": 0.9,
+     "images": 611,
+     "coverage": 0.4327,
+     "precision": 0.9591
+    },
+    {
+     "threshold": 0.95,
+     "images": 447,
+     "coverage": 0.3166,
+     "precision": 0.9821
+    }
+   ]
+  },
+  "strong": {
+   "test": {
+    "images": 776,
+    "coverage": 0.5539,
+    "precision": 0.9497
+   },
+   "validation": {
+    "images": 805,
+    "coverage": 0.5701,
+    "precision": 0.9329
+   }
+  },
+  "mixedBreedDogs": {
+   "topProbability": {
+    "count": 442,
+    "mean": 0.6026,
+    "percentiles": {
+     "1": 0.2155,
+     "2": 0.2276,
+     "5": 0.2848,
+     "10": 0.3374,
+     "25": 0.4199,
+     "50": 0.5668,
+     "75": 0.7907,
+     "90": 0.9332
+    },
+    "shareAtOrAbove": {
+     "0.3": 0.9276,
+     "0.35": 0.8597,
+     "0.4": 0.7873,
+     "0.45": 0.6855,
+     "0.5": 0.6086,
+     "0.55": 0.5226,
+     "0.6": 0.4661,
+     "0.65": 0.4095,
+     "0.7": 0.3552,
+     "0.75": 0.2986,
+     "0.8": 0.2398,
+     "0.85": 0.1968,
+     "0.9": 0.1448,
+     "0.95": 0.0882
+    },
+    "histogram": [
+     {
+      "from": 0.0,
+      "to": 0.2,
+      "share": 0.0045
+     },
+     {
+      "from": 0.2,
+      "to": 0.3,
+      "share": 0.0679
+     },
+     {
+      "from": 0.3,
+      "to": 0.4,
+      "share": 0.1403
+     },
+     {
+      "from": 0.4,
+      "to": 0.5,
+      "share": 0.1787
+     },
+     {
+      "from": 0.5,
+      "to": 0.6,
+      "share": 0.1425
+     },
+     {
+      "from": 0.6,
+      "to": 0.7,
+      "share": 0.1109
+     },
+     {
+      "from": 0.7,
+      "to": 0.8,
+      "share": 0.1154
+     },
+     {
+      "from": 0.8,
+      "to": 0.9,
+      "share": 0.095
+     },
+     {
+      "from": 0.9,
+      "to": 0.95,
+      "share": 0.0566
+     },
+     {
+      "from": 0.95,
+      "to": 1.0,
+      "share": 0.0882
+     }
+    ]
+   },
+   "chanceKnownBreedDogScoresHigher": 0.7365,
+   "chanceKnownBreedDogHasWiderMargin": 0.7155,
+   "mostPredicted": [
+    [
+     "jack-russell-terrier",
+     59
+    ],
+    [
+     "labrador-retriever",
+     48
+    ],
+    [
+     "german-shepherd",
+     43
+    ],
+    [
+     "siberian-husky",
+     34
+    ],
+    [
+     "dachshund",
+     30
+    ],
+    [
+     "american-pit-bull-terrier",
+     28
+    ],
+    [
+     "australian-shepherd",
+     22
+    ],
+    [
+     "shiba-inu",
+     18
+    ],
+    [
+     "golden-retriever",
+     18
+    ],
+    [
+     "chihuahua",
+     16
+    ]
+   ]
+  },
+  "outcomes": {
+   "thresholds": {
+    "strong": 0.8,
+    "mixedBelow": 0.5,
+    "flatBelow": 0.3
+   },
+   "test": {
+    "strongMatch": {
+     "images": 776,
+     "top1": 0.9497,
+     "top3": 0.991,
+     "share": 0.5539
+    },
+    "possible": {
+     "images": 411,
+     "top1": 0.6472,
+     "top3": 0.9051,
+     "share": 0.2934
+    },
+    "probablyMixed": {
+     "images": 197,
+     "top1": 0.3807,
+     "top3": 0.8122,
+     "share": 0.1406
+    },
+    "notEnoughToGoOn": {
+     "images": 17,
+     "top1": 0.2941,
+     "top3": 0.6471,
+     "share": 0.0121
+    }
+   },
+   "testBySpecies": {
+    "cat": {
+     "strongMatch": {
+      "images": 211,
+      "top1": 0.9479,
+      "top3": 0.9858,
+      "share": 0.4806
+     },
+     "possible": {
+      "images": 143,
+      "top1": 0.6853,
+      "top3": 0.9161,
+      "share": 0.3257
+     },
+     "probablyMixed": {
+      "images": 75,
+      "top1": 0.36,
+      "top3": 0.8,
+      "share": 0.1708
+     },
+     "notEnoughToGoOn": {
+      "images": 10,
+      "top1": 0.2,
+      "top3": 0.7,
+      "share": 0.0228
+     }
+    },
+    "dog": {
+     "strongMatch": {
+      "images": 565,
+      "top1": 0.9504,
+      "top3": 0.9929,
+      "share": 0.5873
+     },
+     "possible": {
+      "images": 268,
+      "top1": 0.6269,
+      "top3": 0.8993,
+      "share": 0.2786
+     },
+     "probablyMixed": {
+      "images": 122,
+      "top1": 0.3934,
+      "top3": 0.8197,
+      "share": 0.1268
+     },
+     "notEnoughToGoOn": {
+      "images": 7,
+      "top1": 0.4286,
+      "top3": 0.5714,
+      "share": 0.0073
+     }
+    }
+   },
+   "validation": {
+    "strongMatch": {
+     "images": 805,
+     "top1": 0.9329,
+     "top3": 0.9789,
+     "share": 0.5701
+    },
+    "possible": {
+     "images": 402,
+     "top1": 0.5871,
+     "top3": 0.9055,
+     "share": 0.2847
+    },
+    "probablyMixed": {
+     "images": 178,
+     "top1": 0.4045,
+     "top3": 0.7697,
+     "share": 0.1261
+    },
+    "notEnoughToGoOn": {
+     "images": 27,
+     "top1": 0.1852,
+     "top3": 0.5556,
+     "share": 0.0191
+    }
+   },
+   "mixedBreedDogs": {
+    "strongMatch": {
+     "images": 106,
+     "top1": 0.0,
+     "top3": 0.0,
+     "share": 0.2398
+    },
+    "possible": {
+     "images": 163,
+     "top1": 0.0,
+     "top3": 0.0,
+     "share": 0.3688
+    },
+    "probablyMixed": {
+     "images": 141,
+     "top1": 0.0,
+     "top3": 0.0,
+     "share": 0.319
+    },
+    "notEnoughToGoOn": {
+     "images": 32,
+     "top1": 0.0,
+     "top3": 0.0,
+     "share": 0.0724
+    }
+   }
+  },
+  "extraSuggestions": {
+   "flatBelow": 0.3,
+   "minCropSidePixels": 100,
+   "maximumCandidatesListed": 3
+  },
+  "photoChecks": {
+   "datasetBoxAreaFraction": {
+    "count": 13899,
+    "mean": 0.3803,
+    "percentiles": {
+     "1": 0.0271,
+     "2": 0.0402,
+     "5": 0.073,
+     "10": 0.1183,
+     "25": 0.2149,
+     "50": 0.356,
+     "75": 0.5279,
+     "90": 0.6775
+    }
+   },
+   "datasetMeanLuminance": {
+    "count": 13899,
+    "mean": 0.457,
+    "percentiles": {
+     "1": 0.1972,
+     "2": 0.2324,
+     "5": 0.2795,
+     "10": 0.3223,
+     "25": 0.388,
+     "50": 0.4573,
+     "75": 0.5233,
+     "90": 0.59
+    }
+   },
+   "datasetSharpness": {
+    "count": 13899,
+    "mean": 855.8012,
+    "percentiles": {
+     "1": 43.984,
+     "2": 61.2798,
+     "5": 104.5881,
+     "10": 160.6982,
+     "25": 304.105,
+     "50": 573.7501,
+     "75": 1052.2043,
+     "90": 1834.3386
+    }
+   },
+   "testAccuracyByBoxAreaFraction": [
+    {
+     "images": 47,
+     "top1": 0.7021,
+     "top3": 1.0,
+     "from": 0.0,
+     "to": 0.05,
+     "medianTopProbability": 0.789
+    },
+    {
+     "images": 66,
+     "top1": 0.8182,
+     "top3": 0.9091,
+     "from": 0.05,
+     "to": 0.1,
+     "medianTopProbability": 0.8256
+    },
+    {
+     "images": 207,
+     "top1": 0.8068,
+     "top3": 0.942,
+     "from": 0.1,
+     "to": 0.2,
+     "medianTopProbability": 0.9026
+    },
+    {
+     "images": 444,
+     "top1": 0.786,
+     "top3": 0.9347,
+     "from": 0.2,
+     "to": 0.4,
+     "medianTopProbability": 0.8775
+    },
+    {
+     "images": 377,
+     "top1": 0.7692,
+     "top3": 0.939,
+     "from": 0.4,
+     "to": 0.6,
+     "medianTopProbability": 0.8148
+    },
+    {
+     "images": 259,
+     "top1": 0.7297,
+     "top3": 0.9266,
+     "from": 0.6,
+     "to": 1.000001,
+     "medianTopProbability": 0.7963
+    }
+   ],
+   "testAccuracyByEdgesTouched": [
+    {
+     "images": 941,
+     "top1": 0.7885,
+     "top3": 0.9426,
+     "from": 0,
+     "to": 1,
+     "medianTopProbability": 0.863
+    },
+    {
+     "images": 258,
+     "top1": 0.7248,
+     "top3": 0.9109,
+     "from": 1,
+     "to": 2,
+     "medianTopProbability": 0.842
+    },
+    {
+     "images": 174,
+     "top1": 0.7701,
+     "top3": 0.9483,
+     "from": 2,
+     "to": 3,
+     "medianTopProbability": 0.812
+    },
+    {
+     "images": 26,
+     "top1": 0.7308,
+     "top3": 0.9231,
+     "from": 3,
+     "to": 4,
+     "medianTopProbability": 0.7006
+    },
+    {
+     "images": 2,
+     "top1": 0.5,
+     "top3": 0.5,
+     "from": 4,
+     "to": 5,
+     "medianTopProbability": 0.66
+    }
+   ],
+   "darkenedOrBlurredTest": [
+    {
+     "images": 1401,
+     "top1": 0.616,
+     "top3": 0.8458,
+     "kind": "blur",
+     "amount": 1.0,
+     "medianMeanLuminance": 0.4588,
+     "medianSharpness": 86.4779,
+     "medianTopProbability": 0.7649,
+     "topProbabilityShareAtOrAbove": {
+      "0.3": 0.9843,
+      "0.35": 0.9586,
+      "0.4": 0.9151,
+      "0.45": 0.8637,
+      "0.5": 0.8037,
+      "0.55": 0.7445,
+      "0.6": 0.6802,
+      "0.65": 0.6253,
+      "0.7": 0.5782,
+      "0.75": 0.5146,
+      "0.8": 0.4611,
+      "0.85": 0.3904,
+      "0.9": 0.3198,
+      "0.95": 0.2263
+     }
+    },
+    {
+     "images": 1401,
+     "top1": 0.4147,
+     "top3": 0.6867,
+     "kind": "blur",
+     "amount": 2.0,
+     "medianMeanLuminance": 0.4624,
+     "medianSharpness": 16.3062,
+     "medianTopProbability": 0.599,
+     "topProbabilityShareAtOrAbove": {
+      "0.3": 0.9358,
+      "0.35": 0.8729,
+      "0.4": 0.808,
+      "0.45": 0.7373,
+      "0.5": 0.651,
+      "0.55": 0.5739,
+      "0.6": 0.4975,
+      "0.65": 0.4447,
+      "0.7": 0.3783,
+      "0.75": 0.3269,
+      "0.8": 0.2812,
+      "0.85": 0.2163,
+      "0.9": 0.1734,
+      "0.95": 0.0971
+     }
+    },
+    {
+     "images": 1401,
+     "top1": 0.3605,
+     "top3": 0.6296,
+     "kind": "blur",
+     "amount": 3.0,
+     "medianMeanLuminance": 0.4644,
+     "medianSharpness": 6.4918,
+     "medianTopProbability": 0.5528,
+     "topProbabilityShareAtOrAbove": {
+      "0.3": 0.8972,
+      "0.35": 0.8123,
+      "0.4": 0.7309,
+      "0.45": 0.6424,
+      "0.5": 0.5689,
+      "0.55": 0.5025,
+      "0.6": 0.4333,
+      "0.65": 0.3669,
+      "0.7": 0.3005,
+      "0.75": 0.2463,
+      "0.8": 0.197,
+      "0.85": 0.1442,
+      "0.9": 0.0956,
+      "0.95": 0.0485
+     }
+    },
+    {
+     "images": 1401,
+     "top1": 0.3241,
+     "top3": 0.5717,
+     "kind": "blur",
+     "amount": 4.0,
+     "medianMeanLuminance": 0.4663,
+     "medianSharpness": 3.9925,
+     "medianTopProbability": 0.4867,
+     "topProbabilityShareAtOrAbove": {
+      "0.3": 0.8394,
+      "0.35": 0.7509,
+      "0.4": 0.6331,
+      "0.45": 0.5546,
+      "0.5": 0.4704,
+      "0.55": 0.3997,
+      "0.6": 0.3333,
+      "0.65": 0.2919,
+      "0.7": 0.2434,
+      "0.75": 0.1941,
+      "0.8": 0.1485,
+      "0.85": 0.1078,
+      "0.9": 0.0749,
+      "0.95": 0.0335
+     }
+    },
+    {
+     "images": 1401,
+     "top1": 0.2363,
+     "top3": 0.444,
+     "kind": "blur",
+     "amount": 6.0,
+     "medianMeanLuminance": 0.4697,
+     "medianSharpness": 2.7118,
+     "medianTopProbability": 0.3806,
+     "topProbabilityShareAtOrAbove": {
+      "0.3": 0.6624,
+      "0.35": 0.5546,
+      "0.4": 0.4711,
+      "0.45": 0.3726,
+      "0.5": 0.3133,
+      "0.55": 0.2498,
+      "0.6": 0.202,
+      "0.65": 0.1592,
+      "0.7": 0.1235,
+      "0.75": 0.0921,
+      "0.8": 0.065,
+      "0.85": 0.0428,
+      "0.9": 0.0264,
+      "0.95": 0.0114
+     }
+    },
+    {
+     "images": 1401,
+     "top1": 0.142,
+     "top3": 0.3241,
+     "kind": "blur",
+     "amount": 8.0,
+     "medianMeanLuminance": 0.4734,
+     "medianSharpness": 2.3628,
+     "medianTopProbability": 0.2921,
+     "topProbabilityShareAtOrAbove": {
+      "0.3": 0.4782,
+      "0.35": 0.3669,
+      "0.4": 0.2769,
+      "0.45": 0.2063,
+      "0.5": 0.1592,
+      "0.55": 0.1085,
+      "0.6": 0.0849,
+      "0.65": 0.0692,
+      "0.7": 0.0464,
+      "0.75": 0.0307,
+      "0.8": 0.0178,
+      "0.85": 0.0136,
+      "0.9": 0.005,
+      "0.95": 0.0007
+     }
+    },
+    {
+     "images": 1401,
+     "top1": 0.0764,
+     "top3": 0.1806,
+     "kind": "blur",
+     "amount": 12.0,
+     "medianMeanLuminance": 0.4795,
+     "medianSharpness": 2.1465,
+     "medianTopProbability": 0.2145,
+     "topProbabilityShareAtOrAbove": {
+      "0.3": 0.2113,
+      "0.35": 0.1213,
+      "0.4": 0.0792,
+      "0.45": 0.0457,
+      "0.5": 0.0286,
+      "0.55": 0.0207,
+      "0.6": 0.0086,
+      "0.65": 0.0036,
+      "0.7": 0.0014,
+      "0.75": 0.0014,
+      "0.8": 0.0007,
+      "0.85": 0.0007,
+      "0.9": 0.0,
+      "0.95": 0.0
+     }
+    },
+    {
+     "images": 1401,
+     "top1": 0.5896,
+     "top3": 0.8251,
+     "kind": "brightness",
+     "amount": 0.05,
+     "medianMeanLuminance": 0.0937,
+     "medianSharpness": 43.2828,
+     "medianTopProbability": 0.664,
+     "topProbabilityShareAtOrAbove": {
+      "0.3": 0.9465,
+      "0.35": 0.9029,
+      "0.4": 0.843,
+      "0.45": 0.7744,
+      "0.5": 0.7131,
+      "0.55": 0.6531,
+      "0.6": 0.5774,
+      "0.65": 0.5203,
+      "0.7": 0.4554,
+      "0.75": 0.399,
+      "0.8": 0.349,
+      "0.85": 0.3012,
+      "0.9": 0.232,
+      "0.95": 0.1463
+     }
+    },
+    {
+     "images": 1401,
+     "top1": 0.6695,
+     "top3": 0.8815,
+     "kind": "brightness",
+     "amount": 0.1,
+     "medianMeanLuminance": 0.1413,
+     "medianSharpness": 81.5299,
+     "medianTopProbability": 0.7256,
+     "topProbabilityShareAtOrAbove": {
+      "0.3": 0.9615,
+      "0.35": 0.9279,
+      "0.4": 0.8851,
+      "0.45": 0.8244,
+      "0.5": 0.7702,
+      "0.55": 0.7002,
+      "0.6": 0.6467,
+      "0.65": 0.5967,
+      "0.7": 0.5282,
+      "0.75": 0.4754,
+      "0.8": 0.4161,
+      "0.85": 0.3647,
+      "0.9": 0.2984,
+      "0.95": 0.207
+     }
+    },
+    {
+     "images": 1401,
+     "top1": 0.7016,
+     "top3": 0.8958,
+     "kind": "brightness",
+     "amount": 0.15,
+     "medianMeanLuminance": 0.1769,
+     "medianSharpness": 115.2393,
+     "medianTopProbability": 0.7619,
+     "topProbabilityShareAtOrAbove": {
+      "0.3": 0.9672,
+      "0.35": 0.9408,
+      "0.4": 0.8958,
+      "0.45": 0.8444,
+      "0.5": 0.7916,
+      "0.55": 0.7359,
+      "0.6": 0.6745,
+      "0.65": 0.6188,
+      "0.7": 0.5682,
+      "0.75": 0.5153,
+      "0.8": 0.459,
+      "0.85": 0.4069,
+      "0.9": 0.3326,
+      "0.95": 0.2398
+     }
+    },
+    {
+     "images": 1401,
+     "top1": 0.7338,
+     "top3": 0.9108,
+     "kind": "brightness",
+     "amount": 0.25,
+     "medianMeanLuminance": 0.2312,
+     "medianSharpness": 176.9818,
+     "medianTopProbability": 0.8034,
+     "topProbabilityShareAtOrAbove": {
+      "0.3": 0.9722,
+      "0.35": 0.9479,
+      "0.4": 0.9108,
+      "0.45": 0.8608,
+      "0.5": 0.8087,
+      "0.55": 0.7452,
+      "0.6": 0.6916,
+      "0.65": 0.6438,
+      "0.7": 0.6081,
+      "0.75": 0.5603,
+      "0.8": 0.5039,
+      "0.85": 0.4433,
+      "0.9": 0.3676,
+      "0.95": 0.2734
+     }
+    },
+    {
+     "images": 1401,
+     "top1": 0.7623,
+     "top3": 0.9308,
+     "kind": "brightness",
+     "amount": 0.4,
+     "medianMeanLuminance": 0.2931,
+     "medianSharpness": 261.4102,
+     "medianTopProbability": 0.8203,
+     "topProbabilityShareAtOrAbove": {
+      "0.3": 0.9772,
+      "0.35": 0.9493,
+      "0.4": 0.9151,
+      "0.45": 0.8715,
+      "0.5": 0.8308,
+      "0.55": 0.7702,
+      "0.6": 0.7231,
+      "0.65": 0.6824,
+      "0.7": 0.6281,
+      "0.75": 0.5753,
+      "0.8": 0.5196,
+      "0.85": 0.4675,
+      "0.9": 0.4004,
+      "0.95": 0.2948
+     }
+    },
+    {
+     "images": 1401,
+     "top1": 0.7752,
+     "top3": 0.9343,
+     "kind": "brightness",
+     "amount": 0.6,
+     "medianMeanLuminance": 0.3572,
+     "medianSharpness": 366.1912,
+     "medianTopProbability": 0.8461,
+     "topProbabilityShareAtOrAbove": {
+      "0.3": 0.9779,
+      "0.35": 0.9586,
+      "0.4": 0.9236,
+      "0.45": 0.8801,
+      "0.5": 0.8365,
+      "0.55": 0.7923,
+      "0.6": 0.7488,
+      "0.65": 0.6909,
+      "0.7": 0.646,
+      "0.75": 0.5953,
+      "0.8": 0.5375,
+      "0.85": 0.4911,
+      "0.9": 0.4111,
+      "0.95": 0.3055
+     }
+    }
+   ]
+  },
+  "specialBreedIDs": {
+   "mixedBreedDog": "Q38945",
+   "nonPedigreeCat": "Q126478118"
+  },
+  "report": "docs/breed-model.md"
+ },
+ "notes": [
+  "All thresholds apply to probabilities restricted to the classes of the detected species and renormalised to sum to 1. They were measured on those renormalised values, not on raw outputs.",
+  "Thresholds were chosen on the validation split and then measured on the test split, which was never used for training or for choosing anything.",
+  "strong: 0.8 is the lowest threshold on a 0.05 grid at which top-1 precision is at least 0.9 on the validation split, on the test split and on the Wikimedia Commons half of the test split taken alone. See measured.strong and measured.test.precisionAtOrAboveThreshold.",
+  "possible and listFloor: see measured.test.alternativeCandidates for how often a second or third candidate in each probability band is the true breed. A listed candidate below possible is Unlikely.",
+  "mixedBelow: below 0.5 the top breed is wrong more often than right even for animals of a known breed. It applies to both species. For a cat this means no pedigree breed stands out, not that the cat is a cross.",
+  "A mixed-breed dog can still get a strong match; see measured.mixedBreedDogs and measured.outcomes.mixedBreedDogs for how often.",
+  "measured.extraSuggestions.flatBelow is an optional lower cut for very flat probabilities; the app can ignore it and use mixedBelow alone.",
+  "minBoxAreaFraction is the animal box area divided by the image area, using the Vision box before the margin is added. Also reject a crop smaller than measured.extraSuggestions.minCropSidePixels a side in the image as decoded for detection.",
+  "minMeanLuminance is the mean of the square crop drawn at 256 x 256 into an 8-bit device-grey bitmap, divided by 255.",
+  "minSharpness is the variance of the 4-neighbour Laplacian (up + down + left + right - 4 x centre) over the interior pixels of the same 256 x 256 8-bit grey crop, in grey levels squared. It is measured after the crop has been scaled to the 360 x 360 model input size.",
+  "The luminance and sharpness limits come from test crops that were darkened or blurred by software; see measured.photoChecks.darkenedOrBlurredTest. Real low-light photos were not measured.",
+  "No frame-edge or whole-body check is proposed: test accuracy did not fall in a consistent way when the animal box touched the frame edges; see measured.photoChecks.testAccuracyByEdgesTouched.",
+  "Class labels are the ids used in Tools/BreedModel/classes.json. breedID values are Wikidata ids that exist in Breeds.json. The non-pedigree cat class maps to Q126478118 and the mixed-breed dog entry, which is not a model class, is Q38945.",
+  "The model was trained with the animal detector at revision 2. Revision 3, new in iOS 27, was not used or measured.",
+  "Licence: CC BY-SA 4.0. See BreedClassifier-LICENSE.md."
+ ]
+}

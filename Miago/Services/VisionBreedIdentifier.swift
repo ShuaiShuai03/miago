@@ -52,16 +52,18 @@ nonisolated enum BreedDecision {
         var box: CGRect
     }
 
+    static let minimumCropSide: CGFloat = 100
+
     static func cropRect(box: CGRect, imageSize: CGSize, crop: BreedModelInfo.Crop) -> CGRect {
-        let longer = max(box.width, box.height)
-        let margin = longer * crop.marginFraction
-        var rect = box.insetBy(dx: -margin, dy: -margin)
-        if crop.square {
-            let side = max(rect.width, rect.height)
-            rect = CGRect(x: rect.midX - side / 2, y: rect.midY - side / 2, width: side, height: side)
+        let scale = 1 + 2 * crop.marginFraction
+        guard crop.square else {
+            let margin = max(box.width, box.height) * crop.marginFraction
+            return box.insetBy(dx: -margin, dy: -margin).intersection(CGRect(origin: .zero, size: imageSize)).integral
         }
-        let bounds = CGRect(origin: .zero, size: imageSize)
-        return rect.intersection(bounds).integral
+        let side = (min(max(box.width, box.height) * scale, min(imageSize.width, imageSize.height))).rounded(.down)
+        let left = min(max((box.midX - side / 2).rounded(.toNearestOrAwayFromZero), 0), imageSize.width - side)
+        let top = min(max((box.midY - side / 2).rounded(.toNearestOrAwayFromZero), 0), imageSize.height - side)
+        return CGRect(x: left, y: top, width: side, height: side)
     }
 
     static func photoProblems(
@@ -161,6 +163,14 @@ nonisolated struct VisionBreedIdentifier: BreedIdentifying {
         }
     }
 
+    private static func modelConfiguration() -> MLModelConfiguration {
+        let configuration = MLModelConfiguration()
+        #if targetEnvironment(simulator)
+        configuration.computeUnits = .cpuOnly
+        #endif
+        return configuration
+    }
+
     private static func uprightImage(_ image: UIImage) -> CGImage? {
         let longest = max(image.size.width, image.size.height)
         guard longest > 0 else { return nil }
@@ -173,12 +183,19 @@ nonisolated struct VisionBreedIdentifier: BreedIdentifying {
         }.cgImage
     }
 
+    nonisolated(unsafe) static var lastError: String?
+
     private static func run(cgImage: CGImage, info: BreedModelInfo, bundle: Bundle) -> BreedOutcome {
         let imageSize = CGSize(width: cgImage.width, height: cgImage.height)
         let animals = VNRecognizeAnimalsRequest()
+        animals.revision = VNRecognizeAnimalsRequestRevision2
+        #if targetEnvironment(simulator)
+        animals.usesCPUOnly = true
+        #endif
         do {
             try VNImageRequestHandler(cgImage: cgImage, options: [:]).perform([animals])
         } catch {
+            lastError = "animals: \(error.localizedDescription)"
             return .failed
         }
         let detections: [BreedDecision.Detection] = (animals.results ?? []).compactMap { observation in
@@ -197,7 +214,7 @@ nonisolated struct VisionBreedIdentifier: BreedIdentifying {
             return .unclear(species: nil, reasons: [.noAnimal])
         }
         let cropRect = BreedDecision.cropRect(box: main.box, imageSize: imageSize, crop: info.crop)
-        guard cropRect.width >= 32, cropRect.height >= 32, let crop = cgImage.cropping(to: cropRect) else {
+        guard cropRect.width >= BreedDecision.minimumCropSide, cropRect.height >= BreedDecision.minimumCropSide, let crop = cgImage.cropping(to: cropRect) else {
             return .unclear(species: main.species, reasons: [.tooSmall])
         }
         let measures = ImageMeasures.measure(crop)
@@ -212,15 +229,20 @@ nonisolated struct VisionBreedIdentifier: BreedIdentifying {
             return .unclear(species: main.species, reasons: problems)
         }
         guard let url = bundle.url(forResource: info.modelName(for: main.species), withExtension: "mlmodelc"),
-              let model = try? MLModel(contentsOf: url),
+              let model = try? MLModel(contentsOf: url, configuration: modelConfiguration()),
               let visionModel = try? VNCoreMLModel(for: model) else {
+            lastError = "model could not be loaded"
             return .failed
         }
         let classify = VNCoreMLRequest(model: visionModel)
+        #if targetEnvironment(simulator)
+        classify.usesCPUOnly = true
+        #endif
         classify.imageCropAndScaleOption = .scaleFill
         do {
             try VNImageRequestHandler(cgImage: crop, options: [:]).perform([classify])
         } catch {
+            lastError = "classify: \(error.localizedDescription)"
             return .failed
         }
         let observations = (classify.results as? [VNClassificationObservation]) ?? []
