@@ -45,6 +45,9 @@ enum BreedIdentifierFactory {
                 return ScriptedBreedIdentifier(outcome: .failed)
             }
         }
+        if let identifier = VisionBreedIdentifier() {
+            return identifier
+        }
         return UnavailableBreedIdentifier()
     }
 }

@@ -32,6 +32,7 @@
 		1E76A0CC4015E26F8AB6AC26 /* MiagoKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4E43DC0D973E7A1C07BB3622 /* MiagoKit */; };
 		1FF38F67C2C295B2E4CDCDC8 /* FoodsToAvoidScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E5474FCDD053CDAAA5FAB14 /* FoodsToAvoidScreen.swift */; };
 		223CD6D4E0CCF8A29103DDF7 /* JourneyComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = E53C9BB6B1F9599FE401D070 /* JourneyComponents.swift */; };
+		233A2EEF74AD9D77929D6C4B /* VisionBreedIdentifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C5F3F34CD48620898F0B042 /* VisionBreedIdentifier.swift */; };
 		24AEC2BBC72ED44D49D0B686 /* CareMedicalViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5543C06D34FDC5D0F1B71397 /* CareMedicalViews.swift */; };
 		25A2E2BA24070BA426AE5EC8 /* SmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 257B035CF4D26D899B60092A /* SmokeTests.swift */; };
 		3221D99F7D5692A39D35EB1A /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A0AEEDC62927D2929D8DB97 /* Persistence.swift */; };
@@ -82,6 +83,7 @@
 		78E80B7B429B488C96EDAC29 /* AddPhotoStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 966D9DCA63E10D64EDEBFDAE /* AddPhotoStep.swift */; };
 		79349016BD707FC376A7B9D5 /* ComfortCareScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E153078D423AF1D78C2A212 /* ComfortCareScreen.swift */; };
 		79D3BB7A0D3979B57EB49090 /* CareRoutineViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A9A30FA89EF4E867290901B /* CareRoutineViews.swift */; };
+		7DCA424B7370B03DF6D89DB7 /* BreedDecisionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F996482CBD24B71EFD9F6E87 /* BreedDecisionTests.swift */; };
 		7E347BF5EC0C7D59AEE037A5 /* HealthVetSummaryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCD2924AEB2B104C86099FF3 /* HealthVetSummaryTests.swift */; };
 		7EFCF7217824109E64684FB5 /* KeepsakeBook.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F92A081ABD46F3B04B1F4C4 /* KeepsakeBook.swift */; };
 		80363A64D864BF207199D65B /* BrandUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 339E50A5F21EE402BF9BBEF2 /* BrandUITests.swift */; };
@@ -232,6 +234,7 @@
 		387445FC46E6C9AC1F0516E5 /* EditRoutineSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditRoutineSheet.swift; sourceTree = "<group>"; };
 		3BBC1C3F5A3BA451C4859A4A /* SettingsAIScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsAIScreen.swift; sourceTree = "<group>"; };
 		3C3F8BE2CC0F8D6FCD479E7D /* Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatting.swift; sourceTree = "<group>"; };
+		3C5F3F34CD48620898F0B042 /* VisionBreedIdentifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionBreedIdentifier.swift; sourceTree = "<group>"; };
 		4047EDCA435F9E9A2DC2DEAA /* OnboardingDebug.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingDebug.swift; sourceTree = "<group>"; };
 		404CD36CE56C88E0025E86AA /* MiagoKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MiagoKit; path = Packages/MiagoKit; sourceTree = SOURCE_ROOT; };
 		413BBCA4A096524FAE74A3F7 /* AssessmentResultScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssessmentResultScreen.swift; sourceTree = "<group>"; };
@@ -356,6 +359,7 @@
 		F131EDAFF434FB299A07EBA3 /* PetDetailsStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetDetailsStep.swift; sourceTree = "<group>"; };
 		F6A664C8FB641194CDC93667 /* JourneyTextTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JourneyTextTests.swift; sourceTree = "<group>"; };
 		F853788C8B65FC7387F1153B /* CareMedicalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CareMedicalTests.swift; sourceTree = "<group>"; };
+		F996482CBD24B71EFD9F6E87 /* BreedDecisionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreedDecisionTests.swift; sourceTree = "<group>"; };
 		FA04F7B0D42E1882C01192F0 /* HealthScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthScreen.swift; sourceTree = "<group>"; };
 		FC14FC3A437C756A59BDD881 /* PetSwitcherSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetSwitcherSheet.swift; sourceTree = "<group>"; };
 		FCB406ECFBAD27253BF3EC1C /* PreparingScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreparingScreen.swift; sourceTree = "<group>"; };
@@ -453,6 +457,7 @@
 		515EC4A2561DFCBEFDDB9379 /* MiagoTests */ = {
 			isa = PBXGroup;
 			children = (
+				F996482CBD24B71EFD9F6E87 /* BreedDecisionTests.swift */,
 				F853788C8B65FC7387F1153B /* CareMedicalTests.swift */,
 				DC1384D7CDBF6790798078BF /* CareSnackTests.swift */,
 				01E219FAA4ED2688D0C6134E /* DataExportTests.swift */,
@@ -645,6 +650,7 @@
 				8ED4E32D13C5D6EBC9E9A419 /* ReferenceText.swift */,
 				ABBF162A126F398892768D0B /* ReminderText.swift */,
 				E7CDE9699C25107193CA6654 /* VetSummary.swift */,
+				3C5F3F34CD48620898F0B042 /* VisionBreedIdentifier.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -835,6 +841,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7DCA424B7370B03DF6D89DB7 /* BreedDecisionTests.swift in Sources */,
 				4B0B0B33C5C4610035C835E7 /* CareMedicalTests.swift in Sources */,
 				9CA0787903F6A8CB1A7DB833 /* CareSnackTests.swift in Sources */,
 				A7AE0FFB69DB286AE56F22E2 /* DataExportTests.swift in Sources */,
@@ -976,6 +983,7 @@
 				62FFEF2D7A52439D73AEBD3A /* VaccinePlanScreen.swift in Sources */,
 				0DDDDD4C40D953BBD6865603 /* VetSummary.swift in Sources */,
 				ADD0B6BDC2757DF0CB7DAD13 /* VetSummaryScreen.swift in Sources */,
+				233A2EEF74AD9D77929D6C4B /* VisionBreedIdentifier.swift in Sources */,
 				0CBE42680303E083C8A3DF03 /* WeightScreen.swift in Sources */,
 				12DBAE10E8A275B386EA55CA /* WelcomeHomeScreen.swift in Sources */,
 				009A94E28FD444F3E4E101F0 /* WelcomeScreen.swift in Sources */,
