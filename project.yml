@@ -1,0 +1,113 @@
+name: Miago
+options:
+  deploymentTarget:
+    iOS: "26.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+  groupSortPosition: top
+  generateEmptyDirectories: true
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+packages:
+  MiagoKit:
+    path: Packages/MiagoKit
+targets:
+  Miago:
+    type: application
+    platform: iOS
+    sources:
+      - path: Miago
+    dependencies:
+      - package: MiagoKit
+    info:
+      path: Miago/Info.plist
+      properties:
+        CFBundleDisplayName: Miago
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, zh-Hans]
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: public.app-category.lifestyle
+        NSCameraUsageDescription: Miago uses the camera to take a photo of your pet. Photos are analysed on this iPhone and are not uploaded.
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UIBackgroundModes: [remote-notification]
+        UILaunchScreen:
+          UIColorName: Canvas
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        MiagoICloudContainer: $(MIAGO_ICLOUD_CONTAINER)
+    entitlements:
+      path: Miago/Miago.entitlements
+      properties:
+        aps-environment: development
+        com.apple.developer.icloud-container-identifiers: [$(MIAGO_ICLOUD_CONTAINER)]
+        com.apple.developer.icloud-services: [CloudKit]
+        com.apple.developer.usernotifications.time-sensitive: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(MIAGO_BUNDLE_ID)
+        PRODUCT_NAME: Miago
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: Accent
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_PREVIEWS: YES
+  MiagoTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: MiagoTests
+    dependencies:
+      - target: Miago
+      - package: MiagoKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(MIAGO_BUNDLE_ID).tests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        BUNDLE_LOADER: $(TEST_HOST)
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Miago.app/Miago
+  MiagoUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: MiagoUITests
+    dependencies:
+      - target: Miago
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(MIAGO_BUNDLE_ID).uitests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        TEST_TARGET_NAME: Miago
+schemes:
+  Miago:
+    build:
+      targets:
+        Miago: all
+        MiagoTests: [test]
+        MiagoUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - MiagoTests
+        - MiagoUITests
+        - package: MiagoKit/MiagoKitTests
+    archive:
+      config: Release

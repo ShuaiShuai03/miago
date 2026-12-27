@@ -109,3 +109,7 @@ fastlane/README.md
 tmp/
 temp/
 scratch/
+
+# Breed model training data and intermediates
+Tools/BreedModel/.data/
+*.mlproj/

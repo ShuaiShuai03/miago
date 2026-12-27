@@ -1,0 +1,59 @@
+import SwiftData
+import SwiftUI
+
+struct LaunchOptions: Sendable {
+    var inMemory = false
+    var seed: String?
+    var fixedNow: Date?
+
+    static func fromProcess() -> LaunchOptions {
+        let arguments = ProcessInfo.processInfo.arguments
+        var options = LaunchOptions()
+        options.inMemory = arguments.contains("-MiagoInMemory")
+        if let index = arguments.firstIndex(of: "-MiagoSeed"), arguments.indices.contains(index + 1) {
+            options.seed = arguments[index + 1]
+        }
+        return options
+    }
+}
+
+@main
+struct MiagoApp: App {
+    @State private var settings: AppSettings
+    @State private var syncState: SyncState
+    private let container: ModelContainer
+    private let options: LaunchOptions
+
+    init() {
+        let options = LaunchOptions.fromProcess()
+        let defaults: UserDefaults
+        if options.inMemory {
+            let suite = "miago.uitest"
+            UserDefaults().removePersistentDomain(forName: suite)
+            defaults = UserDefaults(suiteName: suite) ?? .standard
+        } else {
+            defaults = .standard
+        }
+        let settings = AppSettings(defaults: defaults)
+        let result = Persistence.makeContainer(inMemory: options.inMemory, cloudSync: settings.iCloudSyncEnabled)
+        self.options = options
+        self.container = result.container
+        _settings = State(initialValue: settings)
+        _syncState = State(initialValue: result.syncState)
+    }
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environment(settings)
+                .environment(\.syncState, syncState)
+                .preferredColorScheme(settings.appearance.colorScheme)
+                .tint(.mAccent)
+        }
+        .modelContainer(container)
+    }
+}
+
+extension EnvironmentValues {
+    @Entry var syncState: SyncState = .off
+}

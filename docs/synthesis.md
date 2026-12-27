@@ -110,6 +110,6 @@ From [research-reference-data.md](research-reference-data.md), sections 11 and 1
 - Linked only: every validated pain, cognition and quality-of-life instrument, and the WSAVA body condition charts.
 - Charts, tables, wording and illustrations from the guidelines are not copied. This follows the general principle that facts and formulas are not protected by copyright while their expression is; it is not legal advice.
 
-## Photo credits for the prototype
+## Photo credits
 
-The Figma prototype uses public-domain and CC0 photographs from Wikimedia Commons as stand-ins for owners' photos: "Tabby cat with blue eyes-3336579.jpg", "Tabby cat-3337027.jpg", "A curious kitten (Pixabay).jpg", "Fawn and white Welsh Corgi puppy standing on rear legs and sticking out the tongue.jpg" and "Corgi-Siberian Husky Profile.jpg" (all CC0), and "Lily the Golden Retriever in the grass.jpg" (public domain). None of them is in this repository.
+The Figma prototype uses public-domain and CC0 photographs from Wikimedia Commons as stand-ins for owners' photos: "Tabby cat with blue eyes-3336579.jpg", "Tabby cat-3337027.jpg", "A curious kitten (Pixabay).jpg", "Fawn and white Welsh Corgi puppy standing on rear legs and sticking out the tongue.jpg" and "Corgi-Siberian Husky Profile.jpg" (all CC0), and "Lily the Golden Retriever in the grass.jpg" (public domain). Downsized copies of these six are bundled in the app's asset catalogue: the corgi is the welcome-screen image, and all six are used by the sample data that UI tests and the Simulator run load.

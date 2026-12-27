@@ -1,0 +1,5 @@
+MIAGO_BUNDLE_ID = io.github.shuaishuai03.miago
+MIAGO_ICLOUD_CONTAINER = iCloud.$(MIAGO_BUNDLE_ID)
+DEVELOPMENT_TEAM =
+
+#include? "Signing.local.xcconfig"
