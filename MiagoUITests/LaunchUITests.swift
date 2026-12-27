@@ -1,10 +1,21 @@
 import XCTest
 
 final class LaunchUITests: XCTestCase {
-    func testAppLaunches() {
+    @MainActor
+    func testAppLaunchesWithSampleData() {
         let app = XCUIApplication()
-        app.launchArguments = ["-MiagoInMemory"]
+        app.launchArguments = ["-MiagoInMemory", "-MiagoSeed", "sample"]
         app.launch()
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 20))
+        _ = app.buttons["Health"].waitForExistence(timeout: 10)
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = "launch"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+        let tree = XCTAttachment(string: app.debugDescription)
+        tree.name = "tree"
+        tree.lifetime = .keepAlways
+        add(tree)
+        XCTAssertTrue(app.buttons["Health"].exists)
     }
 }
