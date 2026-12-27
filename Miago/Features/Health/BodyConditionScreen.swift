@@ -62,7 +62,7 @@ private struct BodyConditionContent: View {
             )
             OptionGroup(
                 title: Text("Waist, from above"),
-                hint: Text("Look down at \(pet.name) while \(pet.sex.subject) \(pet.sex.standsVerb)."),
+                hint: Text(verbatim: BodyConditionText.waistHint(petName: pet.name, sex: pet.sex)),
                 options: WaistView.allCases,
                 selection: $waist,
                 label: { BodyConditionText.option($0) },

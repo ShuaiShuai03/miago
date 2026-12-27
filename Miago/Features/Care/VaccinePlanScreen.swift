@@ -240,7 +240,7 @@ private struct VaccineStepRow: View {
         var parts = [CareVaccineText.title(step, species: species)]
         if let badge { parts.append(badge.text) } else { parts.append(String(localized: "Coming up")) }
         parts.append(CareVaccineText.detail(step, now: now))
-        return parts.joined(separator: ", ")
+        return Fmt.phrases(parts)
     }
 
     @ViewBuilder private var marker: some View {

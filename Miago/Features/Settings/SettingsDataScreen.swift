@@ -233,7 +233,7 @@ struct SettingsDataScreen: View {
         if summary.totalAlreadyPresent > 0 {
             lines.append(String(localized: "Already in Miago and left unchanged: \(summary.totalAlreadyPresent)."))
         }
-        return lines.joined(separator: done ? " " : "\n")
+        return done ? Fmt.sentences(lines) : lines.joined(separator: "\n")
     }
 
     private func startExport() {

@@ -52,7 +52,7 @@ enum VetSummary {
         case .unknown: break
         }
         if pet.isNeutered { sexParts.append(String(localized: "neutered")) }
-        if !sexParts.isEmpty { parts.append(sexParts.joined(separator: ", ")) }
+        if !sexParts.isEmpty { parts.append(Fmt.phrases(sexParts)) }
         if pet.knownBreed != nil { parts.append(pet.breedLabel) }
         if let age = pet.ageText(now: now) { parts.append(age) }
         if let weight = pet.latestWeight { parts.append(Fmt.weight(weight.kilograms, unit: settings.weightUnit)) }
@@ -121,23 +121,23 @@ enum VetSummary {
         if symptoms.isEmpty {
             sentences.append(String(localized: "No symptoms noted."))
         } else {
-            let listed = symptoms.sorted { $0.date > $1.date }.map(\.text).joined(separator: "; ")
+            let listed = Fmt.alternatives(symptoms.sorted { $0.date > $1.date }.map(\.text))
             sentences.append(String(localized: "Symptoms noted: \(listed)."))
         }
-        return sentences.joined(separator: " ")
+        return Fmt.sentences(sentences)
     }
 
     private static func treatments(pet: Pet) -> String {
         let current = pet.activeTreatments.filter(\.isDosed).sorted { $0.createdAt < $1.createdAt }
         guard !current.isEmpty else { return String(localized: "No current medicines recorded.") }
-        return current.map { treatment -> String in
+        return Fmt.sentences(current.map { treatment -> String in
             let name = treatment.name.isEmpty ? treatment.kind.label : treatment.name
             let frequency = treatment.frequency.label.lowercasedFirst
             if let last = treatment.lastGivenDate {
                 return String(localized: "\(name), \(frequency), last given \(Fmt.fullDay(last)).")
             }
             return String(localized: "\(name), \(frequency), no dose logged yet.")
-        }.joined(separator: " ")
+        })
     }
 
     private static func vaccines(pet: Pet) -> String {
@@ -148,18 +148,18 @@ enum VetSummary {
             return first.name.localizedStandardCompare(second.name) == .orderedAscending
         }
         guard !records.isEmpty else { return String(localized: "No vaccines recorded.") }
-        return records.map { treatment -> String in
+        return Fmt.sentences(records.map { treatment -> String in
             let name = treatment.name.isEmpty ? treatment.kind.label : treatment.name
             let date = treatment.lastGivenDate ?? treatment.startDate
             return String(localized: "\(name), \(Fmt.fullDay(date)).")
-        }.joined(separator: " ")
+        })
     }
 
     private static func food(pet: Pet, now: Date, calendar: Calendar) -> String {
         var sentences: [String] = []
         let note = pet.foodNote.trimmingCharacters(in: .whitespacesAndNewlines)
         if !note.isEmpty {
-            sentences.append(note.hasSuffix(".") ? note : note + ".")
+            sentences.append(note.hasSuffix(".") || note.hasSuffix("。") ? note : Fmt.sentence(note))
         }
         let totals = (pet.snackLogs ?? []).map { SnackDayTotal(day: $0.date, kcal: $0.kcal) }
         let window = Nutrition.snackWindow(entries: totals, allowanceKcal: pet.treatAllowance(now: now, calendar: calendar)?.kcal ?? 0, lastDays: treatAverageDays, now: now, calendar: calendar)
@@ -172,7 +172,7 @@ enum VetSummary {
         if sentences.count == 1, note.isEmpty {
             sentences.insert(String(localized: "No food note."), at: 0)
         }
-        return sentences.joined(separator: " ")
+        return Fmt.sentences(sentences)
     }
 
     static func text(_ content: VetSummaryContent) -> String {

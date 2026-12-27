@@ -26,6 +26,14 @@ enum BodyConditionText {
         }
     }
 
+    static func waistHint(petName: String, sex: Sex) -> String {
+        switch sex {
+        case .female: String(localized: "Look down at \(petName) while she stands.")
+        case .male: String(localized: "Look down at \(petName) while he stands.")
+        case .unknown: String(localized: "Look down at \(petName) while they stand.")
+        }
+    }
+
     static func scoreOfNine(_ score: Int) -> String {
         String(localized: "\(score) of \(BodyCondition.highestScore)")
     }
@@ -52,7 +60,7 @@ enum BodyConditionText {
     }
 
     static func resultSentence(_ assessment: BodyConditionAssessment) -> String {
-        "\(category(assessment)). \(idealSentence(assessment))"
+        Fmt.sentences(Fmt.sentence(category(assessment)), idealSentence(assessment))
     }
 
     static func caveat(_ caveat: BodyConditionCaveat, petName: String) -> String {
@@ -172,7 +180,7 @@ enum WeightTrendText {
             let message = entryCount == 0
                 ? String(localized: "Log a weight to start the trend.")
                 : String(localized: "One weight in this range so far. A second weigh-in shows the direction.")
-            return WeightTrendCopy(title: String(localized: "Not enough weights yet"), message: "\(message) \(body)", source: nutrition, tone: .neutral, symbol: "info.circle.fill")
+            return WeightTrendCopy(title: String(localized: "Not enough weights yet"), message: Fmt.sentences(message, body), source: nutrition, tone: .neutral, symbol: "info.circle.fill")
         }
         let amount = delta(trend, unit: unit)
         let days = Count.days(trend.days)
@@ -180,24 +188,24 @@ enum WeightTrendText {
         switch lossCheck {
         case .fasterThanGuideline(let rate, let low, let high):
             let message = String(localized: "Down \(amount) in \(days), about \(Fmt.number(rate))% a week. That is faster than the \(Fmt.number(low)) to \(Fmt.number(high))% a week used for planned weight loss, so talk to your vet.")
-            return WeightTrendCopy(title: String(localized: "Losing weight quickly"), message: "\(message) \(body)", source: source(.aaha2014WeightManagement), tone: .caution, symbol: "exclamationmark.triangle.fill")
+            return WeightTrendCopy(title: String(localized: "Losing weight quickly"), message: Fmt.sentences(message, body), source: source(.aaha2014WeightManagement), tone: .caution, symbol: "exclamationmark.triangle.fill")
         case .withinGuideline(let rate, let low, let high), .slowerThanGuideline(let rate, let low, let high):
             let message = String(localized: "Down \(amount) in \(days), about \(Fmt.number(rate))% a week. Planned weight loss is usually \(Fmt.number(low)) to \(Fmt.number(high))% a week.")
-            return WeightTrendCopy(title: String(localized: "Losing gradually"), message: "\(message) \(body)", source: source(.aaha2014WeightManagement), tone: concern ? .caution : .ok, symbol: concern ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
+            return WeightTrendCopy(title: String(localized: "Losing gradually"), message: Fmt.sentences(message, body), source: source(.aaha2014WeightManagement), tone: concern ? .caution : .ok, symbol: concern ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
         case .notLosing, .noGuidelineAvailable, .spanTooShort, .notEnoughData:
             switch direction(trend, unit: unit) {
             case .gaining:
                 let message = String(localized: "Up \(amount) in \(days).")
-                return WeightTrendCopy(title: String(localized: "Gaining steadily"), message: "\(message) \(body)", source: nutrition, tone: concern ? .caution : .ok, symbol: concern ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
+                return WeightTrendCopy(title: String(localized: "Gaining steadily"), message: Fmt.sentences(message, body), source: nutrition, tone: concern ? .caution : .ok, symbol: concern ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
             case .steady:
                 let message = String(localized: "No change to speak of in \(days).")
-                return WeightTrendCopy(title: String(localized: "Holding steady"), message: "\(message) \(body)", source: nutrition, tone: concern ? .caution : .ok, symbol: concern ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
+                return WeightTrendCopy(title: String(localized: "Holding steady"), message: Fmt.sentences(message, body), source: nutrition, tone: concern ? .caution : .ok, symbol: concern ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
             case .losing:
                 var message = String(localized: "Down \(amount) in \(days).")
                 if case .spanTooShort(_, let minimumDays) = lossCheck {
-                    message += " " + String(localized: "A weekly rate needs weights at least \(minimumDays) days apart.")
+                    message = Fmt.sentences(message, String(localized: "A weekly rate needs weights at least \(minimumDays) days apart."))
                 }
-                return WeightTrendCopy(title: String(localized: "Losing weight"), message: "\(message) \(body)", source: nutrition, tone: concern ? .caution : .neutral, symbol: concern ? "exclamationmark.triangle.fill" : "info.circle.fill")
+                return WeightTrendCopy(title: String(localized: "Losing weight"), message: Fmt.sentences(message, body), source: nutrition, tone: concern ? .caution : .neutral, symbol: concern ? "exclamationmark.triangle.fill" : "info.circle.fill")
             }
         }
     }

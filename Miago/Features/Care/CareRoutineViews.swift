@@ -27,14 +27,14 @@ enum CareRoutineText {
     static func rowSubtitle(_ routine: RoutineReminder, pet: Pet, now: Date) -> String {
         let schedule = CareText.routineSchedule(routine)
         guard routine.isEnabled else { return String(localized: "\(schedule). Turned off.") }
-        var text = "\(schedule)."
+        var sentences = [Fmt.sentence(schedule)]
         if let snoozed = routine.snoozedUntil, snoozed > now {
-            text += " " + String(localized: "Snoozed until \(CareFmt.dayAndTimeInSentence(snoozed, now: now)).")
+            sentences.append(String(localized: "Snoozed until \(CareFmt.dayAndTimeInSentence(snoozed, now: now))."))
         }
         if let why = why(routine, pet: pet, now: now) {
-            text += " " + why
+            sentences.append(why)
         }
-        return text
+        return Fmt.sentences(sentences)
     }
 
     static func explanation(_ routine: RoutineReminder, pet: Pet, now: Date) -> String {
@@ -49,7 +49,7 @@ enum CareRoutineText {
         sentences.append(routine.wasSuggested
             ? String(localized: "Miago suggested \(phrase); change it to suit \(pet.name).")
             : String(localized: "You set it for \(phrase)."))
-        return sentences.joined(separator: " ")
+        return Fmt.sentences(sentences)
     }
 
     static func quietHoursValue(_ settings: AppSettings) -> String {
@@ -163,7 +163,7 @@ private struct CareRoutineRow: View {
     }
 
     private var subtitle: String {
-        isPaused ? "\(CareText.routineSchedule(routine))." : CareRoutineText.rowSubtitle(routine, pet: pet, now: now)
+        isPaused ? Fmt.sentence(CareText.routineSchedule(routine)) : CareRoutineText.rowSubtitle(routine, pet: pet, now: now)
     }
 
     private var enabledBinding: Binding<Bool> {

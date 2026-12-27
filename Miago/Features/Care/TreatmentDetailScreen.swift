@@ -47,7 +47,7 @@ struct TreatmentStatus: Hashable {
             return TreatmentStatus(title: String(localized: "Part of the care record"), message: lastMessage, tone: .memorial, icon: "heart.fill")
         }
         guard course.schedule.isActive else {
-            return TreatmentStatus(title: String(localized: "Stopped"), message: String(localized: "Reminders are off and the history is kept.") + " " + lastMessage, tone: .neutral, icon: "pause.circle.fill")
+            return TreatmentStatus(title: String(localized: "Stopped"), message: Fmt.sentences(String(localized: "Reminders are off and the history is kept."), lastMessage), tone: .neutral, icon: "pause.circle.fill")
         }
         guard let next = TreatmentScheduling.nextDue(schedule: course.schedule, logs: course.logs, now: now, calendar: calendar) else {
             let title: String
@@ -265,7 +265,7 @@ private struct TreatmentDetailContent: View {
 
     private var prescriberValue: Text {
         let parts = [treatment.prescriber, treatment.clinic].filter { !$0.isEmpty }
-        return parts.isEmpty ? Text("Not noted") : Text(verbatim: parts.joined(separator: ", "))
+        return parts.isEmpty ? Text("Not noted") : Text(verbatim: Fmt.phrases(parts))
     }
 
     private var startTitle: Text {
@@ -277,7 +277,7 @@ private struct TreatmentDetailContent: View {
     }
 
     private var startValue: String {
-        treatment.kind == .vetVisit ? "\(Fmt.fullDay(treatment.startDate)), \(CareFmt.time(treatment.startDate))" : Fmt.fullDay(treatment.startDate)
+        treatment.kind == .vetVisit ? Fmt.dayAndTime(day: Fmt.fullDay(treatment.startDate), time: CareFmt.time(treatment.startDate)) : Fmt.fullDay(treatment.startDate)
     }
 
     @ViewBuilder

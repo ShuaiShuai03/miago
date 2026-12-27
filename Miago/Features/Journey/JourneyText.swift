@@ -11,8 +11,8 @@ struct PetPronouns: Equatable, Sendable {
         switch sex {
         case .female:
             subject = String(localized: "she")
-            object = String(localized: "her", comment: "Object pronoun for a female pet")
-            possessive = String(localized: "her", comment: "Possessive pronoun for a female pet")
+            object = String(localized: "pronoun.object.female", defaultValue: "her", comment: "Object pronoun for a female pet, as in Miago reminds her")
+            possessive = String(localized: "her", comment: "Possessive pronoun for a female pet, as in her story")
             reflexive = String(localized: "herself")
         case .male:
             subject = String(localized: "he")
@@ -68,11 +68,14 @@ enum JourneyText {
         let months = parts.month ?? 0
         let days = calendar.dateComponents([.day], from: first, to: last).day ?? 0
         if years == 1 { return String(localized: "one year together") }
-        if years > 1 { return String(localized: "\(spelled(years, locale: locale)) years together") }
+        if years == 2 { return String(localized: "two years together") }
+        if years > 2 { return String(localized: "\(spelled(years, locale: locale)) years together") }
         if months == 1 { return String(localized: "one month together") }
-        if months > 1 { return String(localized: "\(spelled(months, locale: locale)) months together") }
+        if months == 2 { return String(localized: "two months together") }
+        if months > 2 { return String(localized: "\(spelled(months, locale: locale)) months together") }
         if days <= 0 { return String(localized: "the first day together") }
         if days == 1 { return String(localized: "one day together") }
+        if days == 2 { return String(localized: "two days together") }
         return String(localized: "\(spelled(days, locale: locale)) days together")
     }
 
@@ -167,9 +170,9 @@ enum DiaryText {
         guard summary.loggedDays > 0 else {
             return String(localized: "No days are logged in the last \(summary.windowDays) days.")
         }
-        var text = String(localized: "In the last \(summary.windowDays) days: \(counts(summary)).")
+        let text = String(localized: "In the last \(summary.windowDays) days: \(counts(summary)).")
         if let hard = hardDaysLine(summary) {
-            text += " " + hard
+            return Fmt.sentences(text, hard)
         }
         return text
     }
@@ -204,9 +207,9 @@ enum DiaryText {
         var lines = [String(localized: "\(petName)’s day diary"), sentence(summary), ""]
         for day in days {
             guard let entry = day.entry else { continue }
-            var line = "\(Fmt.fullDay(day.date)): \(entry.rating.label)"
+            var line = String(localized: "\(Fmt.fullDay(day.date)): \(entry.rating.label)", comment: "A date and how that day went, as in 12 Dec 2026: Good")
             let tags = (entry.goodTags + entry.hardTags).map { dayTag($0, pronouns: pronouns) }
-            if !tags.isEmpty { line += " (\(Fmt.list(tags)))" }
+            if !tags.isEmpty { line = String(localized: "\(line) (\(Fmt.list(tags)))", comment: "A line of text followed by a detail in brackets") }
             if !entry.note.isEmpty { line += " \(entry.note)" }
             lines.append(line)
         }

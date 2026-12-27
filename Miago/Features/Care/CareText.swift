@@ -19,7 +19,7 @@ enum CareText {
     }
 
     static func lateDetail(days: Int) -> String {
-        days == 1 ? String(localized: "Logged 1 day late") : String(localized: "Logged \(days) days late")
+        String(localized: "Logged \(days) days late")
     }
 
     static func overdueBadge(days: Int) -> String {
@@ -117,7 +117,7 @@ enum CareText {
         if routine.durationMinutes > 0 {
             parts.append(String(localized: "\(routine.durationMinutes) min"))
         }
-        return parts.joined(separator: ", ")
+        return Fmt.phrases(parts)
     }
 
     static func capitalizedSentence(_ text: String) -> String {
@@ -234,9 +234,9 @@ enum CareVaccineText {
 
     static func detail(_ step: VaccineStep, now: Date, calendar: Calendar = .current) -> String {
         let basisText = basis(step.basis)
-        guard let timing = timing(step, now: now, calendar: calendar) else { return basisText + "." }
+        guard let timing = timing(step, now: now, calendar: calendar) else { return Fmt.sentence(basisText) }
         if step.state == .done { return timing }
-        return "\(timing) · \(basisText)."
+        return Fmt.sentence("\(timing) · \(basisText)")
     }
 
     static func caveat(_ caveat: VaccineCaveat) -> String? {
@@ -328,7 +328,7 @@ enum CareParasiteText {
         if let start = fact.startsAtWeeks { parts.append(String(localized: "from \(start) weeks of age")) }
         if let endPoint = fact.endsAt { parts.append(end(endPoint)) }
         if let conditionText = condition(fact.condition) { parts.append(conditionText) }
-        return String(localized: "\(target(fact.target)): \(parts.joined(separator: ", ")). (\(source(fact.source)))")
+        return String(localized: "\(target(fact.target)): \(Fmt.phrases(parts)). (\(source(fact.source)))")
     }
 
     static func intro(_ result: ParasiteGuidanceResult, region: Region) -> String {

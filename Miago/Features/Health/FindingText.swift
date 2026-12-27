@@ -154,8 +154,7 @@ enum FindingText {
         }
         let line = WeightTrendText.source(first)
         let others = finding.references.count - 1
-        if others == 1 { return String(localized: "\(line), and 1 more source") }
-        if others > 1 { return String(localized: "\(line), and \(others) more sources") }
+        if others > 0 { return String(localized: "\(line), and \(others) more sources") }
         return line
     }
 
@@ -166,7 +165,7 @@ enum FindingText {
         if weights > 0 { parts.append(Count.weights(weights)) }
         if others > 0 { parts.append(Count.logEntries(others)) }
         if parts.count == 1 { return String(localized: "From \(context.sex.possessive) profile only") }
-        return String(localized: "From \(Fmt.list(parts))")
+        return String(localized: "data.from", defaultValue: "From \(Fmt.list(parts))", comment: "Where a health result's data came from, as in From her profile and 3 weights")
     }
 
     static func headline(_ report: AssessmentReport, context: FindingContext) -> String {
@@ -290,11 +289,11 @@ enum FindingText {
 
     private static func doseSummary(_ numbers: DoseNumbers, window: String, advice: String) -> String {
         let tally = String(localized: "In the last \(window): \(numbers.given) given, \(numbers.missed) missed, \(numbers.skipped) skipped.")
-        guard numbers.overdue > 0 else { return "\(tally) \(advice)" }
+        guard numbers.overdue > 0 else { return Fmt.sentences(tally, advice) }
         let overdue = numbers.overdue == 1
             ? String(localized: "A scheduled dose is past due and hasn’t been logged.")
             : String(localized: "\(numbers.overdue) scheduled doses are past due and haven’t been logged.")
-        return "\(overdue) " + String(localized: "Log it if it was given, or ask your vet what to do next.")
+        return Fmt.sentences(overdue, String(localized: "Log it if it was given, or ask your vet what to do next."))
     }
 
     private static func medicines(_ finding: Finding, _ context: FindingContext) -> FindingCopy {
@@ -306,13 +305,9 @@ enum FindingText {
             if numbers.overdue > 0 {
                 title = numbers.overdue == 1 ? String(localized: "A dose is overdue") : String(localized: "\(numbers.overdue) doses are overdue")
             } else if numbers.missed > 0 {
-                title = numbers.missed == 1
-                    ? String(localized: "1 dose missed in the last \(window)")
-                    : String(localized: "\(numbers.missed) doses missed in the last \(window)")
+                title = String(localized: "\(numbers.missed) doses missed in the last \(window)")
             } else {
-                title = numbers.skipped == 1
-                    ? String(localized: "1 dose skipped in the last \(window)")
-                    : String(localized: "\(numbers.skipped) doses skipped in the last \(window)")
+                title = String(localized: "\(numbers.skipped) doses skipped in the last \(window)")
             }
             return FindingCopy(title: title, summary: doseSummary(numbers, window: window, advice: String(localized: "Ask your vet before changing how doses are given.")))
         case .onTrack:
@@ -320,7 +315,7 @@ enum FindingText {
                 ? String(localized: "The 1 dose due in the last \(window) was logged as given.")
                 : String(localized: "All \(numbers.given) doses due in the last \(window) were logged as given.")
             if numbers.late > 0 {
-                summary += " " + (numbers.late == 1 ? String(localized: "1 was late.") : String(localized: "\(numbers.late) were late."))
+                summary = Fmt.sentences(summary, String(localized: "\(numbers.late) were late."))
             }
             return FindingCopy(title: String(localized: "Medicines given on schedule"), summary: summary)
         case .notEnoughData:
@@ -955,11 +950,9 @@ enum FindingText {
                 formula: String(localized: "\(givenOnTime) on time · \(givenLate) late · \(skipped) skipped · \(missed) missed · \(overdueNow) overdue now")
             )
         case .dosesScheduled(let courses, let scheduled, let notYetDue, let skippedOnVetAdvice, let windowDays):
-            var text = courses == 1
-                ? String(localized: "1 schedule puts \(Count.doses(scheduled)) in the last \(Count.days(windowDays)).")
-                : String(localized: "\(courses) schedules put \(Count.doses(scheduled)) in the last \(Count.days(windowDays)).")
-            if notYetDue > 0 { text += " " + String(localized: "\(notYetDue) not due yet.") }
-            if skippedOnVetAdvice > 0 { text += " " + String(localized: "\(skippedOnVetAdvice) skipped on your vet’s advice, which doesn’t count against the record.") }
+            var text = String(localized: "\(courses) schedules put \(Count.doses(scheduled)) in the last \(Count.days(windowDays)).")
+            if notYetDue > 0 { text = Fmt.sentences(text, String(localized: "\(notYetDue) not due yet.")) }
+            if skippedOnVetAdvice > 0 { text = Fmt.sentences(text, String(localized: "\(skippedOnVetAdvice) skipped on your vet’s advice, which doesn’t count against the record.")) }
             return FindingMethodLine(text: text)
         case .latestSymptomCheck(let urgency, let daysAgo, let signs):
             return FindingMethodLine(text: String(localized: "The most recent symptom check, \(ReminderText.daysAgo(daysAgo)), had \(Count.signs(signs)) ticked and came out as “\(urgency.label)”."))

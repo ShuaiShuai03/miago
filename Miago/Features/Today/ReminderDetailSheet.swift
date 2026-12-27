@@ -158,7 +158,7 @@ private struct ReminderDetailContent: View {
         }
         let reason = TodayText.sentenceCased(ReminderText.explanation(due.reason, pet: pet))
         guard let origin = ReminderText.originText(routine.suggestionReason, pet: pet) else { return reason }
-        return reason + " " + origin
+        return Fmt.sentences(reason, origin)
     }
 
     private var modeBinding: Binding<ReminderRepeatMode?> {

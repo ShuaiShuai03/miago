@@ -23,7 +23,9 @@ nonisolated enum Fmt {
     }
 
     static func unitSymbol(_ unit: WeightUnit) -> String {
-        unit == .kilograms ? UnitMass.kilograms.symbol : UnitMass.pounds.symbol
+        let formatter = MeasurementFormatter()
+        formatter.unitStyle = .short
+        return formatter.string(from: unit == .kilograms ? UnitMass.kilograms : UnitMass.pounds)
     }
 
     static func kcal(_ value: Double) -> String {
@@ -45,7 +47,7 @@ nonisolated enum Fmt {
         formatter.maximumUnitCount = 1
         formatter.calendar = calendar
         if let years = components.year, years >= 1 {
-            formatter.allowedUnits = [.year]
+            return String(localized: "age.years", defaultValue: "\(years) years", comment: "A pet's age in whole years, as in 3 years")
         } else if let months = components.month, months >= 1 {
             formatter.allowedUnits = [.month]
         } else if let weeks = components.weekOfYear, weeks >= 1 {
@@ -84,7 +86,11 @@ nonisolated enum Fmt {
     }
 
     static func dayAndTime(_ date: Date, now: Date = .now) -> String {
-        "\(relativeDay(date, now: now)), \(time(date))"
+        dayAndTime(day: relativeDay(date, now: now), time: time(date))
+    }
+
+    static func dayAndTime(day: String, time: String) -> String {
+        String(localized: "day.and.time", defaultValue: "\(day), \(time)", comment: "A day followed by a time of day, as in Today, 08:30")
     }
 
     static func time(minuteOfDay: Int, calendar: Calendar = .current) -> String {
@@ -108,6 +114,35 @@ nonisolated enum Fmt {
 
     static func list(_ items: [String]) -> String {
         items.formatted(.list(type: .and, width: .narrow))
+    }
+
+    static func sentences(_ parts: [String]) -> String {
+        guard let first = parts.first else { return "" }
+        return parts.dropFirst().reduce(first) { joined, next in
+            String(localized: "\(joined) \(next)", comment: "Two sentences, one after the other")
+        }
+    }
+
+    static func sentences(_ parts: String...) -> String {
+        sentences(parts)
+    }
+
+    static func phrases(_ parts: [String]) -> String {
+        guard let first = parts.first else { return "" }
+        return parts.dropFirst().reduce(first) { joined, next in
+            String(localized: "\(joined), \(next)", comment: "Two short phrases separated by a comma")
+        }
+    }
+
+    static func alternatives(_ parts: [String]) -> String {
+        guard let first = parts.first else { return "" }
+        return parts.dropFirst().reduce(first) { joined, next in
+            String(localized: "\(joined); \(next)", comment: "Two items separated by a semicolon")
+        }
+    }
+
+    static func sentence(_ text: String) -> String {
+        String(localized: "\(text).", comment: "A phrase closed with a full stop")
     }
 }
 
@@ -140,6 +175,19 @@ extension LifeStage {
         case .juvenile: species.juvenileLabel
         case .youngAdult, .matureAdult: String(localized: "Adult")
         case .senior: String(localized: "Senior")
+        }
+    }
+}
+
+extension LifeStage {
+    func labelWithSpecies(_ species: Species) -> String {
+        switch (self, species) {
+        case (.juvenile, .cat): String(localized: "Kitten cat")
+        case (.juvenile, .dog): String(localized: "Puppy dog")
+        case (.youngAdult, .cat), (.matureAdult, .cat): String(localized: "Adult cat")
+        case (.youngAdult, .dog), (.matureAdult, .dog): String(localized: "Adult dog")
+        case (.senior, .cat): String(localized: "Senior cat")
+        case (.senior, .dog): String(localized: "Senior dog")
         }
     }
 }

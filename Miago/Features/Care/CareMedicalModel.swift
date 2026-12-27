@@ -186,14 +186,14 @@ enum CareMedical {
         }
         if sections.overdueCount == pending {
             if comfortCare {
-                return pending == 1 ? String(localized: "1 comfort medicine is waiting") : String(localized: "\(pending) comfort medicines are waiting")
+                return String(localized: "\(pending) comfort medicines are waiting")
             }
-            return pending == 1 ? String(localized: "1 treatment overdue") : String(localized: "\(pending) treatments overdue")
+            return String(localized: "\(pending) treatments overdue")
         }
         if comfortCare {
-            return pending == 1 ? String(localized: "1 comfort medicine due today") : String(localized: "\(pending) comfort medicines due today")
+            return String(localized: "\(pending) comfort medicines due today")
         }
-        return pending == 1 ? String(localized: "1 treatment due today") : String(localized: "\(pending) treatments due today")
+        return String(localized: "\(pending) treatments due today")
     }
 
     static func bannerMessage(comfortCare: Bool) -> String {
@@ -216,7 +216,7 @@ enum CareDoseStrip {
         case .given:
             CareDoseMark(symbol: "checkmark", tone: .ok, isFilled: true, label: String(localized: "given"))
         case .givenLate(let days):
-            CareDoseMark(symbol: "circle.fill", tone: .caution, isFilled: true, label: days == 1 ? String(localized: "given 1 day late") : String(localized: "given \(days) days late"))
+            CareDoseMark(symbol: "circle.fill", tone: .caution, isFilled: true, label: String(localized: "given \(days) days late"))
         case .missed:
             CareDoseMark(symbol: "xmark", tone: .caution, isFilled: false, label: String(localized: "missed"))
         case .skipped:

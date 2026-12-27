@@ -53,8 +53,8 @@ enum SampleData {
         pet.region = .mainlandChina
         pet.lifestyle = .indoors
         pet.photo = photo("SampleMochi")
-        pet.vetName = "Dr Lin"
-        pet.vetClinic = "City Paws"
+        pet.vetName = String(localized: "Dr Lin")
+        pet.vetClinic = String(localized: "City Paws")
         pet.welcomeFinished = true
         pet.foodNote = String(localized: "Dry adult food twice daily")
         pet.weights = [
@@ -71,8 +71,8 @@ enum SampleData {
         flea.doseUnit = String(localized: "pipette")
         flea.form = String(localized: "Spot-on")
         flea.minutesOfDay = [480]
-        flea.prescriber = "Dr Lin"
-        flea.clinic = "City Paws"
+        flea.prescriber = String(localized: "Dr Lin")
+        flea.clinic = String(localized: "City Paws")
         var fleaDoses: [DoseLog] = []
         for month in 0...10 {
             guard let scheduled = calendar.date(byAdding: .month, value: month, to: fleaStart) else { continue }
@@ -90,12 +90,12 @@ enum SampleData {
 
         let core = Treatment(kind: .vaccine, name: String(localized: "FPV, FHV and FCV"), frequency: .once, startDate: day(-289, 10, 0, from: now))
         core.vaccineType = .coreCombination
-        core.clinic = "City Paws"
+        core.clinic = String(localized: "City Paws")
         core.note = String(localized: "Booster")
         core.doses = [DoseLog(scheduledDate: core.startDate, status: .given, givenAt: core.startDate, loggedAt: core.startDate)]
         let rabies = Treatment(kind: .vaccine, name: String(localized: "Rabies"), frequency: .yearly, startDate: day(-289, 10, 0, from: now))
         rabies.vaccineType = .rabies
-        rabies.clinic = "City Paws"
+        rabies.clinic = String(localized: "City Paws")
         rabies.doses = [DoseLog(scheduledDate: rabies.startDate, status: .given, givenAt: rabies.startDate, loggedAt: rabies.startDate)]
         pet.treatments = [flea, deworm, core, rabies]
 
@@ -161,8 +161,8 @@ enum SampleData {
         pet.photo = photo("SampleCorgi")
         pet.breedIDs = ["Q38783"]
         pet.breedSource = .owner
-        pet.vetName = "Dr Lin"
-        pet.vetClinic = "City Paws"
+        pet.vetName = String(localized: "Dr Lin")
+        pet.vetClinic = String(localized: "City Paws")
         pet.welcomeDone = ["quietSpace", "vetCheck", "keepFood", "startVaccines", "firstDeworming", "register", "firstWeighIn"]
         pet.weights = [
             WeightEntry(date: day(-30, 10, 0, from: now), kilograms: 6.1),
@@ -210,8 +210,8 @@ enum SampleData {
         pet.photo = photo("SampleSunny")
         pet.breedIDs = ["Q38686"]
         pet.breedSource = .owner
-        pet.vetName = "Dr Lin"
-        pet.vetClinic = "City Paws"
+        pet.vetName = String(localized: "Dr Lin")
+        pet.vetClinic = String(localized: "City Paws")
         pet.welcomeFinished = true
         pet.lovedThings = [String(localized: "The river path"), String(localized: "Warm chicken"), String(localized: "Ear rubs")]
         pet.weights = [
@@ -221,7 +221,7 @@ enum SampleData {
         let pain = Treatment(kind: .medicine, name: String(localized: "Pain relief"), frequency: Frequency(unit: .day, interval: 1, timesPerDay: 2), startDate: day(-20, 8, 0, from: now))
         pain.minutesOfDay = [480, 1200]
         pain.doseUnit = String(localized: "tablet")
-        pain.prescriber = "Dr Lin"
+        pain.prescriber = String(localized: "Dr Lin")
         pain.isComfortCare = true
         var doses: [DoseLog] = []
         for offset in 1...14 {

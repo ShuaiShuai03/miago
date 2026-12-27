@@ -374,7 +374,7 @@ final class HealthUITests: XCTestCase {
         let counts = app.descendants(matching: .any)["health.check.counts"]
         XCTAssertTrue(counts.label.contains("to watch"), counts.label)
         XCTAssertTrue(counts.label.contains("on track"), counts.label)
-        XCTAssertTrue(app.staticTexts["health.check.summary"].label.contains("weight is above ideal"), app.staticTexts["health.check.summary"].label)
+        XCTAssertTrue(app.staticTexts["health.check.summary"].label.contains("Weight is above ideal"), app.staticTexts["health.check.summary"].label)
         capture("health-after-check")
         seeResults.tap()
         XCTAssertTrue(header.waitForExistence(timeout: 10))

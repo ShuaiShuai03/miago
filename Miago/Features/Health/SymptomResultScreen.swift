@@ -246,7 +246,7 @@ private struct SymptomResultContent: View {
             .accessibilityIdentifier("symptomResult.addVetNumber")
         }
         Button {
-            let query = urgency == .emergency ? "emergency vet" : "vet"
+            let query = urgency == .emergency ? String(localized: "emergency vet", comment: "Search words sent to Maps") : String(localized: "vet", comment: "Search word sent to Maps")
             var components = URLComponents(string: "https://maps.apple.com/")
             components?.queryItems = [URLQueryItem(name: "q", value: query)]
             if let url = components?.url { openURL(url) }

@@ -49,7 +49,7 @@ enum CareFmt {
     }
 
     static func dayAndTimeInSentence(_ date: Date, now: Date, calendar: Calendar = .current) -> String {
-        "\(dayInSentence(date, now: now, calendar: calendar)), \(time(date))"
+        Fmt.dayAndTime(day: dayInSentence(date, now: now, calendar: calendar), time: time(date))
     }
 
     static func kcalNumber(_ value: Double) -> String {

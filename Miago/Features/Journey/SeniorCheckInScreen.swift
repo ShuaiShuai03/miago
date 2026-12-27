@@ -55,7 +55,6 @@ enum SeniorCheckInText {
     static func count(_ value: Int) -> String {
         switch value {
         case 0: String(localized: "Nothing ticked")
-        case 1: String(localized: "1 thing noticed")
         default: String(localized: "\(value) things noticed")
         }
     }

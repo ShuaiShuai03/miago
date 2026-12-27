@@ -71,6 +71,10 @@ targets:
     platform: iOS
     sources:
       - path: MiagoTests
+      - path: Miago/Resources/Localizable.xcstrings
+        buildPhase:
+          copyFiles:
+            destination: resources
     dependencies:
       - target: Miago
       - package: MiagoKit

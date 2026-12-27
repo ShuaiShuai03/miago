@@ -80,7 +80,7 @@ enum SymptomText {
         switch reason {
         case .possibleUrinaryBlockage(let maleCatAtGreaterRisk):
             let base = String(localized: "A cat that strains to pee and passes little or nothing may have a blocked bladder. This can become life-threatening within a day or two.")
-            return maleCatAtGreaterRisk ? base + " " + String(localized: "Male cats are at greater risk.") : base
+            return maleCatAtGreaterRisk ? Fmt.sentences(base, String(localized: "Male cats are at greater risk.")) : base
         case .possibleBloat:
             return String(localized: "A dog that retches without bringing anything up, or has a swollen, tight belly, may have a twisted stomach. This needs a vet immediately.")
         case .breathingDistress:
@@ -158,16 +158,10 @@ enum SymptomText {
     }
 
     static func vetBrief(pet: Pet, record: SymptomCheckRecord, settings: AppSettings, now: Date = .now, calendar: Calendar = .current) -> String {
-        var identity: [String] = [pet.name]
-        let sexWord: String? = switch pet.sex {
-        case .female: String(localized: "female")
-        case .male: String(localized: "male")
-        case .unknown: nil
-        }
-        identity.append([sexWord, pet.species.word].compactMap { $0 }.joined(separator: " "))
+        var identity: [String] = [pet.name, sexAndSpecies(sex: pet.sex, species: pet.species)]
         if let age = pet.ageText(now: now) { identity.append(age) }
         if let weight = pet.latestWeight { identity.append(Fmt.weight(weight.kilograms, unit: settings.weightUnit)) }
-        var sentences = [identity.joined(separator: ", ") + "."]
+        var sentences = [Fmt.sentence(Fmt.phrases(identity))]
 
         let signs = phrase(rawIDs: record.symptomIDs, species: pet.species)
         let noticed = calendar.isDate(record.date, inSameDayAs: now)
@@ -191,6 +185,16 @@ enum SymptomText {
         if let food = (pet.snackLogs ?? []).filter({ $0.date <= now }).max(by: { $0.date < $1.date }) {
             sentences.append(String(localized: "Last recorded food: \(food.name), \(Fmt.dayAndTime(food.date, now: now).lowercasedFirst)."))
         }
-        return sentences.joined(separator: " ")
+        return Fmt.sentences(sentences)
+    }
+
+    static func sexAndSpecies(sex: Sex, species: Species) -> String {
+        switch (sex, species) {
+        case (.female, .cat): String(localized: "female cat")
+        case (.female, .dog): String(localized: "female dog")
+        case (.male, .cat): String(localized: "male cat")
+        case (.male, .dog): String(localized: "male dog")
+        case (.unknown, _): species.word
+        }
     }
 }

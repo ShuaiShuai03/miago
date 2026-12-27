@@ -193,8 +193,8 @@ extension Pet {
     @MainActor
     func contextLine(now: Date = .now, settings: AppSettings) -> String {
         var parts: [String] = []
-        if let stage = lifeStageLabel(now: now) {
-            parts.append(status == .preparing ? species.label : "\(stage) \(species.label.lowercased())")
+        if let stage = lifeStageResult(now: now)?.stage {
+            parts.append(status == .preparing ? species.label : stage.labelWithSpecies(species))
         } else {
             parts.append(species.label)
         }

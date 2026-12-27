@@ -305,7 +305,7 @@ private struct WeightContent: View {
         if let ideal {
             sentences.append(String(localized: "Estimated ideal weight is about \(Fmt.weight(ideal, unit: unit))."))
         }
-        return sentences.joined(separator: " ")
+        return Fmt.sentences(sentences)
     }
 
     private var findingCard: some View {

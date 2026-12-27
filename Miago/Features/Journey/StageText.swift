@@ -52,12 +52,12 @@ enum StageText {
     }
 
     static func years(_ value: Int) -> String {
-        value == 1 ? String(localized: "1 year") : String(localized: "\(value) years")
+        String(localized: "\(value) years")
     }
 
     static func age(months: Int) -> String {
         if months >= 12, months % 12 == 0 { return years(months / 12) }
-        return months == 1 ? String(localized: "1 month") : String(localized: "\(months) months")
+        return String(localized: "\(months) months")
     }
 
     static func ageRange(monthsLow: Int, monthsHigh: Int) -> String {
@@ -197,7 +197,7 @@ enum StageText {
     }
 
     static func currentDescription(species: Species, result: LifeStageResult) -> String {
-        "\(bandSentence(species: species, result: result)) \(mattersSentence(species: species, stage: result.stage))"
+        Fmt.sentences(bandSentence(species: species, result: result), mattersSentence(species: species, stage: result.stage))
     }
 
     static func sourceLine(for species: Species) -> String {
@@ -215,6 +215,6 @@ enum StageText {
         for extra in references.dropFirst() {
             parts.append(String(localized: "breed lifespan from \(extra.detail)"))
         }
-        return parts.joined(separator: "; ")
+        return Fmt.alternatives(parts)
     }
 }

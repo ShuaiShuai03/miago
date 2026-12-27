@@ -81,7 +81,7 @@ enum ReminderText {
         case .overdueDose(let daysOverdue, _, let lastGivenDate):
             let overdue = daysOverdue < 1 ? String(localized: "it was due earlier today and hasn’t been logged.") : String(localized: "it was due \(daysAgo(daysOverdue)) and hasn’t been logged.")
             if let lastGivenDate {
-                return overdue + " " + String(localized: "The last dose was on \(Fmt.day(lastGivenDate)).")
+                return Fmt.sentences(overdue, String(localized: "The last dose was on \(Fmt.day(lastGivenDate))."))
             }
             return overdue
         case .lastLogged(_, let days, let date):

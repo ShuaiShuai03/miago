@@ -5,27 +5,27 @@ import UIKit
 
 enum Count {
     static func days(_ value: Int) -> String {
-        value == 1 ? String(localized: "1 day") : String(localized: "\(value) days")
+        String(localized: "\(value) days")
     }
 
     static func doses(_ value: Int) -> String {
-        value == 1 ? String(localized: "1 dose") : String(localized: "\(value) doses")
+        String(localized: "\(value) doses")
     }
 
     static func weights(_ value: Int) -> String {
-        value == 1 ? String(localized: "1 weight") : String(localized: "\(value) weights")
+        String(localized: "\(value) weights")
     }
 
     static func logEntries(_ value: Int) -> String {
-        value == 1 ? String(localized: "1 log entry") : String(localized: "\(value) log entries")
+        String(localized: "\(value) log entries")
     }
 
     static func entries(_ value: Int) -> String {
-        value == 1 ? String(localized: "1 entry") : String(localized: "\(value) entries")
+        String(localized: "\(value) entries")
     }
 
     static func signs(_ value: Int) -> String {
-        value == 1 ? String(localized: "1 sign") : String(localized: "\(value) signs")
+        String(localized: "\(value) signs")
     }
 
     static func things(_ value: Int) -> String {
@@ -52,20 +52,6 @@ extension Sex {
         }
     }
 
-    var subject: String {
-        switch self {
-        case .female: String(localized: "she")
-        case .male: String(localized: "he")
-        case .unknown: String(localized: "they")
-        }
-    }
-
-    var standsVerb: String {
-        switch self {
-        case .female, .male: String(localized: "stands")
-        case .unknown: String(localized: "stand")
-        }
-    }
 }
 
 extension Species {
@@ -82,7 +68,7 @@ extension IntakeLevel {
         switch self {
         case .less: String(localized: "Less")
         case .normal: String(localized: "Normal")
-        case .more: String(localized: "More")
+        case .more: String(localized: "intake.more", defaultValue: "More", comment: "Appetite or water level that is more than usual")
         }
     }
 }

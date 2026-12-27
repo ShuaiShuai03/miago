@@ -58,10 +58,10 @@ enum RecordsText {
         switch step.state {
         case .overdue:
             let ended = step.dueWindow?.latest.map { String(localized: "The suggested window ended \(Fmt.fullDay($0)).") } ?? String(localized: "The suggested window has passed.")
-            return VaccineBannerCopy(title: String(localized: "Overdue: \(name)"), message: "\(ended) \(reason) \(vetFirst)")
+            return VaccineBannerCopy(title: String(localized: "Overdue: \(name)"), message: Fmt.sentences(ended, reason, vetFirst))
         case .dueNow:
             let window = step.dueWindow?.latest.map { String(localized: "Suggested by \(Fmt.fullDay($0)).") } ?? String(localized: "It is inside its suggested window.")
-            return VaccineBannerCopy(title: String(localized: "Due now: \(name)"), message: "\(window) \(reason) \(vetFirst)")
+            return VaccineBannerCopy(title: String(localized: "Due now: \(name)"), message: Fmt.sentences(window, reason, vetFirst))
         case .upcoming:
             let title: String
             if let latest = step.dueWindow?.latest {
@@ -71,11 +71,11 @@ enum RecordsText {
             } else {
                 title = String(localized: "Next: \(name)")
             }
-            return VaccineBannerCopy(title: title, message: "\(reason) \(vetFirst)")
+            return VaccineBannerCopy(title: title, message: Fmt.sentences(reason, vetFirst))
         case .done:
             return VaccineBannerCopy(title: String(localized: "Done: \(name)"), message: vetFirst)
         case .askVet:
-            return VaccineBannerCopy(title: String(localized: "To ask your vet: \(name)"), message: "\(reason) \(vetFirst)")
+            return VaccineBannerCopy(title: String(localized: "To ask your vet: \(name)"), message: Fmt.sentences(reason, vetFirst))
         }
     }
 

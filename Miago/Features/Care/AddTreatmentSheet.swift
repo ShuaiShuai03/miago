@@ -367,7 +367,7 @@ private struct TreatmentForm: View {
             }
             MiagoField(label: "With") {
                 Picker(selection: $draft.withFood) {
-                    Text("Food").tag(true)
+                    Text(verbatim: String(localized: "treatment.with.food", defaultValue: "Food", comment: "Option for a medicine that is given with food")).tag(true)
                     Text("Not noted").tag(false)
                 } label: {
                     Text("With")
@@ -414,7 +414,7 @@ private struct TreatmentForm: View {
                     .accessibilityIdentifier("treatment.customUnit")
                     CareStepperRow(
                         title: Text("Doses on those days"),
-                        valueText: draft.timesPerDay == 1 ? String(localized: "1 dose") : String(localized: "\(draft.timesPerDay) doses"),
+                        valueText: Count.doses(draft.timesPerDay),
                         value: $draft.timesPerDay,
                         range: 1...TreatmentDraft.maxTimesPerDay
                     )
