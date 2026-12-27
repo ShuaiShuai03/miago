@@ -104,21 +104,27 @@ private struct TodayContent: View {
                 sections(plan: plan)
             }
         } else if PagesEnvironment.isTwoPage(horizontalSizeClass) {
-            ScreenPages(style: .fixedLeading, leading: {
-                GeometryReader { proxy in
-                    TodayHero(
-                        pet: pet,
-                        content: hero,
-                        minHeight: proxy.size.height,
-                        cornerRadius: Radius.r28,
-                        onSwitchPet: switchPet,
-                        onSettings: openSettings
-                    )
+            GeometryReader { outer in
+                if outer.size.width > outer.size.height {
+                    ScreenPages(style: .fixedLeading, leading: {
+                        GeometryReader { proxy in
+                            TodayHero(
+                                pet: pet,
+                                content: hero,
+                                minHeight: proxy.size.height,
+                                cornerRadius: Radius.r28,
+                                onSwitchPet: switchPet,
+                                onSettings: openSettings
+                            )
+                        }
+                        .padding(.vertical, Space.s16)
+                    }, trailing: {
+                        sections(plan: plan)
+                    })
+                } else {
+                    tallPages(plan: plan, hero: hero, container: outer)
                 }
-                .padding(.vertical, Space.s16)
-            }, trailing: {
-                sections(plan: plan)
-            })
+            }
         } else {
             GeometryReader { proxy in
                 ScrollView {
@@ -144,6 +150,37 @@ private struct TodayContent: View {
                 .miagoScreenBackground()
             }
         }
+    }
+
+    private func tallPages(plan: TodayPlan, hero: TodayHeroContent, container proxy: GeometryProxy) -> some View {
+        let margin = LayoutMetrics.screenPadding
+        let columns = PageLayout.columns(width: proxy.size.width, margin: margin, fold: nil)
+        return ScrollView {
+            VStack(spacing: 0) {
+                TodayHero(
+                    pet: pet,
+                    content: hero,
+                    topInset: proxy.safeAreaInsets.top,
+                    minHeight: min(300, proxy.size.height * 0.36) + proxy.safeAreaInsets.top,
+                    onSwitchPet: switchPet,
+                    onSettings: openSettings
+                )
+                .padding(.top, -proxy.safeAreaInsets.top)
+                HStack(alignment: .top, spacing: columns.gutter) {
+                    VStack(alignment: .leading, spacing: LayoutMetrics.sectionSpacing) {
+                        primarySections(plan: plan)
+                    }
+                    .frame(width: columns.leading, alignment: .topLeading)
+                    VStack(alignment: .leading, spacing: LayoutMetrics.sectionSpacing) {
+                        secondarySections()
+                    }
+                    .frame(width: columns.trailing, alignment: .topLeading)
+                }
+                .padding(.horizontal, margin)
+                .padding(.vertical, Space.s24)
+            }
+        }
+        .miagoScreenBackground()
     }
 
     private func heroHeight(container proxy: GeometryProxy) -> CGFloat {
@@ -192,6 +229,12 @@ private struct TodayContent: View {
 
     @ViewBuilder
     private func sections(plan: TodayPlan) -> some View {
+        primarySections(plan: plan)
+        secondarySections()
+    }
+
+    @ViewBuilder
+    private func primarySections(plan: TodayPlan) -> some View {
         switch pet.status {
         case .preparing:
             preparingCard
@@ -199,6 +242,17 @@ private struct TodayContent: View {
             remembranceCard
         case .comfortCare:
             reminderSections(plan: plan, isComfortCare: true)
+        case .active:
+            reminderSections(plan: plan, isComfortCare: false)
+        }
+    }
+
+    @ViewBuilder
+    private func secondarySections() -> some View {
+        switch pet.status {
+        case .preparing, .remembered:
+            EmptyView()
+        case .comfortCare:
             TodayLinkCard(
                 icon: "heart.fill",
                 tone: .memorial,
@@ -210,7 +264,6 @@ private struct TodayContent: View {
             }
             quickLog
         case .active:
-            reminderSections(plan: plan, isComfortCare: false)
             TodayTreatsCard(petName: displayName, snackDay: pet.snackDay(now: now, calendar: calendar)) {
                 router.careSegment = .snacks
                 router.selectedTab = .care

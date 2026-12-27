@@ -40,6 +40,7 @@ final class AppSettings {
     var quietStartMinute: Int { didSet { defaults.set(quietStartMinute, forKey: Keys.quietStart) } }
     var quietEndMinute: Int { didSet { defaults.set(quietEndMinute, forKey: Keys.quietEnd) } }
     var notificationsSayWhy: Bool { didSet { defaults.set(notificationsSayWhy, forKey: Keys.sayWhy) } }
+    var hasOnboarded: Bool { didSet { defaults.set(hasOnboarded, forKey: Keys.hasOnboarded) } }
     var lastSyncDate: Date? { didSet { defaults.set(lastSyncDate, forKey: Keys.lastSync) } }
 
     init(defaults: UserDefaults = .standard) {
@@ -64,6 +65,7 @@ final class AppSettings {
         quietStartMinute = defaults.integer(forKey: Keys.quietStart)
         quietEndMinute = defaults.integer(forKey: Keys.quietEnd)
         notificationsSayWhy = defaults.bool(forKey: Keys.sayWhy)
+        hasOnboarded = defaults.bool(forKey: Keys.hasOnboarded)
         lastSyncDate = defaults.object(forKey: Keys.lastSync) as? Date
     }
 
@@ -83,6 +85,7 @@ final class AppSettings {
         static let quietStart = "quiet.start"
         static let quietEnd = "quiet.end"
         static let sayWhy = "notify.sayWhy"
+        static let hasOnboarded = "hasOnboarded"
         static let lastSync = "sync.last"
     }
 }

@@ -151,11 +151,18 @@ nonisolated struct FlowLayout: Layout {
         for row in arrange(width: bounds.width, subviews: subviews) {
             var x = bounds.minX
             for index in row.indices {
-                let size = subviews[index].sizeThatFits(.unspecified)
-                subviews[index].place(at: CGPoint(x: x, y: bounds.minY + row.y), proposal: ProposedViewSize(width: min(size.width, bounds.width), height: size.height))
-                x += min(size.width, bounds.width) + spacing
+                let size = fittedSize(subviews[index], width: bounds.width)
+                subviews[index].place(at: CGPoint(x: x, y: bounds.minY + row.y), proposal: ProposedViewSize(width: size.width, height: size.height))
+                x += size.width + spacing
             }
         }
+    }
+
+    private func fittedSize(_ subview: LayoutSubview, width: CGFloat) -> CGSize {
+        let natural = subview.sizeThatFits(.unspecified)
+        guard natural.width > width, width.isFinite else { return natural }
+        let wrapped = subview.sizeThatFits(ProposedViewSize(width: width, height: nil))
+        return CGSize(width: min(wrapped.width, width), height: wrapped.height)
     }
 
     private struct Row {
@@ -169,8 +176,8 @@ nonisolated struct FlowLayout: Layout {
         var rows: [Row] = []
         var current = Row()
         for index in subviews.indices {
-            let size = subviews[index].sizeThatFits(.unspecified)
-            let itemWidth = min(size.width, width)
+            let size = fittedSize(subviews[index], width: width)
+            let itemWidth = size.width
             let needed = current.indices.isEmpty ? itemWidth : current.width + spacing + itemWidth
             if needed > width, !current.indices.isEmpty {
                 rows.append(current)

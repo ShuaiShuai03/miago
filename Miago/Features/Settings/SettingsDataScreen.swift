@@ -283,6 +283,7 @@ struct SettingsDataScreen: View {
         do {
             try DataExport.eraseAll(in: context)
             settings.selectedPetID = nil
+            settings.hasOnboarded = false
             SettingsSignal.postNotificationSettingsChanged()
         } catch {
             notice = .deleteFailed

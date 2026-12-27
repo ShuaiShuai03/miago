@@ -16,7 +16,7 @@ struct RootView: View {
 
     var body: some View {
         Group {
-            if pets.isEmpty {
+            if pets.isEmpty && !settings.hasOnboarded {
                 WelcomeScreen()
             } else {
                 tabs
@@ -32,6 +32,9 @@ struct RootView: View {
                 .environment(router)
         }
         .task {
+            if !pets.isEmpty && !settings.hasOnboarded {
+                settings.hasOnboarded = true
+            }
             #if DEBUG
             DebugLaunch.apply(router: router, settings: settings, pets: pets)
             #endif
@@ -42,6 +45,8 @@ struct RootView: View {
             }
             if ids.isEmpty {
                 router.resetAll()
+            } else if !settings.hasOnboarded {
+                settings.hasOnboarded = true
             }
         }
     }

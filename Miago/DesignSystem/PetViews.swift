@@ -33,14 +33,16 @@ struct PhotoView: View {
                 .resizable()
                 .scaledToFill()
         } else {
-            ZStack {
-                Color.mAccentSubtle
-                Image(systemName: placeholderSymbol)
-                    .resizable()
-                    .scaledToFit()
-                    .padding(.all, 12)
-                    .frame(maxWidth: 72, maxHeight: 72)
-                    .foregroundStyle(.mAccent)
+            GeometryReader { proxy in
+                let side = min(proxy.size.width, proxy.size.height)
+                ZStack {
+                    Color.mAccentSubtle
+                    Image(systemName: placeholderSymbol)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: min(72, side * 0.5), height: min(72, side * 0.5))
+                        .foregroundStyle(.mAccent)
+                }
             }
         }
     }
