@@ -105,11 +105,13 @@ final class OnboardingUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Choose cat or dog to continue."].waitForExistence(timeout: timeout))
         tap("onboarding.preparing.dog", in: app)
         tap("onboarding.preparing.start", in: app)
+        XCTAssertTrue(app.navigationBars["Preparing for a pet"].waitForExistence(timeout: timeout))
+        XCTAssertTrue(app.descendants(matching: .any)["preparing.progress"].firstMatch.waitForExistence(timeout: timeout))
+        XCTAssertFalse(app.buttons["onboarding.preparing.start"].exists)
+        app.navigationBars.buttons.firstMatch.tap()
         let journey = tab("Journey", in: app)
         XCTAssertTrue(journey.waitForExistence(timeout: timeout))
         XCTAssertTrue(journey.isSelected)
-        XCTAssertTrue(app.navigationBars.buttons.firstMatch.waitForExistence(timeout: timeout))
-        XCTAssertFalse(app.buttons["onboarding.preparing.start"].exists)
     }
 
     @MainActor
