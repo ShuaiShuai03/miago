@@ -99,6 +99,17 @@ Health output is guidance, never a diagnosis. Nothing here suggests a medicine o
 - `ComfortCare.seniorCheckInItems`, `.seniorCheckInGroups(for:)`, `.compare(current:previous:calendar:)`, `.compareLatest(checkIns:calendar:)`.
 - `ComfortCare.goodDayTags`, `.hardDayTags`.
 
+### Language model layer (`ModelProvider.swift`, `ModelChat.swift`, `ModelTasks.swift`)
+
+Pure helpers for the app's AI model features. Nothing here calls a network or a model.
+
+- `ModelProvider` (name, address, model, `readsPhotos`), `.issues`, `.endpoint() -> ModelEndpoint`. The address must be `https://`; a trailing `/chat/completions` is removed and an empty path becomes `/v1`.
+- `ModelChatRequest(model:messages:stream:).body()` encodes an OpenAI chat completions request; a photo is sent as a base64 data address. `ModelChatReply.text(from:)`, `.failure(status:body:)` and `ModelStream.event(fromLine:)` read replies, HTTP errors and streamed lines into text or a `ModelFailure`. `ModelText.withoutReasoning` hides `<think>` blocks.
+- `ModelPromptBuilder.prompt(for: ModelTask, language:)` builds the prompt for the five tasks (explain an assessment, answer a question, breed second opinion, draft a caption, draft a vet note). Every prompt carries the same ground rules: no diagnosis, no medicine or dose, only the facts given. Owner text is fenced in labelled blocks and cannot close them.
+- `ModelAnswer.parse(_:recordCount:references:)` separates an answer from the record lines and references the model says it used, and keeps only labels that were offered.
+- `ModelOutputScreen.screen(_:allowedNames:)` removes sentences that name a medicine or give a dose and reports that something was left out. The pet's own logged treatment names may be passed as `allowedNames`.
+- `QuestionScreen.warningSigns(in:species:isSenior:)` finds warning signs in a question (English and Simplified Chinese phrases) that the triage rules treat as same-day or emergency for that species, so the app can answer with `Triage.evaluate` instead of the model.
+
 ## Rules, values, references and verification
 
 "Row" is the row number in `docs/research-verified-values.md`.
