@@ -59,6 +59,7 @@ private struct SymptomResultContent: View {
             } leading: {
                 ledToThis(result: result)
             } trailing: {
+                aiView(result: result, urgency: urgency)
                 tellTheVet
                 Text("This is guidance from the signs you ticked, not a diagnosis.")
                     .font(.mCaption)
@@ -77,6 +78,7 @@ private struct SymptomResultContent: View {
             } leading: {
                 soonerIf(result: result)
             } trailing: {
+                aiView(result: result, urgency: urgency)
                 followUpCard(result: result)
                 sourceCard(result: result)
                 Text("This is guidance from the signs you ticked, not a diagnosis. If you’re worried, call your vet.")
@@ -98,6 +100,16 @@ private struct SymptomResultContent: View {
                 }
             }
         }
+    }
+
+    private func aiView(result: TriageResult, urgency: Urgency) -> some View {
+        let urgencyText: String = switch urgency {
+        case .emergency: String(localized: "See a vet now")
+        case .sameDay: String(localized: "See a vet today")
+        case .monitor: String(localized: "Watch closely for \(result.followUpAfterHours ?? Triage.monitorFollowUpHours) hours")
+        }
+        let signs = record.symptomIDs.map { SymptomText.name(rawID: $0, species: pet.species) } + [record.duration.sincePhrase]
+        return SymptomViewCard(pet: pet, recordID: record.id, urgency: urgency, urgencyText: urgencyText, signs: signs)
     }
 
     private func topDrivers(_ result: TriageResult, urgency: Urgency) -> [TriageDriver] {

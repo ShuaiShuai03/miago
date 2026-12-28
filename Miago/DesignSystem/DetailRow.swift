@@ -127,12 +127,8 @@ struct BannerActionButtonStyle: ButtonStyle {
             .padding(.horizontal, Space.s12)
             .padding(.vertical, Space.s8)
             .frame(minHeight: 36)
-            .background(.mCard, in: RoundedRectangle(cornerRadius: Radius.r20, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: Radius.r20, style: .continuous)
-                    .strokeBorder(.mBorderStrong, lineWidth: 1)
-            }
-            .opacity(configuration.isPressed ? 0.7 : 1)
+            .miagoGlass(in: RoundedRectangle(cornerRadius: Radius.r20, style: .continuous))
+            .opacity(configuration.isPressed ? 0.8 : 1)
             .contentShape(Rectangle().inset(by: -4))
             .padding(.top, Space.s8)
     }

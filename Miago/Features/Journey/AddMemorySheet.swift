@@ -137,8 +137,7 @@ struct MemoryForm: View {
             ToggleRow(icon: "star.fill", title: Text("Mark as a milestone"), isOn: $isMilestone)
                 .accessibilityIdentifier("memory.milestone")
         }
-        .background(.mCard, in: RoundedRectangle(cornerRadius: Radius.r20, style: .continuous))
-        .miagoCardShadow()
+        .miagoSurface(radius: Radius.r20)
     }
 
     private func draftCaption() {
@@ -164,8 +163,7 @@ struct MemoryForm: View {
 
     private func dateRow(tone: Tone) -> some View {
         datePicker(tone: tone)
-            .background(.mCard, in: RoundedRectangle(cornerRadius: Radius.r20, style: .continuous))
-            .miagoCardShadow()
+            .miagoSurface(radius: Radius.r20)
     }
 
     private func datePicker(tone: Tone) -> some View {

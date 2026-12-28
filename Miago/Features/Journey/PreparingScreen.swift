@@ -173,8 +173,7 @@ private struct ArrivalSheet: View {
             .tint(.mAccent)
             .padding(.horizontal, Space.s16)
             .frame(minHeight: 56)
-            .background(.mCard, in: RoundedRectangle(cornerRadius: Radius.r20, style: .continuous))
-            .miagoCardShadow()
+            .miagoSurface(radius: Radius.r20)
             .accessibilityIdentifier("preparing.arrival.date")
             VStack(alignment: .leading, spacing: Space.s8) {
                 Text("Next, in the profile")

@@ -66,7 +66,7 @@ struct TodayReminderCard: View {
         Button(action: onOpen) {
             label().contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.miagoPressable)
         .accessibilityIdentifier("today.item.\(title)")
     }
 
@@ -125,7 +125,7 @@ struct TodayTreatsCard: View {
                 }
                 .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.miagoPressable)
             .accessibilityIdentifier("today.treats")
             if snackDay == nil {
                 Button("Log weight", action: onLogWeight)
@@ -176,7 +176,8 @@ struct TodayQuickLogTile: View {
             }
             .padding(.vertical, Space.s8)
             .frame(maxWidth: .infinity, minHeight: 44)
-            .miagoCard(padding: Space.s4, radius: Radius.r16)
+            .padding(Space.s4)
+            .miagoGlass(in: RoundedRectangle(cornerRadius: Radius.r20, style: .continuous))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -214,7 +215,7 @@ struct TodayLinkCard: View {
             .miagoCard()
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.miagoPressable)
         .accessibilityIdentifier(identifier)
     }
 }

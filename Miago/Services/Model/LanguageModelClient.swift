@@ -1,8 +1,20 @@
 import Foundation
 import MiagoKit
 
+nonisolated enum AgentReplyShape: Sendable {
+    case categories
+    case plan([AgentActionKind])
+}
+
 protocol LanguageModelClient {
     func reply(to prompt: ModelPrompt, onPartial: (String) -> Void) async -> Result<String, ModelFailure>
+    func structuredReply(to prompt: ModelPrompt, shape: AgentReplyShape) async -> Result<String, ModelFailure>
+}
+
+extension LanguageModelClient {
+    func structuredReply(to prompt: ModelPrompt, shape: AgentReplyShape) async -> Result<String, ModelFailure> {
+        await reply(to: prompt, onPartial: { _ in })
+    }
 }
 
 struct OpenAICompatibleClient: LanguageModelClient {

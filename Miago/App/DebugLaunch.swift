@@ -10,6 +10,11 @@ enum DebugLaunch {
         return arguments[index + 1]
     }
 
+    static var keepsTodayAtLaunch: Bool {
+        let arguments = ProcessInfo.processInfo.arguments
+        return arguments.contains("-MiagoInMemory") && !arguments.contains("-MiagoLaunchDefault")
+    }
+
     static func apply(router: AppRouter, settings: AppSettings, pets: [Pet]) {
         if let name = value("-MiagoPet"), let pet = pets.first(where: { $0.name == name }) {
             settings.selectedPetID = pet.id

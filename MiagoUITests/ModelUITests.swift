@@ -49,18 +49,18 @@ final class ModelUITests: XCTestCase {
     @MainActor
     func testHealthCheckIsExplainedInPlainWordsAndLabelled() {
         let app = launch(["-MiagoTab", "health", "-MiagoOpen", "assessmentResult"])
-        XCTAssertTrue(text("In plain words", in: app).waitForExistence(timeout: 15))
+        XCTAssertTrue(text("AI view and advice", in: app).waitForExistence(timeout: 15))
         XCTAssertTrue(text("AI-generated · Siri AI", in: app).exists)
         XCTAssertTrue(textContaining("Weight has crept up", in: app).exists)
-        XCTAssertTrue(textContaining("Every finding below comes from the guideline rules", in: app).exists)
+        XCTAssertTrue(textContaining("vet warnings and findings come from the guideline rules", in: app).exists)
         XCTAssertTrue(item("assessment.guidance", in: app).exists)
     }
 
     @MainActor
     func testWithoutAModelTheResultStillShowsAndOffersSetup() {
         let app = launch(["-MiagoTab", "health", "-MiagoOpen", "assessmentResult", "-MiagoModel", "off"])
-        XCTAssertTrue(text("Plain-language help is off", in: app).waitForExistence(timeout: 15))
-        XCTAssertFalse(text("In plain words", in: app).exists)
+        XCTAssertTrue(text("AI is off", in: app).waitForExistence(timeout: 15))
+        XCTAssertFalse(text("AI view and advice", in: app).exists)
         XCTAssertTrue(app.buttons["assessment.share"].exists)
         app.buttons["model.setUp"].tap()
         XCTAssertTrue(app.buttons["model.use.siri"].waitForExistence(timeout: 10))
@@ -70,7 +70,7 @@ final class ModelUITests: XCTestCase {
     @MainActor
     func testProviderFailureLeavesTheFindingsAndOffersRetry() {
         let app = launch(["-MiagoTab", "health", "-MiagoOpen", "assessmentResult", "-MiagoModel", "fail", "-MiagoModelProvider", "selected"])
-        XCTAssertTrue(text("Couldn’t get a plain-words version", in: app).waitForExistence(timeout: 15))
+        XCTAssertTrue(text("Couldn’t get the AI view", in: app).waitForExistence(timeout: 15))
         XCTAssertTrue(textContaining("You’re offline. My provider needs a connection", in: app).exists)
         XCTAssertTrue(app.buttons["model.retry"].exists)
         XCTAssertTrue(app.buttons["assessment.share"].exists)
@@ -79,15 +79,15 @@ final class ModelUITests: XCTestCase {
     @MainActor
     func testAProviderIsNotUsedBeforeTheOwnerAgrees() {
         let app = launch(["-MiagoTab", "health", "-MiagoOpen", "assessmentResult", "-MiagoModelProvider", "unconsented"])
-        XCTAssertTrue(text("Plain-language help is off", in: app).waitForExistence(timeout: 15))
+        XCTAssertTrue(text("AI is off", in: app).waitForExistence(timeout: 15))
         XCTAssertTrue(textContaining("My provider needs your agreement", in: app).exists)
-        XCTAssertFalse(text("In plain words", in: app).exists)
+        XCTAssertFalse(text("AI view and advice", in: app).exists)
         app.buttons["model.setUp"].tap()
         XCTAssertTrue(text("Miago will send this to api.example.com", in: app).waitForExistence(timeout: 10))
         let agree = app.buttons["consent.agree"]
         scrollTo(agree, in: app)
         agree.tap()
-        XCTAssertTrue(text("In plain words", in: app).waitForExistence(timeout: 15))
+        XCTAssertTrue(text("AI view and advice", in: app).waitForExistence(timeout: 15))
         XCTAssertTrue(text("AI-generated · My provider", in: app).exists)
     }
 
@@ -211,7 +211,7 @@ final class ModelUITests: XCTestCase {
         let app = launch(["-MiagoTab", "health", "-MiagoOpen", "askMiago", "-MiagoModel", "off"])
         let field = app.textFields["ask.field"]
         XCTAssertTrue(field.waitForExistence(timeout: 15))
-        XCTAssertTrue(text("Plain-language help is off", in: app).exists)
+        XCTAssertTrue(text("AI is off", in: app).exists)
         field.tap()
         field.typeText("He can't pee")
         app.buttons["ask.send"].tap()
@@ -230,6 +230,39 @@ final class ModelUITests: XCTestCase {
         XCTAssertTrue(text("Part of this answer was left out", in: app).exists)
         XCTAssertFalse(textContaining("ibuprofen", in: app).exists)
         XCTAssertFalse(textContaining("5 mg", in: app).exists)
+    }
+
+    @MainActor
+    func testAskMiagoActsAtOnceAndCanUndo() {
+        let app = launch(["-MiagoTab", "health", "-MiagoOpen", "askMiago"])
+        let field = app.textFields["ask.field"]
+        XCTAssertTrue(field.waitForExistence(timeout: 15))
+        field.tap()
+        field.typeText("Log 4.4 kg for Mochi")
+        app.buttons["ask.send"].tap()
+        XCTAssertTrue(text("Logged weight for Mochi", in: app).waitForExistence(timeout: 15))
+        XCTAssertTrue(textContaining("4.4 kg", in: app).exists)
+        let undo = app.buttons["ask.undo"]
+        scrollTo(undo, in: app)
+        undo.tap()
+        XCTAssertTrue(item("ask.undone", in: app).waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["ask.undo"].exists)
+    }
+
+    @MainActor
+    func testSymptomResultShowsTheWarningAndAnAIViewBeneathIt() {
+        let app = launch(["-MiagoTab", "health", "-MiagoOpen", "symptomCheck"])
+        let sign = app.buttons["symptom.littleOrNoUrine"]
+        XCTAssertTrue(sign.waitForExistence(timeout: 15))
+        scrollTo(sign, in: app)
+        sign.tap()
+        let check = app.buttons["symptom.check"]
+        XCTAssertTrue(check.waitForExistence(timeout: 5))
+        check.tap()
+        XCTAssertTrue(text("See a vet now", in: app).waitForExistence(timeout: 15))
+        XCTAssertTrue(text("AI view and advice", in: app).waitForExistence(timeout: 15))
+        XCTAssertTrue(text("AI-generated · Siri AI", in: app).exists)
+        XCTAssertLessThan(text("See a vet now", in: app).frame.minY, text("AI view and advice", in: app).frame.minY)
     }
 
     @MainActor

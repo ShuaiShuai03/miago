@@ -20,7 +20,7 @@ struct PetSwitcherSheet: View {
                 }
             }
             Button {
-                router.replaceSheet(with: .addPet(preparing: false))
+                router.closeSheet { router.present(.addPet(preparing: false)) }
             } label: {
                 Label("Add another pet", systemImage: "plus")
             }
@@ -29,8 +29,7 @@ struct PetSwitcherSheet: View {
             RowGroup {
                 if current != nil {
                     Button {
-                        dismiss()
-                        router.push(.petProfile)
+                        router.closeSheet { router.push(.petProfile) }
                     } label: {
                         ListRow("Pet profile", icon: "pawprint.fill", showsChevron: true)
                     }
@@ -39,7 +38,7 @@ struct PetSwitcherSheet: View {
                 }
                 if living.count < pets.count {
                     Button {
-                        router.open(.inMemory, in: .journey)
+                        router.closeSheet { router.open(.inMemory, in: .journey) }
                     } label: {
                         ListRow("In memory", subtitle: "Pets you have said goodbye to", icon: "heart.fill", tone: .memorial, showsChevron: true)
                     }

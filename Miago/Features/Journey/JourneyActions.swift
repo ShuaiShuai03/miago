@@ -157,12 +157,7 @@ extension Pet {
 
 extension AppRouter {
     func replaceCurrentStack(with routes: [Route]) {
-        switch selectedTab {
-        case .today: todayPath = routes
-        case .health: healthPath = routes
-        case .care: carePath = routes
-        case .journey: journeyPath = routes
-        }
+        currentPath = routes
     }
 }
 

@@ -14,7 +14,11 @@ final class ModelSettings {
         static let choice = "model.choice"
         static let consent = "model.consent"
         static let setupPromptShown = "model.setupPromptShown"
+        static let turnedOff = "model.turnedOff"
+        static let consentVersion = "model.consentVersion"
     }
+
+    static let consentVersion = 2
 
     private let defaults: UserDefaults
     let keys: ProviderKeyStore
@@ -22,6 +26,7 @@ final class ModelSettings {
     private(set) var providers: [ModelProvider]
     private(set) var choice: ModelChoice
     private(set) var consentedHosts: [UUID: String]
+    var isAIEnabled: Bool { didSet { defaults.set(!isAIEnabled, forKey: Keys.turnedOff) } }
     var setupPromptShown: Bool { didSet { defaults.set(setupPromptShown, forKey: Keys.setupPromptShown) } }
 
     init(defaults: UserDefaults = .standard, keys: ProviderKeyStore = KeychainProviderKeyStore()) {
@@ -31,8 +36,10 @@ final class ModelSettings {
         providers = stored
         let chosen = defaults.string(forKey: Keys.choice).flatMap(UUID.init(uuidString:))
         choice = chosen.flatMap { id in stored.contains { $0.id == id } ? ModelChoice.provider(id) : nil } ?? .siri
-        let consent = defaults.dictionary(forKey: Keys.consent) as? [String: String] ?? [:]
+        let consentIsCurrent = defaults.integer(forKey: Keys.consentVersion) == Self.consentVersion
+        let consent = consentIsCurrent ? defaults.dictionary(forKey: Keys.consent) as? [String: String] ?? [:] : [:]
         consentedHosts = Dictionary(uniqueKeysWithValues: consent.compactMap { key, value in UUID(uuidString: key).map { ($0, value) } })
+        isAIEnabled = !defaults.bool(forKey: Keys.turnedOff)
         setupPromptShown = defaults.bool(forKey: Keys.setupPromptShown)
     }
 
@@ -81,6 +88,7 @@ final class ModelSettings {
         providers = []
         consentedHosts = [:]
         choice = .siri
+        isAIEnabled = true
         persist()
     }
 
@@ -93,10 +101,12 @@ final class ModelSettings {
     func select(_ newChoice: ModelChoice) {
         if case .provider(let id) = newChoice, provider(id) == nil { return }
         choice = newChoice
+        isAIEnabled = true
         persist()
     }
 
     private func persist() {
+        defaults.set(Self.consentVersion, forKey: Keys.consentVersion)
         defaults.set(try? JSONEncoder().encode(providers), forKey: Keys.providers)
         if case .provider(let id) = choice {
             defaults.set(id.uuidString, forKey: Keys.choice)

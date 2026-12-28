@@ -22,6 +22,7 @@ struct MiagoApp: App {
     @State private var settings: AppSettings
     @State private var syncState: SyncState
     @State private var modelService: ModelService
+    @State private var agentSession: AgentSession
     @Environment(\.scenePhase) private var scenePhase
     private let container: ModelContainer
     private let options: LaunchOptions
@@ -53,6 +54,7 @@ struct MiagoApp: App {
         ModelDebug.configure(modelService, inMemory: options.inMemory)
         #endif
         _modelService = State(initialValue: modelService)
+        _agentSession = State(initialValue: AgentSession(history: options.inMemory ? nil : AgentHistory.standard))
         _settings = State(initialValue: settings)
         _syncState = State(initialValue: result.syncState)
     }
@@ -64,6 +66,7 @@ struct MiagoApp: App {
                 .environment(\.locale, LanguageSwitch.locale(for: settings.language))
                 .environment(settings)
                 .environment(modelService)
+                .environment(agentSession)
                 .environment(\.syncState, syncState)
                 .preferredColorScheme(settings.appearance.colorScheme)
                 .tint(.mAccent)

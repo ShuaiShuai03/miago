@@ -90,7 +90,13 @@ final class DuoAuditUITests: XCTestCase {
         Screen(name: "health-vetsummary-draft-nav", arguments: ["-MiagoPet", "Mochi", "-MiagoTab", "health", "-MiagoOpen", "vetSummary"], taps: ["Draft a note"]),
         Screen(name: "sheet-addmemory-draft-nav", arguments: ["-MiagoPet", "Mochi", "-MiagoOpen", "sheet:addMemory"], taps: ["Draft a caption"]),
         Screen(name: "onboarding-secondopinion-nav", arguments: ["-MiagoPet", "Mochi", "-MiagoOpen", "sheet:addPet", "-MiagoOnboardingStep", "result", "-MiagoOnboardingPhoto", "SampleCorgi", "-MiagoBreedOutcome", "match"], taps: ["Ask for a second opinion"]),
-        Screen(name: "onboarding-modelsetup", arguments: ["-MiagoPet", "Mochi", "-MiagoOpen", "sheet:addPet", "-MiagoOnboardingStep", "modelSetup", "-MiagoOnboardingPhoto", "SampleCorgi", "-MiagoBreedOutcome", "match", "-MiagoModel", "off"])
+        Screen(name: "onboarding-modelsetup", arguments: ["-MiagoPet", "Mochi", "-MiagoOpen", "sheet:addPet", "-MiagoOnboardingStep", "modelSetup", "-MiagoOnboardingPhoto", "SampleCorgi", "-MiagoBreedOutcome", "match", "-MiagoModel", "off"]),
+        Screen(name: "ask-tab", arguments: ["-MiagoPet", "Mochi", "-MiagoTab", "ask"]),
+        Screen(name: "ask-tab-off", arguments: ["-MiagoPet", "Mochi", "-MiagoTab", "ask", "-MiagoModel", "off"]),
+        Screen(name: "ask-action-nav", arguments: ["-MiagoPet", "Mochi", "-MiagoTab", "ask"], taps: ["@ask:Log 4.4 kg"]),
+        Screen(name: "dock-menu-nav", arguments: ["-MiagoPet", "Mochi", "-MiagoTab", "today"], taps: ["#dock.menu"]),
+        Screen(name: "settings-model-off", arguments: ["-MiagoPet", "Mochi", "-MiagoOpen", "settingsModel", "-MiagoModel", "off"]),
+        Screen(name: "welcome-ai-off", arguments: ["-MiagoModel", "off"], seed: nil)
     ]
 
     private struct Geometry {
@@ -157,7 +163,24 @@ final class DuoAuditUITests: XCTestCase {
             }
             Thread.sleep(forTimeInterval: 2.0)
             for label in screen.taps {
-                let button = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", label)).firstMatch
+                if label.hasPrefix("@ask:") {
+                    let field = app.textFields["ask.field"]
+                    if field.waitForExistence(timeout: 10) {
+                        field.tap()
+                        field.typeText(String(label.dropFirst(5)))
+                        app.buttons["ask.send"].tap()
+                        if !app.descendants(matching: .any)["ask.undo"].waitForExistence(timeout: 20) {
+                            report += "\(screen.name) | no Undo after \(label)\n"
+                        }
+                        Thread.sleep(forTimeInterval: 1.5)
+                    } else {
+                        report += "\(screen.name) | missing ask field\n"
+                    }
+                    continue
+                }
+                let button = label.hasPrefix("#")
+                    ? app.buttons[String(label.dropFirst())].firstMatch
+                    : app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", label)).firstMatch
                 if button.waitForExistence(timeout: 5) {
                     button.tap()
                     Thread.sleep(forTimeInterval: 1.5)
@@ -339,12 +362,10 @@ final class DuoAuditUITests: XCTestCase {
 
     @MainActor
     private func capture(_ app: XCUIApplication, name: String, into report: inout String, note: String) {
-        for (index, screen) in XCUIScreen.screens.enumerated() {
-            let attachment = XCTAttachment(screenshot: screen.screenshot())
-            attachment.name = "audit-\(name)-s\(index)"
-            attachment.lifetime = .keepAlways
-            add(attachment)
-        }
+        let attachment = XCTAttachment(screenshot: app.surface.screenshot())
+        attachment.name = "audit-\(name)"
+        attachment.lifetime = .keepAlways
+        add(attachment)
         let field = app.textFields["onboarding.name"]
         let value = field.exists ? " name=\(field.value as? String ?? "")" : ""
         report += "\(name) | \(note)\(value) | " + inspect(app) + "\n"

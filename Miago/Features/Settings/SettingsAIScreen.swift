@@ -13,26 +13,27 @@ struct SettingsAIScreen: View {
                     .font(.mTitle1)
                     .foregroundStyle(.mTextPrimary)
                     .accessibilityAddTraits(.isHeader)
-                Text("Breed suggestions, health checks and reminders run on your iPhone. Wording, answers and drafts come from the AI model you choose. There is no Miago account and nothing is sold or used for ads.")
+                Text("The AI model you choose carries out what you ask, judges health and gives advice. Urgent see-a-vet warnings and medicine dose limits come from fixed rules it can’t override. There is no Miago account and nothing is sold or used for ads.")
                     .font(.mBody)
                     .foregroundStyle(.mTextSecondary)
             }
 
             ScreenSection("AI model") {
                 RowGroup {
+                    AIEnabledRow()
                     Button {
                         router.push(.settingsModel)
                     } label: {
-                        DetailRow(icon: "sparkles", title: Text("Model"), subtitle: Text(ModelStatusText.summary(model)), value: Text(verbatim: model.modelName))
+                        DetailRow(icon: "sparkles", title: Text("Model"), subtitle: Text(ModelStatusText.summary(model)), value: model.settings.isAIEnabled ? Text(verbatim: model.modelName) : Text("Off"))
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("settings.ai.model")
                 }
                 InfoCard(
                     icon: "wand.and.stars",
-                    title: Text("Plain words, answers and drafts"),
-                    message: Text("The model rewrites results in everyday language, answers your questions from your pet’s record and drafts notes for you to edit. It never decides a health result."),
-                    chip: Chip("\(model.modelName)", tone: .accent, icon: "sparkles")
+                    title: Text("Actions, judgments and advice"),
+                    message: Text("Say what happened or what you need. The model carries it out in the app, judges health from your pet’s record, gives advice and writes drafts."),
+                    chip: modelChip
                 )
             }
 
@@ -46,7 +47,7 @@ struct SettingsAIScreen: View {
                 InfoCard(
                     icon: "heart.text.square.fill",
                     title: Text("Health check"),
-                    message: Text("Rules written from published veterinary guidelines compare your log with normal ranges. The rules decide every finding; the AI model only explains them."),
+                    message: Text("Rules written from published veterinary guidelines compare your log with normal ranges and raise urgent warnings. With AI on, the model also gives its own judgment and advice; it can’t override a warning."),
                     chip: onDevice
                 )
                 InfoCard(
@@ -81,6 +82,12 @@ struct SettingsAIScreen: View {
         .toolbarVisibility(.hidden, for: .tabBar)
     }
 
+    private var modelChip: Chip {
+        model.settings.isAIEnabled
+            ? Chip("\(model.modelName)", tone: .accent, icon: "sparkles")
+            : Chip("Off", tone: .neutral, icon: "sparkles")
+    }
+
     private var onDevice: Chip {
         Chip("On this iPhone", tone: .ok, icon: "iphone")
     }
@@ -98,6 +105,7 @@ enum ModelStatusText {
     }
 
     static func summary(_ model: ModelService) -> String {
+        guard model.settings.isAIEnabled else { return String(localized: "AI is off") }
         if let provider = model.settings.selectedProvider {
             let host = (try? provider.endpoint().host) ?? provider.address
             return model.settings.hasConsent(provider) ? host : String(localized: "Waiting for your agreement")

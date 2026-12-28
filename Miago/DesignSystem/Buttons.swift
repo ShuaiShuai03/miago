@@ -22,16 +22,20 @@ struct MiagoButtonStyle: ButtonStyle {
             .padding(.horizontal, Space.s20)
             .padding(.vertical, Space.s12)
             .frame(maxWidth: fullWidth ? .infinity : nil, minHeight: kind == .plain ? 44 : 50)
-            .background(background, in: RoundedRectangle(cornerRadius: Radius.r16, style: .continuous))
-            .overlay {
-                if kind == .secondary {
-                    RoundedRectangle(cornerRadius: Radius.r16, style: .continuous)
-                        .strokeBorder(.mBorderStrong, lineWidth: 1)
-                }
-            }
-            .opacity(isEnabled ? (configuration.isPressed ? 0.75 : 1) : 0.45)
-            .contentShape(RoundedRectangle(cornerRadius: Radius.r16, style: .continuous))
-            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+            .contentShape(shape)
+            .modifier(ButtonSurface(kind: kind, shape: shape, tint: tint, fallback: background))
+            .opacity(isEnabled ? (configuration.isPressed ? 0.85 : 1) : 0.45)
+    }
+
+    private var shape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: Radius.r28, style: .continuous)
+    }
+
+    private var tint: Color? {
+        switch kind {
+        case .secondary, .plain: nil
+        case .primary, .medical, .tonal, .destructive: background
+        }
     }
 
     private var foreground: Color {
@@ -53,6 +57,21 @@ struct MiagoButtonStyle: ButtonStyle {
         case .medical: Tone.medical.foreground
         case .destructive: Tone.urgent.background
         case .plain: .clear
+        }
+    }
+}
+
+private struct ButtonSurface: ViewModifier {
+    let kind: MiagoButtonKind
+    let shape: RoundedRectangle
+    let tint: Color?
+    let fallback: Color
+
+    func body(content: Content) -> some View {
+        if kind == .plain {
+            content
+        } else {
+            content.miagoGlass(tint, in: shape, fallback: fallback)
         }
     }
 }
@@ -99,8 +118,8 @@ struct SmallButtonStyle: ButtonStyle {
             .foregroundStyle(tone.foreground)
             .padding(.horizontal, Space.s12)
             .frame(minHeight: 34)
-            .background(tone.background, in: Capsule())
-            .opacity(configuration.isPressed ? 0.7 : 1)
+            .miagoGlass(tone.background, in: Capsule(), fallback: tone.background)
+            .opacity(configuration.isPressed ? 0.8 : 1)
             .contentShape(Capsule().inset(by: -5))
     }
 }
@@ -112,9 +131,8 @@ struct SmallOutlineButtonStyle: ButtonStyle {
             .foregroundStyle(.mTextPrimary)
             .padding(.horizontal, Space.s12)
             .frame(minHeight: 34)
-            .background(.mCard, in: Capsule())
-            .overlay { Capsule().strokeBorder(Color.mBorderStrong, lineWidth: 1) }
-            .opacity(configuration.isPressed ? 0.7 : 1)
+            .miagoGlass(in: Capsule())
+            .opacity(configuration.isPressed ? 0.8 : 1)
             .contentShape(Capsule().inset(by: -5))
     }
 }
@@ -132,19 +150,22 @@ struct CheckCircle: View {
     var isOn: Bool
     var tone: Tone = .accent
     var size: CGFloat = 28
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack {
             if isOn {
-                Circle().fill(tone.foreground)
+                Circle().fill(tone.foreground.gradient)
                 Image(systemName: "checkmark")
                     .font(.system(size: size * 0.46, weight: .bold))
                     .foregroundStyle(.mOnAccent)
+                    .transition(reduceMotion ? .identity : .scale.combined(with: .opacity))
             } else {
                 Circle().strokeBorder(.mBorderStrong, lineWidth: 2)
             }
         }
         .frame(width: size, height: size)
+        .animation(reduceMotion ? nil : .spring(duration: 0.35, bounce: 0.5), value: isOn)
         .accessibilityHidden(true)
     }
 }

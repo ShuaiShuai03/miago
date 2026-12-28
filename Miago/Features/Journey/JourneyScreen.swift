@@ -352,8 +352,7 @@ private struct JourneyContent: View {
         .padding(.vertical, Space.s8)
         .padding(.horizontal, Space.s16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.mCard, in: RoundedRectangle(cornerRadius: Radius.r20, style: .continuous))
-        .miagoCardShadow()
+        .miagoSurface(radius: Radius.r20)
     }
 
     private func subtitle(_ status: JourneyStepStatus, journey: Journey) -> String {

@@ -1,7 +1,7 @@
 import Foundation
 import MiagoKit
 
-struct RecordLine: Hashable {
+struct RecordLine: Codable, Hashable {
     var label: String
     var text: String
 }

@@ -141,11 +141,13 @@ final class HealthUITests: XCTestCase {
         field.typeText("460")
         XCTAssertTrue(text(containing: "Enter a weight between 0.1 and 120 kg.", in: app).waitForExistence(timeout: 5))
         capture("log-weight-invalid")
+        app.buttons["Save"].waitUntilStill()
         app.buttons["Save"].tap()
         XCTAssertTrue(field.exists)
 
         field.typeText(XCUIKeyboardKey.delete.rawValue)
         XCTAssertTrue(text(containing: "Enter a weight between", in: app).waitForNonExistence(timeout: 5))
+        app.buttons["Save"].waitUntilStill()
         app.buttons["Save"].tap()
         let keep = app.buttons["Save anyway"]
         XCTAssertTrue(keep.waitForExistence(timeout: 5))

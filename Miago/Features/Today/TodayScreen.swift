@@ -16,7 +16,9 @@ struct TodayScreen: View {
             if let pet = CurrentPet.resolve(pets, settings: settings) {
                 TodayContent(pet: pet, now: now, revision: revision)
                     .id(pet.id)
-                    .toolbar(.hidden, for: .navigationBar)
+                    .navigationTitle("Today")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar(removing: .title)
             } else {
                 noPets
             }
@@ -100,7 +102,7 @@ private struct TodayContent: View {
         let hero = heroContent(plan: plan)
         if verticalSizeClass == .compact {
             ScreenScroll {
-                TodayCompactHeader(pet: pet, content: hero, onSwitchPet: switchPet, onSettings: openSettings)
+                TodayCompactHeader(pet: pet, content: hero)
                 sections(plan: plan)
             }
         } else if PagesEnvironment.isTwoPage(horizontalSizeClass) {
@@ -112,9 +114,7 @@ private struct TodayContent: View {
                                 pet: pet,
                                 content: hero,
                                 minHeight: proxy.size.height,
-                                cornerRadius: Radius.r28,
-                                onSwitchPet: switchPet,
-                                onSettings: openSettings
+                                cornerRadius: Radius.r28
                             )
                         }
                         .padding(.vertical, Space.s16)
@@ -133,9 +133,7 @@ private struct TodayContent: View {
                             pet: pet,
                             content: hero,
                             topInset: proxy.safeAreaInsets.top,
-                            minHeight: heroHeight(container: proxy),
-                            onSwitchPet: switchPet,
-                            onSettings: openSettings
+                            minHeight: heroHeight(container: proxy)
                         )
                         .padding(.top, -proxy.safeAreaInsets.top)
                         VStack(alignment: .leading, spacing: LayoutMetrics.sectionSpacing) {
@@ -161,9 +159,7 @@ private struct TodayContent: View {
                     pet: pet,
                     content: hero,
                     topInset: proxy.safeAreaInsets.top,
-                    minHeight: min(300, proxy.size.height * 0.36) + proxy.safeAreaInsets.top,
-                    onSwitchPet: switchPet,
-                    onSettings: openSettings
+                    minHeight: min(300, proxy.size.height * 0.36) + proxy.safeAreaInsets.top
                 )
                 .padding(.top, -proxy.safeAreaInsets.top)
                 HStack(alignment: .top, spacing: columns.gutter) {
@@ -366,22 +362,24 @@ private struct TodayContent: View {
             .accessibilityLabel(Text("More ways to log"))
             .accessibilityIdentifier("today.quickLogMore")
         } content: {
-            Grid(horizontalSpacing: Space.s8, verticalSpacing: Space.s8) {
-                if dynamicTypeSize.isAccessibilitySize {
-                    GridRow {
-                        weightTile
-                        snackTile
-                    }
-                    GridRow {
-                        symptomTile
-                        noteTile
-                    }
-                } else {
-                    GridRow {
-                        weightTile
-                        snackTile
-                        symptomTile
-                        noteTile
+            GlassEffectContainer(spacing: Space.s4) {
+                Grid(horizontalSpacing: Space.s8, verticalSpacing: Space.s8) {
+                    if dynamicTypeSize.isAccessibilitySize {
+                        GridRow {
+                            weightTile
+                            snackTile
+                        }
+                        GridRow {
+                            symptomTile
+                            noteTile
+                        }
+                    } else {
+                        GridRow {
+                            weightTile
+                            snackTile
+                            symptomTile
+                            noteTile
+                        }
                     }
                 }
             }
@@ -491,14 +489,6 @@ private struct TodayContent: View {
         case .dayDiary:
             item.isDone ? String(localized: "Edit today’s note") : String(localized: "Add today’s note")
         }
-    }
-
-    private func switchPet() {
-        router.present(.petSwitcher)
-    }
-
-    private func openSettings() {
-        router.push(.settings)
     }
 
     private func openSnacks() {

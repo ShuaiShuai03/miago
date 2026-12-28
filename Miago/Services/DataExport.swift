@@ -7,7 +7,7 @@ nonisolated enum ImportMode: String, Sendable {
     case replace
 }
 
-nonisolated enum BackupKind: String, CaseIterable, Sendable {
+nonisolated enum BackupKind: String, Codable, CaseIterable, Sendable {
     case pet
     case weightEntry
     case bodyConditionEntry
@@ -412,6 +412,10 @@ nonisolated enum BackupCoding {
     }
 }
 
+extension Notification.Name {
+    static let miagoDataErased = Notification.Name("MiagoDataErased")
+}
+
 enum DataExport {
     static func backupFilename(for date: Date = .now) -> String {
         let day = date.formatted(Date.ISO8601FormatStyle(timeZone: .current).year().month().day())
@@ -426,17 +430,17 @@ enum DataExport {
         try BackupCoding.encoder().encode(makeArchive(context: context, now: now))
     }
 
-    static func makeArchive(context: ModelContext, now: Date = .now) throws -> BackupArchive {
+    static func makeArchive(context: ModelContext, now: Date = .now, includingPhoto: (UUID) -> Bool = { _ in true }) throws -> BackupArchive {
         var archive = BackupArchive(formatVersion: BackupCoding.formatVersion, exportedAt: now, app: .current)
         archive.pets = try all(Pet.self, context)
             .sorted { ($0.sortIndex, $0.createdAt, $0.id.uuidString) < ($1.sortIndex, $1.createdAt, $1.id.uuidString) }
-            .map(record)
+            .map { record($0, includingPhoto: includingPhoto($0.id)) }
         archive.weightEntries = try all(WeightEntry.self, context).map(record).sorted(by: \.date, \.id)
         archive.bodyConditionEntries = try all(BodyConditionEntry.self, context).map(record).sorted(by: \.date, \.id)
-        archive.healthEvents = try all(HealthEvent.self, context).map(record).sorted(by: \.date, \.id)
+        archive.healthEvents = try all(HealthEvent.self, context).map { record($0, includingPhoto: includingPhoto($0.id)) }.sorted(by: \.date, \.id)
         archive.symptomCheckRecords = try all(SymptomCheckRecord.self, context).map(record).sorted(by: \.date, \.id)
         archive.assessmentRecords = try all(AssessmentRecord.self, context).map(record).sorted(by: \.date, \.id)
-        archive.petDocuments = try all(PetDocument.self, context).map(record).sorted(by: \.date, \.id)
+        archive.petDocuments = try all(PetDocument.self, context).map { record($0, includingPhoto: includingPhoto($0.id)) }.sorted(by: \.date, \.id)
         archive.treatments = try all(Treatment.self, context).map(record).sorted(by: \.createdAt, \.id)
         archive.doseLogs = try all(DoseLog.self, context).map(record).sorted(by: \.scheduledDate, \.id)
         archive.snackItems = try all(SnackItem.self, context).map(record).sorted(by: \.createdAt, \.id)
@@ -444,7 +448,7 @@ enum DataExport {
         archive.snackPlanItems = try all(SnackPlanItem.self, context).map(record).sorted { ($0.minuteOfDay, $0.id.uuidString) < ($1.minuteOfDay, $1.id.uuidString) }
         archive.routineReminders = try all(RoutineReminder.self, context).map(record).sorted(by: \.createdAt, \.id)
         archive.activityLogs = try all(ActivityLog.self, context).map(record).sorted(by: \.date, \.id)
-        archive.memories = try all(Memory.self, context).map(record).sorted(by: \.date, \.id)
+        archive.memories = try all(Memory.self, context).map { record($0, includingPhoto: includingPhoto($0.id)) }.sorted(by: \.date, \.id)
         archive.dayEntries = try all(DayEntry.self, context).map(record).sorted(by: \.date, \.id)
         archive.seniorCheckIns = try all(SeniorCheckIn.self, context).map(record).sorted(by: \.date, \.id)
         return archive
@@ -457,7 +461,11 @@ enum DataExport {
 
     @discardableResult
     static func restore(from data: Data, into context: ModelContext, mode: ImportMode) throws -> ImportSummary {
-        let archive = try BackupCoding.archive(from: data)
+        try restore(BackupCoding.archive(from: data), into: context, mode: mode)
+    }
+
+    @discardableResult
+    static func restore(_ archive: BackupArchive, into context: ModelContext, mode: ImportMode) throws -> ImportSummary {
         if context.hasChanges {
             try context.save()
         }
@@ -480,7 +488,7 @@ enum DataExport {
         return plan.summary
     }
 
-    static func eraseAll(in context: ModelContext) throws {
+    static func eraseAll(in context: ModelContext, forgettingHistory: Bool = true) throws {
         if context.hasChanges {
             try context.save()
         }
@@ -492,6 +500,9 @@ enum DataExport {
         } catch {
             context.rollback()
             throw error
+        }
+        if forgettingHistory {
+            NotificationCenter.default.post(name: .miagoDataErased, object: nil)
         }
     }
 
@@ -707,7 +718,7 @@ private extension Array {
 }
 
 extension DataExport {
-    static func record(_ pet: Pet) -> PetRecord {
+    static func record(_ pet: Pet, includingPhoto: Bool = true) -> PetRecord {
         PetRecord(
             id: pet.id,
             name: pet.name,
@@ -726,7 +737,7 @@ extension DataExport {
             vetClinic: pet.vetClinic,
             vetPhone: pet.vetPhone,
             insurance: pet.insurance,
-            photo: pet.photo,
+            photo: includingPhoto ? pet.photo : nil,
             homeDate: pet.homeDate,
             statusRaw: pet.statusRaw,
             statusBeforeRemembranceRaw: pet.statusBeforeRemembranceRaw,
@@ -801,11 +812,11 @@ extension DataExport {
         return entry
     }
 
-    static func record(_ event: HealthEvent) -> HealthEventRecord {
+    static func record(_ event: HealthEvent, includingPhoto: Bool = true) -> HealthEventRecord {
         HealthEventRecord(
             id: event.id, date: event.date, kindRaw: event.kindRaw, title: event.title, detail: event.detail,
             symptomIDs: event.symptomIDs, levelRaw: event.levelRaw, amountMillilitres: event.amountMillilitres,
-            photo: event.photo, pet: event.pet?.id
+            photo: includingPhoto ? event.photo : nil, pet: event.pet?.id
         )
     }
 
@@ -854,8 +865,8 @@ extension DataExport {
         return assessment
     }
 
-    static func record(_ document: PetDocument) -> PetDocumentRecord {
-        PetDocumentRecord(id: document.id, date: document.date, title: document.title, image: document.image, pet: document.pet?.id)
+    static func record(_ document: PetDocument, includingPhoto: Bool = true) -> PetDocumentRecord {
+        PetDocumentRecord(id: document.id, date: document.date, title: document.title, image: includingPhoto ? document.image : nil, pet: document.pet?.id)
     }
 
     static func model(_ record: PetDocumentRecord) -> PetDocument {
@@ -1031,9 +1042,9 @@ extension DataExport {
         return log
     }
 
-    static func record(_ memory: Memory) -> MemoryRecord {
+    static func record(_ memory: Memory, includingPhoto: Bool = true) -> MemoryRecord {
         MemoryRecord(
-            id: memory.id, date: memory.date, caption: memory.caption, photo: memory.photo,
+            id: memory.id, date: memory.date, caption: memory.caption, photo: includingPhoto ? memory.photo : nil,
             isMilestone: memory.isMilestone, isLetter: memory.isLetter, pet: memory.pet?.id
         )
     }

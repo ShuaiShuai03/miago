@@ -3,7 +3,7 @@ import MiagoKit
 import Observation
 import SwiftUI
 
-enum Route: Hashable, Sendable {
+enum Route: Codable, Hashable, Sendable {
     case weight
     case bodyCondition
     case symptomCheck
@@ -40,7 +40,7 @@ enum Route: Hashable, Sendable {
     case petLossSupport
 }
 
-enum JourneyStepKind: String, Hashable, CaseIterable, Sendable {
+enum JourneyStepKind: String, Codable, Hashable, CaseIterable, Sendable {
     case preparing
     case welcomeHome
     case juvenile
@@ -50,7 +50,7 @@ enum JourneyStepKind: String, Hashable, CaseIterable, Sendable {
     case remembrance
 }
 
-enum SheetRoute: Identifiable, Hashable, Sendable {
+enum SheetRoute: Codable, Identifiable, Hashable, Sendable {
     case petSwitcher
     case quickLog
     case logWeight
@@ -83,6 +83,7 @@ enum SheetRoute: Identifiable, Hashable, Sendable {
 @Observable
 final class AppRouter {
     var selectedTab: AppTab = .today
+    var askPath: [Route] = []
     var todayPath: [Route] = []
     var healthPath: [Route] = []
     var carePath: [Route] = []
@@ -90,23 +91,57 @@ final class AppRouter {
     var sheet: SheetRoute?
     var cover: SheetRoute?
     var careSegment: CareSegment = .medical
+    @ObservationIgnored private var afterSheet: (() -> Void)?
+
+    static var pendingRoute: Route?
+    static var hasChosenLaunchTab = false
+
+    init() {
+        guard let route = Self.pendingRoute else { return }
+        if route == .askMiago {
+            selectedTab = .ask
+        } else {
+            todayPath = [route]
+        }
+    }
+
+    var currentPath: [Route] {
+        get {
+            switch selectedTab {
+            case .ask: askPath
+            case .today: todayPath
+            case .health: healthPath
+            case .care: carePath
+            case .journey: journeyPath
+            }
+        }
+        set {
+            switch selectedTab {
+            case .ask: askPath = newValue
+            case .today: todayPath = newValue
+            case .health: healthPath = newValue
+            case .care: carePath = newValue
+            case .journey: journeyPath = newValue
+            }
+        }
+    }
+
+    func showAsk() {
+        sheet = nil
+        askPath.removeAll()
+        selectedTab = .ask
+    }
 
     func push(_ route: Route) {
-        switch selectedTab {
-        case .today: todayPath.append(route)
-        case .health: healthPath.append(route)
-        case .care: carePath.append(route)
-        case .journey: journeyPath.append(route)
+        if route == .askMiago {
+            showAsk()
+        } else {
+            currentPath.append(route)
         }
     }
 
     func replaceTop(with route: Route) {
-        switch selectedTab {
-        case .today: todayPath = Array(todayPath.dropLast()) + [route]
-        case .health: healthPath = Array(healthPath.dropLast()) + [route]
-        case .care: carePath = Array(carePath.dropLast()) + [route]
-        case .journey: journeyPath = Array(journeyPath.dropLast()) + [route]
-        }
+        currentPath = Array(currentPath.dropLast()) + [route]
     }
 
     func open(_ route: Route, in tab: AppTab) {
@@ -132,16 +167,23 @@ final class AppRouter {
         }
     }
 
+    func closeSheet(then action: @escaping () -> Void) {
+        afterSheet = action
+        sheet = nil
+    }
+
+    func sheetDidClose() {
+        let action = afterSheet
+        afterSheet = nil
+        action?()
+    }
+
     func popToRoot() {
-        switch selectedTab {
-        case .today: todayPath.removeAll()
-        case .health: healthPath.removeAll()
-        case .care: carePath.removeAll()
-        case .journey: journeyPath.removeAll()
-        }
+        currentPath.removeAll()
     }
 
     func resetAll() {
+        askPath.removeAll()
         todayPath.removeAll()
         healthPath.removeAll()
         carePath.removeAll()

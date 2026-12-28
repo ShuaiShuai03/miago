@@ -4,7 +4,7 @@ Miago (喵狗) is a native iOS app that helps owners care for a cat or dog throu
 
 ## Status
 
-The first release is built: a native SwiftUI app for iPhone (iOS 26 or later) in English and Simplified Chinese, with all five capabilities below working on-device and an optional AI model for wording, answers and drafts. It is in internal TestFlight testing. It has not been submitted to the App Store.
+The first release is built: a native SwiftUI app for iPhone (iOS 26 or later) in English and Simplified Chinese, with all five capabilities below working on-device and AI that can operate the app (optional: everything manual and rules-based works without it). It is in internal TestFlight testing. It has not been submitted to the App Store.
 
 - Research: [docs/synthesis.md](docs/synthesis.md) ranks what owners struggle with and ties each point to a feature or to the reason it is left out.
 - Decisions: [docs/decisions.md](docs/decisions.md) records the minimum iOS version, languages, AI model, storage and reference-data choices.
@@ -18,7 +18,9 @@ The first release is built: a native SwiftUI app for iPhone (iOS 26 or later) in
 4. **Schedules** for medical treatments (medicines, vaccines, deworming) and, separately, for snacks.
 5. **Reminders** for grooming, walks and daily care that say why they appear and can be edited, snoozed or turned off.
 
-On top of these, an **AI model** puts health check results in plain words, answers care questions from the pet's record ("Ask Miago"), gives a second opinion on breed from the photo and drafts memory captions and vet notes. The model is Siri AI (Apple's system model) by default, or a provider the owner adds that speaks the OpenAI API protocol. It never decides a health result: findings, citations and "see a vet" warnings still come from the rules. A question that mentions a warning sign is answered by the triage rules without the model, and wording about medicines or doses is removed from model text.
+On top of these, **AI operates the app**. In "Ask Miago" the owner says what to do and Miago does it at once, showing each action with its result and an Undo. It also answers care questions from the pet's record, gives its own view and advice on health results (labelled as AI-generated), gives a second opinion on breed from the photo and drafts memory captions and vet notes. The model is Siri AI (Apple's system model) by default, or a provider the owner adds that speaks the OpenAI API protocol.
+
+Two things stay outside AI control, in code: the rules-based urgent and same-day vet warnings are always shown and cannot be downgraded or deleted by AI, and AI cannot invent or change a medicine dose or log a dose beyond the schedule. Without a model, the manual screens and everything rules-based keep working. See [docs/decisions.md](docs/decisions.md).
 
 ## Build and run
 
@@ -45,7 +47,7 @@ Or open `Miago.xcodeproj` in Xcode and run the `Miago` scheme.
 xcodebuild -project Miago.xcodeproj -scheme Miago -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test
 ```
 
-`MiagoKit` holds the rules engines (nutrition, body condition, life stages, vaccine plan, dose schedules, symptom triage, health assessment, reminder scheduling), the model layer (provider validation, OpenAI-protocol coding, prompts, and the screens that keep medicine wording out and route warning signs to the rules) and their tests. `MiagoTests` covers the app's own logic, including notification planning, data export and import, localisation and the breed decision rules. `MiagoUITests` drives the main flows.
+`MiagoKit` holds the rules engines (nutrition, body condition, life stages, vaccine plan, dose schedules, symptom triage, health assessment, reminder scheduling), the model layer (provider validation, OpenAI-protocol coding, prompts, the action catalogue and parser, and the guards for doses and warnings) and their tests. `MiagoTests` covers the app's own logic, including notification planning, data export and import, localisation and the breed decision rules. `MiagoUITests` drives the main flows.
 
 The iPhone Duo is checked separately on the iPhone Duo simulator: `DuoAuditUITests` opens every screen in each posture (folded and unfolded, in portrait, upside down and both landscapes), saves a screenshot and reports anything off-screen, under the system strip or across the fold. The procedure is in [CLAUDE.md](CLAUDE.md).
 
