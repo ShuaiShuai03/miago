@@ -103,6 +103,13 @@ private struct AssessmentResultContent: View {
         return sources
     }
 
+    private var plainFindings: [String] {
+        (findings(.urgent) + findings(.watch) + findings(.onTrack)).map { finding in
+            let copy = FindingText.copy(finding, context: words)
+            return "\(FindingText.statusLabel(finding.status)): \(copy.title). \(copy.summary)"
+        }
+    }
+
     private var needsWeight: Bool {
         missingSources.contains(.weights)
     }
@@ -127,6 +134,9 @@ private struct AssessmentResultContent: View {
                     tone: .neutral
                 )
                 .accessibilityIdentifier("assessment.guidance")
+                if !plainFindings.isEmpty {
+                    PlainWordsCard(pet: pet, recordID: record.id, findings: plainFindings)
+                }
             }
         } leading: {
             if isSparse {

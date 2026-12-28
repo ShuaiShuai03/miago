@@ -21,6 +21,7 @@ struct LaunchOptions: Sendable {
 struct MiagoApp: App {
     @State private var settings: AppSettings
     @State private var syncState: SyncState
+    @State private var modelService: ModelService
     @Environment(\.scenePhase) private var scenePhase
     private let container: ModelContainer
     private let options: LaunchOptions
@@ -47,6 +48,11 @@ struct MiagoApp: App {
                 SampleData.seed(seed, into: context)
             }
         }
+        let modelService = ModelService(settings: ModelSettings(defaults: defaults, keys: options.inMemory ? MemoryProviderKeyStore() as ProviderKeyStore : KeychainProviderKeyStore()))
+        #if DEBUG
+        ModelDebug.configure(modelService, inMemory: options.inMemory)
+        #endif
+        _modelService = State(initialValue: modelService)
         _settings = State(initialValue: settings)
         _syncState = State(initialValue: result.syncState)
     }
@@ -57,6 +63,7 @@ struct MiagoApp: App {
                 .id(settings.language)
                 .environment(\.locale, LanguageSwitch.locale(for: settings.language))
                 .environment(settings)
+                .environment(modelService)
                 .environment(\.syncState, syncState)
                 .preferredColorScheme(settings.appearance.colorScheme)
                 .tint(.mAccent)

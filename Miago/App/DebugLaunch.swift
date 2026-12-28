@@ -59,6 +59,8 @@ enum DebugLaunch {
         case "inMemory": return .inMemory
         case "settings": return .settings
         case "settingsAI": return .settingsAI
+        case "settingsModel": return .settingsModel
+        case "askMiago": return .askMiago
         case "settingsReferences": return .settingsReferences
         case "settingsNotifications": return .settingsNotifications
         case "settingsData": return .settingsData
@@ -88,6 +90,9 @@ enum DebugLaunch {
         case "dayEntry": return .dayEntry
         case "addDocument": return .addDocument
         case "language": return .language
+        case "addProvider": return .editProvider(nil)
+        case "editProvider": return .editProvider(ModelDebug.sampleProviderID)
+        case "providerConsent": return .providerConsent(ModelDebug.sampleProviderID)
         case "addPet": return .addPet(preparing: false)
         case "addPetPreparing": return .addPet(preparing: true)
         case "identifyBreed": return pet.map { .identifyBreed(pet: $0.id) }

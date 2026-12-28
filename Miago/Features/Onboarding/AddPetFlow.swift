@@ -19,6 +19,7 @@ enum AddPetStep: Hashable, Sendable {
     case limits
     case details
     case notifications
+    case modelSetup
 }
 
 struct FlowCloseButton: View {
@@ -37,6 +38,7 @@ struct FlowCloseButton: View {
 private struct NewPetFlow: View {
     @Environment(AppRouter.self) private var router
     @Environment(AppSettings.self) private var settings
+    @Environment(ModelService.self) private var model
     @Environment(\.modelContext) private var context
     @State private var draft = AddPetDraft()
     @State private var path: [AddPetStep] = []
@@ -71,7 +73,15 @@ private struct NewPetFlow: View {
                     onContinue: continueFromDetails,
                     onNotificationsDone: { asked in
                         if asked { settings.notificationsAsked = true }
-                        finish()
+                        finishOrOfferModel()
+                    },
+                    siriStatus: model.siriStatus,
+                    onModelSetupDone: { addsProvider in
+                        model.settings.setupPromptShown = true
+                        if finish(), addsProvider {
+                            router.push(.settingsModel)
+                            router.replaceSheet(with: .editProvider(nil))
+                        }
                     }
                 )
             }
@@ -158,22 +168,33 @@ private struct NewPetFlow: View {
     private func continueFromDetails() {
         saveFailed = false
         if settings.notificationsAsked {
-            finish()
+            finishOrOfferModel()
         } else {
             path.append(.notifications)
         }
     }
 
-    private func finish() {
+    private func finishOrOfferModel() {
+        if model.shouldOfferSetup, draft.details(unit: settings.weightUnit) != nil {
+            path.append(.modelSetup)
+        } else {
+            finish()
+        }
+    }
+
+    @discardableResult
+    private func finish() -> Bool {
         guard let details = draft.details(unit: settings.weightUnit) else {
-            path.removeAll { $0 == .notifications }
-            return
+            path.removeAll { $0 == .notifications || $0 == .modelSetup }
+            return false
         }
         do {
             try OnboardingCompletion.finish(details, in: context, settings: settings)
             router.cover = nil
+            return true
         } catch {
             saveFailed = true
+            return false
         }
     }
 
@@ -187,7 +208,7 @@ private struct NewPetFlow: View {
             path = [.suggestion]
         case "limits":
             path = [.limits]
-        case "details", "picker", "notifications":
+        case "details", "picker", "notifications", "modelSetup":
             if let photo {
                 draft.startAnalysis(of: photo)
                 let outcome = await BreedIdentifierFactory.make().identify(photo)
@@ -202,6 +223,10 @@ private struct NewPetFlow: View {
                 if draft.species == nil { draft.species = .dog }
                 draft.name = "Biscuit"
                 path = [.details, .notifications]
+            } else if step == "modelSetup" {
+                if draft.species == nil { draft.species = .dog }
+                draft.name = "Biscuit"
+                path = [.details, .modelSetup]
             } else {
                 path = [.details]
                 if step == "picker" { openPicker(.current, leadsToDetails: false) }
@@ -221,6 +246,8 @@ private struct NewPetStepView: View {
     let onChooseBreed: () -> Void
     let onContinue: () -> Void
     let onNotificationsDone: (Bool) -> Void
+    let siriStatus: SiriAIStatus
+    let onModelSetupDone: (_ addsProvider: Bool) -> Void
 
     var body: some View {
         switch step {
@@ -247,6 +274,13 @@ private struct NewPetStepView: View {
                 petName: draft.trimmedName,
                 saveFailed: saveFailed,
                 onFinish: onNotificationsDone
+            )
+        case .modelSetup:
+            ModelSetupStep(
+                status: siriStatus,
+                saveFailed: saveFailed,
+                onAddProvider: { onModelSetupDone(true) },
+                onSkip: { onModelSetupDone(false) }
             )
         }
     }

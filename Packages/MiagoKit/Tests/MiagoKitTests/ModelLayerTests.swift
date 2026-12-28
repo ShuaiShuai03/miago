@@ -16,15 +16,11 @@ import Testing
         #expect(try provider("https://api.example.com:8443/v1").endpoint().host == "api.example.com")
     }
 
-    @Test func plainHTTPIsOnlyAcceptedOnTheLocalNetwork() throws {
-        #expect(provider("http://api.example.com/v1").issues == [.insecureAddress])
-        #expect(provider("http://8.8.8.8/v1").issues == [.insecureAddress])
-        #expect(provider("http://172.32.0.1/v1").issues == [.insecureAddress])
-        for local in ["http://localhost:11434/v1", "http://192.168.1.20:1234/v1", "http://10.0.0.5/v1", "http://172.20.1.1/v1", "http://mac-mini.local:8080/v1", "http://127.0.0.1:8080"] {
-            let endpoint = try provider(local).endpoint()
-            #expect(endpoint.isLocalNetwork)
+    @Test func plainHTTPIsNeverAccepted() {
+        for address in ["http://api.example.com/v1", "http://8.8.8.8/v1", "http://localhost:11434/v1", "http://192.168.1.20:1234/v1", "http://mac-mini.local:8080/v1"] {
+            #expect(provider(address).issues == [.insecureAddress])
         }
-        #expect(try provider("https://api.example.com/v1").endpoint().isLocalNetwork == false)
+        #expect(provider("https://192.168.1.20:1234/v1").isComplete)
     }
 
     @Test func incompleteOrUnsafeEntriesAreReported() {

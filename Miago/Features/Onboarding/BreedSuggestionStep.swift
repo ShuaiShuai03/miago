@@ -279,6 +279,7 @@ private struct BreedResultView: View {
                 BreedCandidateRow(candidate: candidate)
             }
         }
+        SecondOpinionCard(photo: photo, species: species, candidates: candidates)
     }
 
     @ViewBuilder private func matchGuidance(species: Species) -> some View {
@@ -326,6 +327,7 @@ private struct BreedResultView: View {
                     BreedCandidateRow(candidate: candidate)
                 }
             }
+            SecondOpinionCard(photo: photo, species: species, candidates: candidates)
         }
     }
 

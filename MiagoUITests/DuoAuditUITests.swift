@@ -77,7 +77,20 @@ final class DuoAuditUITests: XCTestCase {
         Screen(name: "onboarding-limits-nav", arguments: ["-MiagoPet", "Mochi", "-MiagoOpen", "sheet:addPet", "-MiagoOnboardingStep", "result", "-MiagoOnboardingPhoto", "SampleCorgi", "-MiagoBreedOutcome", "match"], taps: ["How suggestions work"]),
         Screen(name: "settings-ai-nav", arguments: ["-MiagoPet", "Mochi", "-MiagoOpen", "settings"], taps: ["AI and privacy"]),
         Screen(name: "health-records-nav", arguments: ["-MiagoPet", "Mochi", "-MiagoTab", "health"], taps: ["Vaccines and treatments", "FPV"]),
-        Screen(name: "onboarding-preparing", arguments: ["-MiagoPet", "Mochi", "-MiagoOpen", "sheet:addPetPreparing"])
+        Screen(name: "onboarding-preparing", arguments: ["-MiagoPet", "Mochi", "-MiagoOpen", "sheet:addPetPreparing"]),
+        Screen(name: "settings-model", arguments: ["-MiagoPet", "Mochi", "-MiagoOpen", "settingsModel", "-MiagoModelProvider", "listed"]),
+        Screen(name: "sheet-addprovider", arguments: ["-MiagoPet", "Mochi", "-MiagoOpen", "sheet:addProvider"]),
+        Screen(name: "sheet-editprovider", arguments: ["-MiagoPet", "Mochi", "-MiagoOpen", "sheet:editProvider", "-MiagoModelProvider", "selected"]),
+        Screen(name: "sheet-providerconsent", arguments: ["-MiagoPet", "Mochi", "-MiagoOpen", "sheet:providerConsent", "-MiagoModelProvider", "unconsented"]),
+        Screen(name: "ask-start", arguments: ["-MiagoPet", "Mochi", "-MiagoTab", "health", "-MiagoOpen", "askMiago"]),
+        Screen(name: "ask-answer-nav", arguments: ["-MiagoPet", "Mochi", "-MiagoTab", "health", "-MiagoOpen", "askMiago"], taps: ["What should Mochi weigh?"]),
+        Screen(name: "ask-off", arguments: ["-MiagoPet", "Mochi", "-MiagoTab", "health", "-MiagoOpen", "askMiago", "-MiagoModel", "off"]),
+        Screen(name: "health-assessmentresult-off", arguments: ["-MiagoPet", "Mochi", "-MiagoTab", "health", "-MiagoOpen", "assessmentResult", "-MiagoModel", "off"]),
+        Screen(name: "health-assessmentresult-failed", arguments: ["-MiagoPet", "Mochi", "-MiagoTab", "health", "-MiagoOpen", "assessmentResult", "-MiagoModel", "fail", "-MiagoModelProvider", "selected"]),
+        Screen(name: "health-vetsummary-draft-nav", arguments: ["-MiagoPet", "Mochi", "-MiagoTab", "health", "-MiagoOpen", "vetSummary"], taps: ["Draft a note"]),
+        Screen(name: "sheet-addmemory-draft-nav", arguments: ["-MiagoPet", "Mochi", "-MiagoOpen", "sheet:addMemory"], taps: ["Draft a caption"]),
+        Screen(name: "onboarding-secondopinion-nav", arguments: ["-MiagoPet", "Mochi", "-MiagoOpen", "sheet:addPet", "-MiagoOnboardingStep", "result", "-MiagoOnboardingPhoto", "SampleCorgi", "-MiagoBreedOutcome", "match"], taps: ["Ask for a second opinion"]),
+        Screen(name: "onboarding-modelsetup", arguments: ["-MiagoPet", "Mochi", "-MiagoOpen", "sheet:addPet", "-MiagoOnboardingStep", "modelSetup", "-MiagoOnboardingPhoto", "SampleCorgi", "-MiagoBreedOutcome", "match", "-MiagoModel", "off"])
     ]
 
     private struct Geometry {

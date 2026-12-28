@@ -105,6 +105,24 @@ struct SmallButtonStyle: ButtonStyle {
     }
 }
 
+struct SmallOutlineButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.mSubheadlineEmphasized)
+            .foregroundStyle(.mTextPrimary)
+            .padding(.horizontal, Space.s12)
+            .frame(minHeight: 34)
+            .background(.mCard, in: Capsule())
+            .overlay { Capsule().strokeBorder(Color.mBorderStrong, lineWidth: 1) }
+            .opacity(configuration.isPressed ? 0.7 : 1)
+            .contentShape(Capsule().inset(by: -5))
+    }
+}
+
+extension ButtonStyle where Self == SmallOutlineButtonStyle {
+    static var miagoSmallOutline: SmallOutlineButtonStyle { SmallOutlineButtonStyle() }
+}
+
 extension ButtonStyle where Self == SmallButtonStyle {
     static var miagoSmall: SmallButtonStyle { SmallButtonStyle() }
     static func miagoSmall(_ tone: Tone) -> SmallButtonStyle { SmallButtonStyle(tone: tone) }

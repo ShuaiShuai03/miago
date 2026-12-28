@@ -26,6 +26,8 @@ struct VetSummaryScreen: View {
 private struct VetSummaryBody: View {
     let pet: Pet
     @Environment(AppSettings.self) private var settings
+    @Environment(ModelService.self) private var model
+    @State private var draft: DraftState = .idle
     @State private var reasonText: String
     @State private var pdfURL: URL?
     @State private var isPreparing = true
@@ -40,6 +42,12 @@ private struct VetSummaryBody: View {
     var body: some View {
         let content = VetSummary.make(pet: pet, reason: reasonText, settings: settings)
         ScreenScroll(spacing: Space.s16) {
+            if model.isReady {
+                DraftNoteCard(state: draft, modelName: model.modelName, onDraft: draftNote, onUse: { text in
+                    reasonText = text
+                    draft = .idle
+                }, onDiscard: { draft = .idle })
+            }
             card(content)
             if pdfFailed {
                 BannerView(
@@ -82,6 +90,21 @@ private struct VetSummaryBody: View {
                 pdfFailed = true
             }
             isPreparing = false
+        }
+    }
+
+    private func draftNote() {
+        guard !draft.isWorking else { return }
+        draft = .working
+        let record = PetRecordText.lines(pet: pet, settings: settings).map(\.text)
+        let reason = reasonText.trimmingCharacters(in: .whitespacesAndNewlines)
+        let task = ModelTask.draftVetNote(petName: pet.name, reason: reason.isEmpty ? nil : reason, record: record)
+        let allowed = PetRecordText.allowedNames(pet: pet)
+        Task {
+            switch await model.run(task, allowedNames: allowed) {
+            case .success(let text): draft = .drafted(text)
+            case .failure(let failure): draft = .failed(failure)
+            }
         }
     }
 

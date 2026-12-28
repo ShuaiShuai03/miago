@@ -50,6 +50,7 @@ private struct HealthContent: View {
                 checkCard
                 if !isRemembered {
                     symptomBanner
+                    askBanner
                 }
             }
         } trailing: {
@@ -233,6 +234,39 @@ private struct HealthContent: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("health.symptomCheck")
+    }
+
+    private var askBanner: some View {
+        Button {
+            router.push(.askMiago)
+        } label: {
+            HStack(spacing: Space.s12) {
+                Image(systemName: "sparkles")
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(Tone.accent.foreground)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: Space.s2) {
+                    Text("Ask Miago")
+                        .font(.mSubheadlineEmphasized)
+                        .foregroundStyle(.mTextPrimary)
+                    Text("Questions about \(pet.name)’s care, answered from the record and the guidelines.")
+                        .font(.mFootnote)
+                        .foregroundStyle(.mTextSecondary)
+                }
+                .multilineTextAlignment(.leading)
+                Spacer(minLength: Space.s8)
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Tone.accent.foreground)
+                    .accessibilityHidden(true)
+            }
+            .padding(Space.s16)
+            .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
+            .background(Tone.accent.background, in: RoundedRectangle(cornerRadius: Radius.r20, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: Radius.r20, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("health.askMiago")
     }
 
     private var trends: some View {

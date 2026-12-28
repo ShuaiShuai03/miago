@@ -124,6 +124,8 @@ struct RouteDestination: View {
         case .inMemory: InMemoryScreen()
         case .settings: SettingsScreen()
         case .settingsAI: SettingsAIScreen()
+        case .settingsModel: SettingsModelScreen()
+        case .askMiago: AskMiagoScreen()
         case .settingsReferences: SettingsReferencesScreen()
         case .settingsNotifications: SettingsNotificationsScreen()
         case .settingsData: SettingsDataScreen()
@@ -154,6 +156,8 @@ struct SheetDestination: View {
         case .dayEntry: DayEntrySheet().miagoSheet()
         case .addDocument: AddDocumentSheet().miagoSheet(detents: [.medium, .large])
         case .language: LanguageSheet().miagoSheet(detents: [.medium])
+        case .editProvider(let id): ProviderSheet(providerID: id).miagoSheet()
+        case .providerConsent(let id): ProviderConsentSheet(providerID: id).miagoSheet()
         case .addPet(let preparing): AddPetFlow(preparing: preparing)
         case .identifyBreed(let pet): IdentifyBreedFlow(petID: pet)
         }

@@ -29,6 +29,8 @@ enum Route: Hashable, Sendable {
     case inMemory
     case settings
     case settingsAI
+    case settingsModel
+    case askMiago
     case settingsReferences
     case settingsNotifications
     case settingsData
@@ -63,6 +65,8 @@ enum SheetRoute: Identifiable, Hashable, Sendable {
     case dayEntry
     case addDocument
     case language
+    case editProvider(UUID?)
+    case providerConsent(UUID)
     case addPet(preparing: Bool)
     case identifyBreed(pet: UUID)
 

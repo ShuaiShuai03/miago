@@ -28,6 +28,9 @@ struct MemoryForm: View {
     let isLetter: Bool
     var onDone: () -> Void
     @Environment(\.modelContext) private var context
+    @Environment(AppSettings.self) private var settings
+    @Environment(ModelService.self) private var model
+    @State private var draft: DraftState = .idle
     @State private var caption: String
     @State private var date: Date
     @State private var photo: Data?
@@ -125,6 +128,9 @@ struct MemoryForm: View {
                 .padding(.vertical, Space.s12)
                 .accessibilityIdentifier("memory.caption")
         }
+        if model.isReady {
+            DraftCaptionRow(state: draft, modelName: model.modelName, action: draftCaption)
+        }
         VStack(spacing: 0) {
             datePicker(tone: .accent)
             Divider().overlay(Color.mBorder).padding(.leading, Space.s16)
@@ -133,6 +139,27 @@ struct MemoryForm: View {
         }
         .background(.mCard, in: RoundedRectangle(cornerRadius: Radius.r20, style: .continuous))
         .miagoCardShadow()
+    }
+
+    private func draftCaption() {
+        guard !draft.isWorking else { return }
+        draft = .working
+        let calendar = Calendar.current
+        let day = date
+        var record = [VetSummary.identity(pet: pet, now: day, settings: settings)]
+        let sameDay = HealthLog.entries(for: pet, unit: settings.weightUnit).filter { calendar.isDate($0.date, inSameDayAs: day) }
+        record += sameDay.prefix(8).map { $0.detail.isEmpty ? $0.title : "\($0.title), \($0.detail)" }
+        if let stage = pet.lifeStageLabel(now: day) { record.append(stage) }
+        let task = ModelTask.draftCaption(petName: pet.name, day: Fmt.fullDay(day), record: record)
+        Task {
+            switch await model.run(task) {
+            case .success(let text):
+                if !text.isEmpty { caption = text.text }
+                draft = .drafted(text)
+            case .failure(let failure):
+                draft = .failed(failure)
+            }
+        }
     }
 
     private func dateRow(tone: Tone) -> some View {
