@@ -46,6 +46,10 @@ In the Chinese run the ten screens that are reached by tapping a button were che
 - **A real provider.** No request was sent to an OpenAI-protocol service; the provider flow was tested against the stub.
 - **Speed and memory** of Undo snapshots with a large photo library.
 
+## Release
+
+Build 5 was archived from commit `ba96410`, the code the runs above tested, and uploaded to App Store Connect on 2026-12-28. The TestFlight app on the Mac then listed Miago with version 1.0, Build 5, an expiry in 90 days and an Install button, which shows the build finished processing and is offered to that tester. App Store Connect itself was not opened, so the tester groups were not looked at. Nothing was installed.
+
 ## Simulator notes for iOS 27.3
 
 - Typing from a UI test attaches a hardware keyboard for about a second, so a medium-height sheet drops and rises. Two Health tests tapped Save during that movement and missed; they now wait for the button to stop moving. By hand the same steps saved correctly.
