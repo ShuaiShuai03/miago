@@ -40,6 +40,7 @@ private struct PendingImport: Identifiable {
 struct SettingsDataScreen: View {
     @Environment(AppSettings.self) private var settings
     @Environment(AppRouter.self) private var router
+    @Environment(ModelService.self) private var model
     @Environment(\.modelContext) private var context
     @Environment(\.syncState) private var launchSyncState
     @Environment(\.openURL) private var openURL
@@ -282,6 +283,7 @@ struct SettingsDataScreen: View {
     private func deleteEverything() {
         do {
             try DataExport.eraseAll(in: context)
+            model.settings.removeAll()
             settings.selectedPetID = nil
             settings.hasOnboarded = false
             SettingsSignal.postNotificationSettingsChanged()

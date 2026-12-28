@@ -24,6 +24,7 @@ private enum Catalogue {
         "Glasgow Composite Measure Pain Scale, short form",
         "Grief and loss: Paws to Listen",
         "Gunter et al., 2018",
+        "Siri AI",
         "Helsinki Chronic Pain Index",
         "How Will I Know?",
         "Pet Bereavement Toolkit",

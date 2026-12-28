@@ -25628,16 +25628,6 @@
         }
       }
     },
-    "example-model": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "example-model"
-          }
-        }
-      }
-    },
     "female": {
       "localizations": {
         "zh-Hans": {
@@ -25893,16 +25883,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "它的"
-          }
-        }
-      }
-    },
-    "https://api.example.com/v1": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "https://api.example.com/v1"
           }
         }
       }

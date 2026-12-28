@@ -44,7 +44,7 @@ struct ProviderSheet: View {
             }
             VStack(alignment: .leading, spacing: Space.s4) {
                 MiagoField(label: "API address", error: addressError) {
-                    TextField("https://api.example.com/v1", text: $address)
+                    TextField(text: $address, prompt: Text(verbatim: "https://api.example.com/v1")) { Text("API address") }
                         .keyboardType(.URL)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
@@ -55,7 +55,7 @@ struct ProviderSheet: View {
                 }
             }
             MiagoField(label: "Model", error: showsIssues && draft.issues.contains(.missingModel) ? "Enter the model’s name" : nil) {
-                TextField("example-model", text: $modelName)
+                TextField(text: $modelName, prompt: Text(verbatim: "example-model")) { Text("Model") }
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .accessibilityIdentifier("provider.model")

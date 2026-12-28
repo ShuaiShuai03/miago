@@ -76,6 +76,14 @@ final class ModelSettings {
         persist()
     }
 
+    func removeAll() {
+        for provider in providers { keys.removeKey(for: provider.id) }
+        providers = []
+        consentedHosts = [:]
+        choice = .siri
+        persist()
+    }
+
     func grantConsent(_ provider: ModelProvider) {
         guard let host = try? provider.endpoint().host else { return }
         consentedHosts[provider.id] = host

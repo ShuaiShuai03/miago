@@ -199,6 +199,31 @@ nonisolated final class StubModelServer: URLProtocol, @unchecked Sendable {
     }
 }
 
+@Suite struct ModelSettingsEraseTests {
+    @Test func erasingEverythingRemovesProvidersKeysAndConsent() throws {
+        let suite = "model-settings-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let keys = MemoryProviderKeyStore()
+        let settings = ModelSettings(defaults: defaults, keys: keys)
+        let first = ModelProvider(name: "One", address: "https://one.example.test/v1", model: "m1")
+        let second = ModelProvider(name: "Two", address: "https://two.example.test/v1", model: "m2")
+        settings.save(first, key: "k1")
+        settings.save(second, key: "k2")
+        settings.grantConsent(second)
+        settings.select(.provider(second.id))
+        settings.removeAll()
+        #expect(settings.providers.isEmpty)
+        #expect(settings.choice == .siri)
+        #expect(keys.key(for: first.id) == nil)
+        #expect(keys.key(for: second.id) == nil)
+        let reloaded = ModelSettings(defaults: defaults, keys: keys)
+        #expect(reloaded.providers.isEmpty)
+        #expect(reloaded.choice == .siri)
+        #expect(!reloaded.hasConsent(second))
+    }
+}
+
 @Suite struct KeychainProviderKeyStoreTests {
     @Test func keyRoundTripsAndCanBeReplacedAndRemoved() {
         let store = KeychainProviderKeyStore(service: "miago.tests.\(UUID().uuidString)")
