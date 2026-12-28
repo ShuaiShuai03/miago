@@ -513,6 +513,7 @@ final class HealthUITests: XCTestCase {
         let enabled = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isEnabled == true"), object: save)
         XCTAssertEqual(XCTWaiter().wait(for: [enabled], timeout: 15), .completed)
         capture("add-document-filled")
+        save.waitUntilStill()
         save.tap()
 
         let row = app.buttons.matching(identifier: "records.document").firstMatch

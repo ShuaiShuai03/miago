@@ -6,6 +6,7 @@ Miago (喵狗) is a native iOS app that helps owners care for a cat or dog throu
 
 The first release is built: a native SwiftUI app for iPhone (iOS 26 or later) in English and Simplified Chinese, with all five capabilities below working on-device and AI that can operate the app (optional: everything manual and rules-based works without it). It is in internal TestFlight testing. It has not been submitted to the App Store.
 
+- Testing: [docs/testing-1.0-5.md](docs/testing-1.0-5.md) records what was run for build 5, on which device and OS, and what was not tested.
 - Research: [docs/synthesis.md](docs/synthesis.md) ranks what owners struggle with and ties each point to a feature or to the reason it is left out.
 - Decisions: [docs/decisions.md](docs/decisions.md) records the minimum iOS version, languages, AI model, storage and reference-data choices.
 - Design: a Figma prototype of every first-release screen, with light and dark appearance, larger text sizes, iPhone Duo layouts, and empty, loading, error and permission states.
