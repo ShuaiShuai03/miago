@@ -28,7 +28,7 @@ Native SwiftUI iOS app that helps owners care for a cat or dog through its whole
   Respect safe-area insets on every edge, keep heights flexible (hero images shrink when the height is compact), use one column below 600 pt of content width and two columns from 600 pt, and test at accessibility text sizes.
 - Medical reminders (medicines, vaccines, deworming) and snacks stay separate in data, UI tone and notification urgency.
 - Health output is guidance with a cited source, never a diagnosis, and never suggests medicines or doses.
-- No API keys, no network calls for AI. Secrets never go in source, history or the bundle. Local signing settings live in the ignored `Config/Signing.local.xcconfig`.
+- The language model is Siri AI (Apple's system model through Foundation Models) by default, or a provider the owner adds that speaks the OpenAI API protocol. Miago ships no API key: a provider's key is typed in on the phone and kept in the Keychain. The model only words, answers and drafts; health results, citations and vet warnings still come from `MiagoKit`, and model text is labelled as AI-generated. Secrets never go in source, history or the bundle. Local signing settings live in the ignored `Config/Signing.local.xcconfig`.
 - Never weaken or skip a test to make a change pass.
 
 ## Commands
