@@ -122,6 +122,7 @@ private struct FigureRoom: View {
                     router.present(.addMemory(isLetter: false))
                 } label: {
                     Label("Write in the diary", systemImage: "square.and.pencil")
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 .buttonStyle(.miago(.primary, fullWidth: false))
                 .padding(.top, Space.s8)

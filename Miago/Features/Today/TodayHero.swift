@@ -15,11 +15,20 @@ struct TodayHero: View {
     var minHeight: CGFloat = 340
     var cornerRadius: CGFloat = 0
     @Environment(AppRouter.self) private var router
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     var now: Date = .now
     @State private var textHeight: CGFloat = 0
 
     private var height: CGFloat {
         max(minHeight, textHeight + topInset + Space.s16 * 3)
+    }
+
+    private var figureHeight: CGFloat {
+        dynamicTypeSize.isAccessibilitySize ? max(height, textHeight + topInset + 260) : height
+    }
+
+    private var figureClearance: CGFloat {
+        dynamicTypeSize.isAccessibilitySize ? textHeight + Space.s16 : min(textHeight * 0.72, height * 0.3)
     }
 
     var body: some View {
@@ -44,7 +53,7 @@ struct TodayHero: View {
             StageBackdrop(phase: phase)
             PetFigureView(pet: pet, look: look, phase: phase, framing: .hero)
                 .padding(.top, topInset + Space.s8)
-                .padding(.bottom, min(textHeight * 0.72, height * 0.3))
+                .padding(.bottom, figureClearance)
             LinearGradient(colors: [.black.opacity(0), .black.opacity(0.62)], startPoint: UnitPoint(x: 0.5, y: 0.55), endPoint: .bottom)
                 .allowsHitTesting(false)
             measuredTexts
@@ -52,13 +61,13 @@ struct TodayHero: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .allowsHitTesting(false)
         }
-        .frame(height: height)
+        .frame(height: figureHeight)
         .overlay(alignment: .topTrailing) {
             Button {
                 router.push(.petFigure)
             } label: {
                 Image(systemName: "arrow.up.left.and.arrow.down.right")
-                    .font(.body.weight(.semibold))
+                    .font(.system(size: 17, weight: .semibold))
                     .foregroundStyle(.mTextPrimary)
                     .frame(width: 44, height: 44)
                     .miagoGlass(nil, in: Circle(), fallback: .mCard, interactive: false)

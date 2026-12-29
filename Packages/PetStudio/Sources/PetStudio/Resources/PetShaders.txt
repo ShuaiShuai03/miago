@@ -364,6 +364,6 @@ fragment float4 groundFragment(GroundOut in [[stage_in]], constant Scene &scene 
     float2 q = in.world.xz / float2(1.25, 2.0) + float2(0, 0.05);
     float contact = exp(-dot(q, q) * 1.7);
     float fade = smoothstep(4.6, 1.6, length(in.world.xz));
-    float alpha = (cast * 0.26 + contact * 0.34) * fade;
-    return float4(float3(0.16, 0.09, 0.05) * alpha, alpha);
+    float alpha = (cast * 0.2 + contact * 0.26) * fade;
+    return float4(float3(0.03, 0.014, 0.008) * alpha, alpha);
 }

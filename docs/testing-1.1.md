@@ -1,0 +1,67 @@
+# Test record for Miago 1.1 (7)
+
+Run on 2026-12-29 with Xcode 27.3 (27C47) on macOS 27.3.1, against branch `claude/project-thread-xyhg5k`. 1.1 is built on the code of 1.0 (5), the last build on TestFlight.
+
+## Results
+
+| Command or check | OS | Result |
+|---|---|---|
+| `xcodegen generate` | | Project created, no difference to the committed one |
+| `(cd Packages/MiagoKit && swift test)` | macOS 27.3.1 | 163 passed |
+| `(cd Packages/PetStudio && swift test)` | macOS 27.3.1 | 17 passed |
+| `xcodebuild -project Miago.xcodeproj -scheme Miago -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test` | iOS 27.3 | FULL27 |
+| The same tests in parts on iPhone 17 Pro, iPhone 17 and iPhone 17 Pro Max | iOS 26.2 | All passed: 255 app, 163 engine, 17 3D pet unit tests and the UI tests |
+| Duo audit of the 15 new or changed screens, folded | iOS 27.3 | No layout fault |
+| Duo audit of 9 of them, unfolded tall and wide, folded sideways, and folded in Chinese | iOS 27.3 | One fault found and fixed: the pet room's button crossed the fold |
+| Install 1.1 over a store written by 1.0 (5) | iOS 26.2 | 3 pets and 6 memories kept, 3D pets made and saved |
+
+The destination name in the third command exists only when a simulator called "iPhone 17 Pro" is on the newest installed runtime. This Mac had one on iOS 26.2 only, so one was created for iOS 27.3, set to English like the other test simulators.
+
+Skipped tests are tools that run only on demand: the Duo audit, the device tour, the geometry sweep, the TestFlight install tests and the live dictation test.
+
+## Same photo, simulator result
+
+![Photos and the 3D pets made from them](images/figure-1.1.jpg)
+
+Mochi and Biscuit are the sample pets. The two Labradors were made with the same pet profile, so every difference comes from the photo. Photo sources and licences are in [Tools/PetFigure/Fixtures/SOURCES.md](../Tools/PetFigure/Fixtures/SOURCES.md) and in the app's licence screen.
+
+## What the new tests cover
+
+- **Diary:** write, read, edit, delete, mood, questions, looking back (`DiaryTests`, `DiaryUITests`, `MiagoKitTests/DiaryTests`).
+- **Dictation:** live text in both languages, editing before saving, refused microphone, refused speech recognition, recogniser unavailable, typing while listening (`DictationTests`, `DiaryUITests`).
+- **No recording kept:** no sound file appears after dictation, and no source file uses an API that writes sound (`RecordingIsNeverKeptTests`).
+- **3D pet:** success for cats and dogs, two pets of one breed, each reason for refusing a photo, cancel, remake, remove, damaged data, Reduce Motion, VoiceOver text (`PetStudioTests`, `FigureTests`, `FigureUITests`).
+- **Data:** backup format 2, restoring format 1, Undo, and opening the 1.0 (5) store (`DataExportTests`, `UpgradeTests`).
+
+## Existing tests that changed, and why
+
+- `SmokeTests`: the schema has one more model.
+- `DataExportTests`: the backup format is 2, so "newer than supported" is now 3; the full pet also has a 3D pet and a mood.
+- `CareUITests/testSkippingADoseWithAReason`: scrolls its row clear of the tab bar before tapping. On iPhone Air the bar covered it.
+- `OnboardingUITests/testChooseFromLibraryUsesSystemPickerWithoutPermissionPrompt`: taps the photo by position, because iOS 26 reports photos in the system picker as not hittable.
+
+No test was removed, skipped or made less strict.
+
+## Faults found while testing 1.1, all fixed
+
+- Delete all data crashed Today, which read the photo of a deleted pet.
+- iOS 26: the "open in 3D" button did not react; the keyboard stayed up after a question and covered the button below an emergency answer; bottom bars turned dark over dark photos.
+- iOS 26: freeing the router outside a Swift task aborted in the system's concurrency runtime. It was seen only inside XCTest.
+
+## Not tested
+
+The owner decided that 1.1 ships without a run on a physical iPhone. These parts have only been checked as described:
+
+- **Photo analysis on an iPhone.** The simulator cannot run Apple's Vision requests. The same code ran on this Mac, and simulator runs read those recorded results.
+- **Real speech.** The simulator has no speech model. The permission prompts, the microphone start, the failure message and keeping the typed text were checked with the real recogniser; the text itself with a scripted one.
+- **Drawing speed, heat and battery** on an iPhone. The app draws less fur when a phone cannot keep up.
+- **iCloud sync** of the new data. See "CloudKit" below.
+- The full Duo audit of all screens in all eight postures, and accessibility text sizes beyond Today, the pet room, the diary page, the 3D pet sheet and the story, which were looked at in dark mode with extra-large accessibility text.
+
+## CloudKit
+
+1.1 adds the record type `CD_PetFigure` and the fields `CD_moodRaw` and `CD_promptID` on `CD_Memory`. They must be deployed to the production schema before iCloud sync can carry them. TestFlight builds use the production environment. Until then, records with the new data are expected not to sync, and other records in the same upload may wait with them. UNVERIFIED: this was not tried. Data on the phone is not affected, and sync is off unless the owner turned it on.
+
+## Release
+
+RELEASE
