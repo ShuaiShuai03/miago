@@ -9,13 +9,15 @@ Run on 2026-12-29 with Xcode 27.3 (27C47) on macOS 27.3.1, against branch `claud
 | `xcodegen generate` | | Project created, no difference to the committed one |
 | `(cd Packages/MiagoKit && swift test)` | macOS 27.3.1 | 163 passed |
 | `(cd Packages/PetStudio && swift test)` | macOS 27.3.1 | 17 passed |
-| `xcodebuild -project Miago.xcodeproj -scheme Miago -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test` | iOS 27.3 | FULL27 |
-| The same tests in parts on iPhone 17 Pro, iPhone 17 and iPhone 17 Pro Max | iOS 26.2 | All passed: 255 app, 163 engine, 17 3D pet unit tests and the UI tests |
+| `xcodebuild -project Miago.xcodeproj -scheme Miago -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test` | iOS 27.3 | `TEST SUCCEEDED`, exit code 0: 255 app, 163 engine and 17 3D pet unit tests, and 135 XCTest cases with 0 failures and 8 skipped |
+| The same tests in three parts, without the on-demand tools | iOS 26.2 | All passed: 255 app, 163 engine and 17 3D pet unit tests, and 128 XCTest cases with 0 failures and 1 skipped |
 | Duo audit of the 15 new or changed screens, folded | iOS 27.3 | No layout fault |
 | Duo audit of 9 of them, unfolded tall and wide, folded sideways, and folded in Chinese | iOS 27.3 | One fault found and fixed: the pet room's button crossed the fold |
 | Install 1.1 over a store written by 1.0 (5) | iOS 26.2 | 3 pets and 6 memories kept, 3D pets made and saved |
 
 The destination name in the third command exists only when a simulator called "iPhone 17 Pro" is on the newest installed runtime. This Mac had one on iOS 26.2 only, so one was created for iOS 27.3, set to English like the other test simulators.
+
+The two full test runs used the released code, commit `162fa1c`. The Duo audit and the upgrade check ran on earlier commits of the same day; the later changes were the fur budget, the speech fallback, class cleanup, and Today and the pet room at large text sizes.
 
 Skipped tests are tools that run only on demand: the Duo audit, the device tour, the geometry sweep, the TestFlight install tests and the live dictation test.
 
@@ -64,4 +66,9 @@ The owner decided that 1.1 ships without a run on a physical iPhone. These parts
 
 ## Release
 
-RELEASE
+- Archived from commit `162fa1c`, version 1.1, build 7. The highest build on TestFlight before it was 1.0 (5).
+- Uploaded on 2026-12-29 at 17:38 (UTC+8) with `xcodebuild -exportArchive`, for internal testing only (`testFlightInternalTestingOnly`). Xcode reported "Upload succeeded".
+- TestFlight's email "Miago 喵狗 1.1 (7) for iOS is now available to test." was sent at 17:40. The App Store Connect website was not opened, and the build was not installed on a phone.
+- Not submitted to external testing or App Store review.
+
+The first export stopped with "Copy failed" because Homebrew's `rsync` came first in `PATH` and does not work with the system `rsync` that Xcode calls. Run the export with `PATH=/usr/bin:/bin:/usr/sbin:/sbin`.
