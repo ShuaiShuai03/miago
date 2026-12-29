@@ -156,7 +156,7 @@ nonisolated final class ScriptedBodySource: BodyScanSource, @unchecked Sendable 
     private let lock = NSLock()
     private var task: Task<Void, Never>?
 
-    init(_ script: Script, kind: PetKind, pace: Duration = .milliseconds(90)) {
+    init(_ script: Script, kind: PetKind, pace: Duration = .milliseconds(220)) {
         self.script = script
         self.kind = kind
         self.pace = pace

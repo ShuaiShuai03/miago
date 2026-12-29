@@ -57,7 +57,7 @@ public struct SyntheticBody: Sendable {
         let toCamera = toWorld.inverse
         var joints: [PetJoint: JointPoint] = [:]
         var random = Noise(state: seed &* 31 &+ 17)
-        for (joint, unit) in marks.all {
+        for (joint, unit) in marks.all.sorted(by: { $0.key.rawValue < $1.key.rawValue }) {
             let point = unit * metresPerUnit + offset
             let camera = toCamera.point(point)
             guard camera.z < -0.1 else { continue }

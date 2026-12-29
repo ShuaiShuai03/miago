@@ -57,6 +57,23 @@ struct BodyScanTests {
         #expect(one.earStyle == photo.earStyle && one.furLength == photo.furLength && one.headScale == photo.headScale)
     }
 
+    @Test(arguments: [(PetKind.dog, Float(1.15), Float(0.6), Float(1.2), Float(0.17)), (.dog, 0.95, 1.2, 0.8, 0.25), (.cat, 1, 1, 1, 0.11)])
+    func aSteadyPetIsAcceptedWhereverTheWalkStarts(kind: PetKind, body: Float, leg: Float, girth: Float, unit: Float) throws {
+        let pet = SyntheticBody(shape: Self.shape(kind, body: body, leg: leg, girth: girth), metresPerUnit: unit)
+        var bare = PetShape.base(kind)
+        bare.furLength = -0.15
+        for start in 0..<5 {
+            var scanner = BodyScanner()
+            for index in 0..<160 where !scanner.status.isComplete {
+                let step = Float(index)
+                scanner.add(pet.frame(angle: Float(start) * 1.3 + step * 0.13, height: 0.45 + 0.25 * sin(step), noise: 0.015, seed: UInt64(index + 1 + start * 500), width: 192))
+            }
+            let found = bare.fitted(to: try scanner.result(), style: .exact)
+            #expect(abs(found.legLength / leg - 1) < 0.15)
+            #expect(abs(found.girth / girth - 1) < 0.15)
+        }
+    }
+
     @Test func alwaysStaysWithinWhatTheBodyCanDraw() {
         let odd = [
             BodyScan(date: .now, backLength: 1.2, legLength: 0.05, bodyDepth: 0.9, eyeSpan: 0.03, frames: 30),

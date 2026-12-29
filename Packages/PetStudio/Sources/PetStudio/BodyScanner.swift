@@ -229,7 +229,7 @@ public struct BodyScanner: Sendable {
         let across = Vec2(-direction.y, direction.x)
         let rotation = simd_float3x3(columns: (frame.cameraToWorld.columns.0.xyz, frame.cameraToWorld.columns.1.xyz, frame.cameraToWorld.columns.2.xyz))
         let view = -rotation.columns.2
-        guard simd_length(simd_cross(axis, view)) > 0.6 else { return nil }
+        guard simd_length(simd_cross(axis, view)) > 0.85 else { return nil }
         var widths: [Float] = []
         for t in [Float(0.42), 0.48, 0.54, 0.6] {
             let start = b + line * t
@@ -304,8 +304,8 @@ public struct BodyScanner: Sendable {
     }
 
     public func result(date: Date = .now) throws(BodyScanProblem) -> BodyScan {
-        guard status.canFinish, let back = Self.middle(backs), let leg = Self.middle(legs), let depth = Self.middle(depths) else { throw .notEnough }
-        if back.spread > 0.2 || leg.spread > 0.25 || depth.spread > 0.25 { throw .unsteady }
+        guard status.canFinish, let back = Self.middle(backs), let leg = Self.middle(legs), let depth = Self.middle(depths, at: 0.4) else { throw .notEnough }
+        if back.spread > 0.25 || leg.spread > 0.35 || depth.spread > 0.45 { throw .unsteady }
         func span(_ values: [Float]) -> Float? {
             guard values.count >= 5, let middle = Self.middle(values), middle.spread < 0.35 else { return nil }
             return middle.value
@@ -315,10 +315,10 @@ public struct BodyScanner: Sendable {
         return scan
     }
 
-    static func middle(_ values: [Float]) -> (value: Float, spread: Float)? {
+    static func middle(_ values: [Float], at share: Double = 0.5) -> (value: Float, spread: Float)? {
         guard !values.isEmpty else { return nil }
         let sorted = values.sorted()
-        let value = sorted[sorted.count / 2]
+        let value = sorted[min(sorted.count - 1, Int(Double(sorted.count) * share))]
         let low = sorted[(sorted.count - 1) * 3 / 20], high = sorted[(sorted.count - 1) * 17 / 20]
         return (value, (high - low) / 2 / max(value, 1e-4))
     }
