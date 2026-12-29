@@ -515,6 +515,7 @@ struct AskMiagoScreen: View {
     private func send(_ text: String) {
         guard !session.isWorking else { return }
         fieldFocused = false
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
         pickerItem = nil
         let stage = stage
         Task { await session.send(text, stage: stage) }

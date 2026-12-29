@@ -47,6 +47,57 @@ Changed by the project owner on 2026-12-28. The first decision (2026-12-27) was 
 - Validated pain and quality-of-life questionnaires are licensed instruments. The app links to them and does not reproduce them.
 - Some values in `research-reference-data.md` were read only as search excerpts. Each value is re-read at its primary source before it is coded.
 
+## 6. Pet diary: part of the existing story, not a second place to write
+
+Decided for 1.1 on 2026-12-29.
+
+- **What was there.** `Memory` is the story: photos, captions, milestones and private notes, shown in `MemoriesScreen` and the keepsake book. `DayEntry` rates good and hard days in comfort care. The Quick log note belongs to the health log and can also be copied to the story.
+- **Decision.** A diary page is a `Memory`. The old "New memory" sheet became the diary page, so there is one place to write. `Memory` gained a mood and the id of the question that was asked. `DayEntry` stays as it is, because it feeds the comfort-care pattern.
+- **The question** changes every day and follows what was logged lately (a walk, a vet visit, a treat, the first days at home, a birthday). Comfort care and remembrance have their own quiet questions. The owner writes the page; Miago only offers the first words.
+- **Dictation** uses Apple's Speech framework in Simplified Chinese or English. It runs on the device when the language is supported there and otherwise uses Apple's speech service, which the permission text says. Sound goes from the microphone to the recogniser in memory and is never written to a file.
+- **Mood** is read by word lists in `MiagoKit`, in both languages, not by a language model. It works without AI and only decides how the 3D pet reacts.
+
+## 7. 3D pet: a shared body shaped and painted by the photo, on the device
+
+Decided for 1.1 on 2026-12-29. The code is `Packages/PetStudio`.
+
+### Routes compared
+
+Licences were read in the projects' own licence files and model cards on 2026-12-29. Sizes are the published weight files. UNVERIFIED: the likeness and device columns for the routes that were not built are a judgement from general knowledge of those projects, not from running them.
+
+| Route | Likeness | Can be animated | On an iPhone | Licence | Result |
+|---|---|---|---|---|---|
+| TripoSR (one image to mesh) | Good from the front, soft at the back | No skeleton; a still object | 1.68 GB of weights | MIT, code and weights | No: still object, app size |
+| TRELLIS / TRELLIS.2 | Best of the generators | No skeleton | 3.3 GB / 16.2 GB; the second asks for a 24 GB NVIDIA GPU | MIT; the renderer it uses has its own licence | No: cannot run on a phone |
+| Hunyuan3D 2.1 | Very good | No skeleton | Desktop GPU | Not valid in the EU, UK and South Korea; limits by monthly users | No: licence, size |
+| Stable Fast 3D | Good | No skeleton | Desktop GPU | Free below USD 1M yearly revenue, with registration | No: licence condition, still object |
+| Apple SHARP | Good near the camera angle only | No | Possible | Weights for research only | No: licence |
+| SMAL animal models | Body shape, little coat | Yes | Yes | Non-commercial; training for commercial use is also excluded | No: licence |
+| 3D-Fauna | Rough shape and texture | Yes | Not published for phones | Code MIT; terms of the weights not confirmed | No: likeness |
+| Automatic rigging of a generated mesh (UniRig) | Depends on the mesh | Yes | 8 GB CUDA GPU | MIT code | No: cannot run on a phone |
+| Object Capture (Apple) | Best, from many photos | No | Yes, on some iPhones | Apple SDK | No: needs a still pet and dozens of photos |
+| **Shared skeleton and sculpted body, fitted and painted from the photo** | Face, coat, markings and eye colour come from the photo; the body is an approximation | Yes, by design | Yes; no weights to ship | Own code and Apple frameworks | **Chosen** |
+
+### What the prototype had to prove
+
+- **Finding the pet.** Apple Vision returns 25 joints and an outline for cats and dogs. A close-up that fills the frame gives no joints; adding a margin around the photo fixes that, so the reader retries with margins.
+- **Likeness.** About 250 openly licensed photos of more than a dozen breeds were run through the tool. Pets of one breed with different coats come out clearly different, and a test checks this for two Labradors and two Persians.
+- **Speed.** Fitting and painting one photo takes about 0.2 seconds on an M4 Max Mac, plus Vision. Building the body takes about 0.01 seconds, so only the recipe and the coat are stored (about 1 MB) and the body is rebuilt when shown.
+
+### How it works
+
+1. Vision finds the animal, its joints and its outline. Photos with no pet, another species, several pets, a hidden or turned face, a small face, poor or coloured light or blur are refused with the reason.
+2. The head pose is solved from the eyes, nose and ears, together with eye spacing, muzzle and ears. Legs, tail and girth follow the joints that are visible. The breed only fills in what the photo cannot show, such as short legs in a head-only photo.
+3. The photo's own pixels are projected onto the body. The unseen side is mirrored. The rest grows from the nearest visible coat, with stripes when the forehead shows a tabby.
+4. Metal draws fur, eyes, light and shadow. Breathing, blinking, ears, tail, touch and moods are computed, not recorded. The time of day sets the pose and the light.
+
+### Limits accepted
+
+- It is a likeness, not a scan. From a head-only photo most of the body is an estimate.
+- Collars, harnesses and hands in front of the pet can leave colour on the coat.
+- Hairless and very curly coats are only approximated, and every pet shares one build per species.
+- The iOS Simulator cannot run the Vision requests. Tests and simulator runs read results that the same code recorded on a Mac (`Tools/PetFigure/Fixtures`).
+
 ## Release note: mainland China
 
 Publishing on the China App Store needs an ICP filing by a mainland entity. The owner will handle this later. It affects release, not the build.

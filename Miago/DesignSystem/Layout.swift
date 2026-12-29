@@ -124,6 +124,18 @@ struct GroupLabel: View {
     }
 }
 
+private struct BottomActionsModifier<Actions: View>: ViewModifier {
+    @ViewBuilder var actions: () -> Actions
+    @Environment(\.colorScheme) private var colorScheme
+
+    func body(content: Content) -> some View {
+        content.safeAreaBar(edge: .bottom, spacing: 0) {
+            BottomActionBar(content: actions)
+                .environment(\.colorScheme, colorScheme)
+        }
+    }
+}
+
 struct BottomActionBar<Content: View>: View {
     @ViewBuilder var content: () -> Content
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -192,9 +204,7 @@ struct BottomActionBar<Content: View>: View {
 
 extension View {
     func bottomActions<Actions: View>(@ViewBuilder _ actions: @escaping () -> Actions) -> some View {
-        safeAreaBar(edge: .bottom, spacing: 0) {
-            BottomActionBar(content: actions)
-        }
+        modifier(BottomActionsModifier(actions: actions))
     }
 
     func miagoSheet(detents: Set<PresentationDetent> = [.large]) -> some View {

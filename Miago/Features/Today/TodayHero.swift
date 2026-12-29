@@ -61,9 +61,10 @@ struct TodayHero: View {
                     .font(.body.weight(.semibold))
                     .foregroundStyle(.mTextPrimary)
                     .frame(width: 44, height: 44)
-                    .miagoGlass(nil, in: Circle(), fallback: .mCard)
+                    .miagoGlass(nil, in: Circle(), fallback: .mCard, interactive: false)
+                    .contentShape(Circle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.miagoPressable)
             .accessibilityLabel(Text("Open \(pet.displayName) in 3D"))
             .accessibilityIdentifier("today.openFigure")
             .padding(.top, topInset + Space.s12)

@@ -43,37 +43,28 @@ private struct FigureRoom: View {
         }
     }
 
+    private func stage(_ look: StageLook) -> some View {
+        PetFigureView(pet: pet, look: look, phase: phase, framing: .room)
+    }
+
     private func room(_ look: StageLook) -> some View {
-        ZStack {
+        FoldReader { size, fold in
+            if size.width > size.height {
+                let columns = PageLayout.columns(width: size.width, margin: LayoutMetrics.screenPadding, fold: fold)
+                HStack(spacing: columns.gutter) {
+                    stage(look).frame(width: columns.leading)
+                    panel.frame(width: columns.trailing)
+                }
+                .padding(.horizontal, LayoutMetrics.screenPadding)
+                .frame(maxHeight: .infinity)
+            } else {
+                stage(look)
+                    .safeAreaBar(edge: .bottom, spacing: 0) { panel }
+            }
+        }
+        .background {
             StageBackdrop(phase: phase)
                 .ignoresSafeArea()
-            PetFigureView(pet: pet, look: look, phase: phase, framing: .room)
-        }
-        .safeAreaBar(edge: .bottom, spacing: 0) {
-            VStack(spacing: Space.s4) {
-                Text(verbatim: line)
-                    .font(.mHeadline)
-                    .foregroundStyle(.mTextPrimary)
-                    .multilineTextAlignment(.center)
-                    .accessibilityIdentifier("figure.line")
-                Text(reduceMotion ? "Tap to stroke. Reduce Motion is on, so your pet keeps still." : "Tap or stroke your pet. Drag beside them to look around.")
-                    .font(.mFootnote)
-                    .foregroundStyle(.mTextSecondary)
-                    .multilineTextAlignment(.center)
-                if pet.status != .preparing {
-                    Button {
-                        router.present(.addMemory(isLetter: false))
-                    } label: {
-                        Label("Write in the diary", systemImage: "square.and.pencil")
-                    }
-                    .buttonStyle(.miago(.primary, fullWidth: false))
-                    .padding(.top, Space.s8)
-                    .accessibilityIdentifier("figure.write")
-                }
-            }
-            .padding(.horizontal, LayoutMetrics.screenPadding)
-            .padding(.vertical, Space.s12)
-            .frame(maxWidth: .infinity)
         }
         .navigationTitle(Text(verbatim: pet.displayName.sentenceCased))
         .toolbar {
@@ -113,6 +104,33 @@ private struct FigureRoom: View {
                 if next != phase { phase = next }
             }
         }
+    }
+
+    private var panel: some View {
+        VStack(spacing: Space.s4) {
+            Text(verbatim: line)
+                .font(.mHeadline)
+                .foregroundStyle(.mTextPrimary)
+                .multilineTextAlignment(.center)
+                .accessibilityIdentifier("figure.line")
+            Text(reduceMotion ? "Tap to stroke. Reduce Motion is on, so your pet keeps still." : "Tap or stroke your pet. Drag beside them to look around.")
+                .font(.mFootnote)
+                .foregroundStyle(.mTextSecondary)
+                .multilineTextAlignment(.center)
+            if pet.status != .preparing {
+                Button {
+                    router.present(.addMemory(isLetter: false))
+                } label: {
+                    Label("Write in the diary", systemImage: "square.and.pencil")
+                }
+                .buttonStyle(.miago(.primary, fullWidth: false))
+                .padding(.top, Space.s8)
+                .accessibilityIdentifier("figure.write")
+            }
+        }
+        .padding(.horizontal, LayoutMetrics.screenPadding)
+        .padding(.vertical, Space.s12)
+        .frame(maxWidth: .infinity)
     }
 
     private var line: String {
