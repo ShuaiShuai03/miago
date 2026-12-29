@@ -88,6 +88,41 @@ struct CoatLayout: Sendable {
     }
 }
 
+struct CoatTransfer: Sendable {
+    let layout: CoatLayout
+    private let maps: [Mat4]
+
+    init?(from sculpt: PetSculpt, to painted: PetShape) {
+        let shape = sculpt.shape
+        if shape.bodyLength == painted.bodyLength, shape.legLength == painted.legLength, shape.girth == painted.girth, shape.legThickness == painted.legThickness { return nil }
+        let target = PetSculpt(shape: painted, pose: .stand)
+        layout = CoatLayout(sculpt: target)
+        let girth = painted.girth / shape.girth
+        let limb = painted.legThickness / shape.legThickness
+        maps = Bone.allCases.map { bone in
+            let start = sculpt.canonical[bone], end = target.canonical[bone]
+            let length = simd_length(target.canonical.end(bone) - end.origin) / max(1e-4, simd_length(sculpt.canonical.end(bone) - start.origin))
+            let scale: Vec3 = switch bone {
+            case .pelvis, .spine, .chest: Vec3(girth, girth, length)
+            case .upperArmLeft, .upperArmRight, .forearmLeft, .forearmRight, .handLeft, .handRight, .thighLeft, .thighRight, .shinLeft, .shinRight, .metatarsalLeft, .metatarsalRight, .footLeft, .footRight: Vec3(limb, limb, length)
+            default: Vec3(repeating: 1)
+            }
+            return end * Mat4(scale: scale) * start.inverse
+        }
+    }
+
+    func apply(to vertices: inout [PetVertex]) {
+        for index in vertices.indices {
+            let vertex = vertices[index]
+            var moved = Vec3.zero
+            for slot in 0..<4 where vertex.weights[slot] > 0 {
+                moved += maps[Int(vertex.bones[slot])].point(vertex.canonical) * vertex.weights[slot]
+            }
+            vertices[index].canonical = moved
+        }
+    }
+}
+
 public struct CoatImage: Sendable {
     public var side: Int
     public var pixels: [SIMD4<UInt8>]

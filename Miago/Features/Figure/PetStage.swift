@@ -6,6 +6,7 @@ import SwiftUI
 struct StageLook: Equatable {
     let id: UUID
     let shape: PetShape
+    let painted: PetShape
     let palette: PetPalette
     let coat: CoatSource
 
@@ -22,20 +23,21 @@ struct StageLook: Equatable {
         }
     }
 
-    init(id: UUID, shape: PetShape, palette: PetPalette, coat: CoatSource) {
+    init(id: UUID, shape: PetShape, painted: PetShape, palette: PetPalette, coat: CoatSource) {
         self.id = id
         self.shape = shape
+        self.painted = painted
         self.palette = palette
         self.coat = coat
     }
 
     init?(_ figure: PetFigure?) {
         guard let figure, !figure.isDeleted, let coat = figure.coat, let recipe = FigureStore.recipe(of: figure) else { return nil }
-        self.init(id: figure.id, shape: recipe.shape, palette: recipe.palette, coat: .data(coat))
+        self.init(id: figure.id, shape: recipe.fittedShape, painted: recipe.shape, palette: recipe.palette, coat: .data(coat))
     }
 
     init(_ draft: FigureDraft) {
-        self.init(id: draft.id, shape: draft.shape, palette: draft.look.palette, coat: .image(draft.look.coat, draft.id))
+        self.init(id: draft.id, shape: draft.shape.fitted(to: draft.scan), painted: draft.shape, palette: draft.look.palette, coat: .image(draft.look.coat, draft.id))
     }
 }
 
@@ -266,7 +268,7 @@ final class StageDriver: NSObject, MTKViewDelegate, UIGestureRecognizerDelegate 
                 case .data(let data): CoatImage(data: data)
                 }
                 guard let coat, !Task.isCancelled else { return nil }
-                let build = MeshBuilder.build(shape: key.look.shape, pose: key.pose)
+                let build = MeshBuilder.build(shape: key.look.shape, paintedOn: key.look.painted, pose: key.pose)
                 renderer.load(build, coat: coat, palette: key.look.palette)
                 return (renderer, build)
             }

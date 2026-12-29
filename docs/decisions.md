@@ -75,7 +75,7 @@ Licences were read in the projects' own licence files and model cards on 2026-12
 | SMAL animal models | Body shape, little coat | Yes | Yes | Non-commercial; training for commercial use is also excluded | No: licence |
 | 3D-Fauna | Rough shape and texture | Yes | Not published for phones | Code MIT; terms of the weights not confirmed | No: likeness |
 | Automatic rigging of a generated mesh (UniRig) | Depends on the mesh | Yes | 8 GB CUDA GPU | MIT code | No: cannot run on a phone |
-| Object Capture (Apple) | Best, from many photos | No | Yes, on some iPhones | Apple SDK | No: needs a still pet and dozens of photos |
+| Object Capture (Apple) | Best, from many photos | No | Yes, on iPhones with LiDAR | Apple SDK | No: needs a still pet and dozens of photos |
 | **Shared skeleton and sculpted body, fitted and painted from the photo** | Face, coat, markings and eye colour come from the photo; the body is an approximation | Yes, by design | Yes; no weights to ship | Own code and Apple frameworks | **Chosen** |
 
 ### What the prototype had to prove
@@ -90,6 +90,18 @@ Licences were read in the projects' own licence files and model cards on 2026-12
 2. The head pose is solved from the eyes, nose and ears, together with eye spacing, muzzle and ears. Legs, tail and girth follow the joints that are visible. The breed only fills in what the photo cannot show, such as short legs in a head-only photo.
 3. The photo's own pixels are projected onto the body. The unseen side is mirrored. The rest grows from the nearest visible coat, with stripes when the forehead shows a tabby.
 4. Metal draws fur, eyes, light and shadow. Breathing, blinking, ears, tail, touch and moods are computed, not recorded. The time of day sets the pose and the light.
+
+### Body scan with LiDAR
+
+Added for 1.1 (8) on 2026-12-29, at the owner's request.
+
+- **What it is for.** LiDAR gives distance, not colour. It cannot replace the photo, but it measures what a photo of a face cannot show: how long the back and legs are and how full the body is. The coat, markings, face and eyes still come from the photo.
+- **Which iPhones.** Only those with a LiDAR scanner. Apple's specifications list it for iPhone 18 Pro and not for iPhone Duo (read 2026-12-29). Elsewhere the scan is not offered and nothing else changes.
+- **How.** ARKit gives a depth image with each camera picture. Vision finds the joints and the outline in the picture, and depth turns them into points in metres. Each picture is measured by itself and the middle value of many is kept, so the pet may walk about. A mesh of the room or Object Capture would need it to stay still. A scan whose pictures disagree is refused.
+- **Fitting.** The scan is kept beside the photo's shape in the recipe, so it can be removed or repeated, is in backups and needs no new CloudKit field. The coat is moved with the body, so a white paw stays on the paw.
+- **A drawn pet has a larger head than a real one.** Real proportions are compared with an average pet, not with the drawn body. The averages come from nine side-on photos (six dogs, three cats), which is few. The head counts only half when the size is worked out.
+- **Privacy.** Pictures and depth are measured in memory and dropped. Only seven numbers and a date are kept.
+- **Not verified on a phone.** No LiDAR iPhone was available. Tests use depth images computed from bodies of known shape, with noise and movement; back, legs and girth come back within 15%. UNVERIFIED: how thick fur, black coats and Vision's live joints behave in a real scan.
 
 ### Limits accepted
 

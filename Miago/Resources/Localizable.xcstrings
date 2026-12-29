@@ -30458,16 +30458,6 @@
         }
       }
     },
-    "Made from one photo with Apple’s photo analysis and Miago’s own shapes. It is a likeness, not a scan: what the photo doesn’t show is filled in.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "用一张照片生成，依靠 Apple 的照片分析和 Miago 自己的造型。它是相似的形象，不是扫描件：照片里看不到的部分会自动补全。"
-          }
-        }
-      }
-    },
     "Make": {
       "localizations": {
         "zh-Hans": {
@@ -30984,16 +30974,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "没能保存 3D 宠物"
-          }
-        }
-      }
-    },
-    "The 3D shapes, fur, light and movement are Miago’s own work. Apple’s Vision and Metal frameworks analyse the photo and draw the pet. No third-party 3D model or AI model is used.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "3D 造型、毛发、光照和动作都是 Miago 自己的作品。照片分析和绘制使用 Apple 的 Vision 与 Metal 框架，没有使用第三方 3D 模型或 AI 模型。"
           }
         }
       }
@@ -31564,6 +31544,526 @@
           "stringUnit": {
             "state": "translated",
             "value": "已经说的内容都保留着。点“语音输入”继续，或直接打字。"
+          }
+        }
+      }
+    },
+    "All measured": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部测量完成"
+          }
+        }
+      }
+    },
+    "Approximate, with the coat included. They only shape the 3D pet and are not used for health.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这些是包含毛发的近似值，只用来塑造 3D 宠物，不用于健康判断。"
+          }
+        }
+      }
+    },
+    "Body scan": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "体型扫描"
+          }
+        }
+      }
+    },
+    "Body shape measured": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "体型已测量"
+          }
+        }
+      }
+    },
+    "Body, top to bottom": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "躯干，从背到腹"
+          }
+        }
+      }
+    },
+    "Camera view": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相机画面"
+          }
+        }
+      }
+    },
+    "Fit all of %@ in the picture": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "让%@完整出现在画面里"
+          }
+        }
+      }
+    },
+    "From the nose to the tail, with the paws on the floor.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从鼻子到尾巴都要看到，爪子踩在地上。"
+          }
+        }
+      }
+    },
+    "Front leg": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前腿"
+          }
+        }
+      }
+    },
+    "Fullness of the body": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "身体胖瘦"
+          }
+        }
+      }
+    },
+    "Good, keep going": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "很好，继续"
+          }
+        }
+      }
+    },
+    "Hold the phone at your pet’s height, one to two metres away.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把手机放到和宠物差不多的高度，距离一到两米。"
+          }
+        }
+      }
+    },
+    "It goes on when the camera is available again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相机恢复可用后会继续扫描。"
+          }
+        }
+      }
+    },
+    "It is too dark here": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这里太暗了"
+          }
+        }
+      }
+    },
+    "Kneel down, so the front paws and elbows are in view.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蹲下来，让前爪和前腿上部都在画面里。"
+          }
+        }
+      }
+    },
+    "Length of the back": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "背部长度"
+          }
+        }
+      }
+    },
+    "Length of the legs": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "腿部长度"
+          }
+        }
+      }
+    },
+    "Lower the phone to see the legs": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把手机放低，拍到腿部"
+          }
+        }
+      }
+    },
+    "Made from one photo with Apple’s photo analysis and Miago’s own shapes. It is a likeness, not a scan: what the photo doesn’t show is filled in. On iPhones with a LiDAR scanner you can also measure the body.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用一张照片生成，依靠 Apple 的照片分析和 Miago 自己的造型。它是相似的形象，不是扫描件：照片里看不到的部分会自动补全。在配备激光雷达扫描仪的 iPhone 上，还可以测量体型。"
+          }
+        }
+      }
+    },
+    "Match the real body": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还原真实体型"
+          }
+        }
+      }
+    },
+    "Measured on this iPhone. No picture or video is saved.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在这台 iPhone 上测量，不保存照片或视频。"
+          }
+        }
+      }
+    },
+    "Move a little closer": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再靠近一点"
+          }
+        }
+      }
+    },
+    "Neck to tail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "颈部到尾根"
+          }
+        }
+      }
+    },
+    "Not enough was measured": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测量的数据还不够"
+          }
+        }
+      }
+    },
+    "Nothing was changed. Try again in a moment.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有改动任何内容，请稍后再试。"
+          }
+        }
+      }
+    },
+    "Now show %@’s face": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "现在拍一下%@的脸"
+          }
+        }
+      }
+    },
+    "One to two metres away works best.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一到两米的距离效果最好。"
+          }
+        }
+      }
+    },
+    "Point the camera at %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把相机对准%@"
+          }
+        }
+      }
+    },
+    "Scan again": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新扫描"
+          }
+        }
+      }
+    },
+    "Scan paused": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扫描已暂停"
+          }
+        }
+      }
+    },
+    "Scan progress": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扫描进度"
+          }
+        }
+      }
+    },
+    "Scan the body": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扫描体型"
+          }
+        }
+      }
+    },
+    "Scan the body again": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新扫描体型"
+          }
+        }
+      }
+    },
+    "Size of the head": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "头部大小"
+          }
+        }
+      }
+    },
+    "Step back a little": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "往后退一点"
+          }
+        }
+      }
+    },
+    "The body can only be measured while your pet stands. A treat held up often helps.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宠物站着时才能测量身体，举起一块零食通常很管用。"
+          }
+        }
+      }
+    },
+    "The face shows how large the head is next to the body.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拍到脸部，才能知道头和身体的比例。"
+          }
+        }
+      }
+    },
+    "The measurements don’t agree": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测量结果前后不一致"
+          }
+        }
+      }
+    },
+    "The scan needs the camera and the LiDAR scanner. Nothing is recorded.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扫描需要使用相机和激光雷达扫描仪，不会录制任何内容。"
+          }
+        }
+      }
+    },
+    "The scan stopped": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扫描已停止"
+          }
+        }
+      }
+    },
+    "Turn on a light. The scanner sees in the dark, but Miago also needs to recognise your pet.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请开灯。扫描仪在暗处也能测距，但 Miago 还需要认出你的宠物。"
+          }
+        }
+      }
+    },
+    "Use the photo only": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只用照片"
+          }
+        }
+      }
+    },
+    "Use this body shape": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用这个体型"
+          }
+        }
+      }
+    },
+    "Use what is measured": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用已测量的数据"
+          }
+        }
+      }
+    },
+    "Wait until %@ stands": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等%@站起来"
+          }
+        }
+      }
+    },
+    "Walk around your pet with this iPhone. Its LiDAR scanner measures the back, the legs and how full the body is.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拿着这台 iPhone 绕宠物走一圈，激光雷达扫描仪会测量背长、腿长和身体胖瘦。"
+          }
+        }
+      }
+    },
+    "Walk slowly around %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "绕着%@慢慢走"
+          }
+        }
+      }
+    },
+    "Walk slowly around your pet while they stand, with the whole body in view.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "趁宠物站着，绕着它慢慢走，让整个身体都在画面里。"
+          }
+        }
+      }
+    },
+    "You can put the phone down.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可以放下手机了。"
+          }
+        }
+      }
+    },
+    "Your pet may have been running or partly hidden. Wait until they stand still, then scan again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宠物可能在跑动或被挡住了一部分。等它站稳后再扫描一次。"
+          }
+        }
+      }
+    },
+    "Your pet may move. Keep the whole body in view.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宠物可以走动，让整个身体保持在画面里就好。"
+          }
+        }
+      }
+    },
+    "The 3D shapes, fur, light and movement are Miago’s own work. Apple’s Vision, ARKit and Metal frameworks analyse the photo, measure the body and draw the pet. No third-party 3D model or AI model is used.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3D 造型、毛发、光照和动作都是 Miago 自己的作品。照片分析、体型测量和绘制使用 Apple 的 Vision、ARKit 与 Metal 框架，没有使用第三方 3D 模型或 AI 模型。"
           }
         }
       }

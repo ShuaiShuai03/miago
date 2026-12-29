@@ -32,6 +32,7 @@ private struct FigureMakerView: View {
     @State private var cameraDenied = false
     @State private var isSaving = false
     @State private var saveFailed = false
+    @State private var isScanning = false
     @ScaledMetric(relativeTo: .body) private var photoHeight: CGFloat = 280
 
     private var tone: Tone { pet.status == .remembered || pet.status == .comfortCare ? .memorial : .accent }
@@ -54,7 +55,10 @@ private struct FigureMakerView: View {
         .onAppear {
             if photo == nil { photo = PhotoCodec.image(from: pet.photo) }
         }
-        .onDisappear { studio.cancel() }
+        .onDisappear { if !isScanning { studio.cancel() } }
+        .fullScreenCover(isPresented: $isScanning) {
+            BodyScanView(pet: pet) { studio.setScan($0) }
+        }
         .interactiveDismissDisabled(isSaving)
     }
 
@@ -266,6 +270,13 @@ private struct FigureMakerView: View {
             .accessibilityIdentifier("figure.furLength")
         }
         .miagoCard()
+        if draft.scan != nil || BodyScanController.isSupported {
+            BodyScanCard(scan: draft.scan) {
+                isScanning = true
+            } onRemove: {
+                studio.setScan(nil)
+            }
+        }
         Button {
             keep()
         } label: {
@@ -297,6 +308,43 @@ private struct FigureMakerView: View {
             isSaving = false
             if saved != nil { dismiss() } else { saveFailed = true }
         }
+    }
+}
+
+private struct BodyScanCard: View {
+    let scan: BodyScan?
+    let onScan: () -> Void
+    let onRemove: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.s12) {
+            Text(scan == nil ? "Match the real body" : "Body shape measured")
+                .font(.mSubheadlineEmphasized)
+                .foregroundStyle(.mTextPrimary)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier(scan == nil ? "figure.scanOffer" : "figure.scanned")
+            if let scan {
+                BodyScanSummary(scan: scan)
+            } else {
+                Text("Walk around your pet with this iPhone. Its LiDAR scanner measures the back, the legs and how full the body is.")
+                    .font(.mSubheadline)
+                    .foregroundStyle(.mTextSecondary)
+            }
+            if BodyScanController.isSupported {
+                Button(action: onScan) {
+                    Label(scan == nil ? "Scan the body" : "Scan again", systemImage: "viewfinder")
+                }
+                .buttonStyle(.miagoTonal)
+                .accessibilityIdentifier("figure.scan")
+            }
+            if scan != nil {
+                Button("Use the photo only", action: onRemove)
+                    .buttonStyle(.miagoPlain)
+                    .accessibilityIdentifier("figure.removeScan")
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .miagoCard()
     }
 }
 

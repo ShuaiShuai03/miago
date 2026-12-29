@@ -127,7 +127,7 @@ public struct VisionPhotoReader: PetPhotoReader {
         (.tailTop, .tailTop), (.tailMiddle, .tailMiddle), (.tailBottom, .tailBottom)
     ]
 
-    private static func convert(_ points: [VNAnimalBodyPoseObservation.JointName: VNRecognizedPoint], padding: Double) -> [PetJoint: JointPoint] {
+    static func convert(_ points: [VNAnimalBodyPoseObservation.JointName: VNRecognizedPoint], padding: Double) -> [PetJoint: JointPoint] {
         var result: [PetJoint: JointPoint] = [:]
         for (name, joint) in names {
             guard let point = points[name] else { continue }
@@ -139,7 +139,7 @@ public struct VisionPhotoReader: PetPhotoReader {
         return result
     }
 
-    private static func instances(_ result: VNInstanceMaskObservation, joints: [PetJoint: JointPoint]) -> IndexSet {
+    static func instances(_ result: VNInstanceMaskObservation, joints: [PetJoint: JointPoint]) -> IndexSet {
         guard result.allInstances.count > 1 else { return result.allInstances }
         let buffer = result.instanceMask
         CVPixelBufferLockBaseAddress(buffer, .readOnly)

@@ -10,9 +10,10 @@ public struct PetBuild: Sendable {
 }
 
 public enum MeshBuilder {
-    public static func build(shape: PetShape, pose: PetPose, cell: Float = 0.075) -> PetBuild {
+    public static func build(shape: PetShape, paintedOn painted: PetShape? = nil, pose: PetPose, cell: Float = 0.075) -> PetBuild {
         let sculpt = PetSculpt(shape: shape, pose: pose)
-        let coat = CoatLayout(sculpt: sculpt)
+        let coatMap = painted.flatMap { CoatTransfer(from: sculpt, to: $0) }
+        let coat = coatMap?.layout ?? CoatLayout(sculpt: sculpt)
         var (points, indices) = SurfaceExtractor.extract(sculpt, cell: cell)
         let head = sculpt.skeleton[.head]
         let headInverse = Mat4(scale: Vec3(repeating: 1 / sculpt.skeleton.dimensions.headScale)) * head.inverse
@@ -53,6 +54,7 @@ public enum MeshBuilder {
         }
         mesh.furIndexCount = mesh.indices.count
         if shape.kind == .cat { addWhiskers(sculpt, &mesh) }
+        if let coatMap { coatMap.apply(to: &mesh.vertices) }
         mesh.height = mesh.vertices.reduce(0) { max($0, $1.position.y) }
         mesh.headCenter = head.origin
         return PetBuild(mesh: mesh, shape: shape, pose: pose, sculpt: sculpt, coat: coat)

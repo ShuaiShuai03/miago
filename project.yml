@@ -13,7 +13,7 @@ settings:
   base:
     SWIFT_VERSION: "6.0"
     MARKETING_VERSION: "1.1"
-    CURRENT_PROJECT_VERSION: "7"
+    CURRENT_PROJECT_VERSION: "8"
     TARGETED_DEVICE_FAMILY: "1"
     IPHONEOS_DEPLOYMENT_TARGET: "26.0"
     ENABLE_USER_SCRIPT_SANDBOXING: YES
@@ -43,7 +43,7 @@ targets:
         CFBundleLocalizations: [en, zh-Hans]
         ITSAppUsesNonExemptEncryption: false
         LSApplicationCategoryType: public.app-category.lifestyle
-        NSCameraUsageDescription: Miago uses the camera to take a photo of your pet. Photos are analysed on this iPhone and are not uploaded.
+        NSCameraUsageDescription: Miago uses the camera to take a photo of your pet and, on iPhones with a LiDAR scanner, to measure your pet’s body for the 3D pet. This happens on this iPhone and nothing is uploaded.
         NSMicrophoneUsageDescription: Miago uses the microphone while you dictate a diary entry. The sound is turned into text and is never saved.
         NSSpeechRecognitionUsageDescription: Miago turns what you say into diary text. This happens on this iPhone when it can. Otherwise Apple’s speech service does it. Miago never keeps the recording.
         UIApplicationSceneManifest:

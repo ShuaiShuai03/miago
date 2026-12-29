@@ -11,10 +11,12 @@ struct FigureDraft: Equatable {
     let look: PetLook
     let photoMark: String
     var furLength: Float
+    var scan: BodyScan?
 
-    init(look: PetLook, photoMark: String) {
+    init(look: PetLook, photoMark: String, scan: BodyScan? = nil) {
         self.look = look
         self.photoMark = photoMark
+        self.scan = scan
         furLength = look.shape.furLength
     }
 
@@ -25,7 +27,7 @@ struct FigureDraft: Equatable {
     }
 
     static func == (first: FigureDraft, second: FigureDraft) -> Bool {
-        first.id == second.id && first.furLength == second.furLength
+        first.id == second.id && first.furLength == second.furLength && first.scan == second.scan
     }
 }
 
@@ -67,10 +69,10 @@ final class FigureStudio {
     func make(from image: UIImage, for pet: Pet) {
         let kind: PetKind = pet.species == .cat ? .cat : .dog
         let names = pet.isMixedBreed ? [] : pet.breedIDs.compactMap { BreedCatalog.shared.breed($0)?.nameEn }
-        make(from: image, kind: kind, hints: FigureHints.make(species: pet.species, breedNames: names))
+        make(from: image, kind: kind, hints: FigureHints.make(species: pet.species, breedNames: names), scan: pet.figure.flatMap(FigureStore.recipe)?.scan)
     }
 
-    func make(from image: UIImage, kind: PetKind, hints: PetHints) {
+    func make(from image: UIImage, kind: PetKind, hints: PetHints, scan: BodyScan? = nil) {
         cancel()
         state = .working(.face, 0.02)
         let reader = reader
@@ -105,7 +107,7 @@ final class FigureStudio {
                 case .success(let look):
                     try? await Task.sleep(for: pace)
                     if Task.isCancelled { return }
-                    state = .ready(FigureDraft(look: look, photoMark: mark))
+                    state = .ready(FigureDraft(look: look, photoMark: mark, scan: scan))
                 case .failure(let problem):
                     state = .failed(problem)
                 }
@@ -119,6 +121,12 @@ final class FigureStudio {
     func setFurLength(_ value: Float) {
         guard case .ready(var draft) = state else { return }
         draft.furLength = value
+        state = .ready(draft)
+    }
+
+    func setScan(_ scan: BodyScan?) {
+        guard case .ready(var draft) = state else { return }
+        draft.scan = scan
         state = .ready(draft)
     }
 
@@ -142,7 +150,7 @@ enum FigureStore {
     @discardableResult
     static func save(_ draft: FigureDraft, for pet: Pet, in context: ModelContext, now: Date = .now) async -> PetFigure? {
         let coat = draft.look.coat
-        let recipe = FigureRecipe(shape: draft.shape, palette: draft.look.palette)
+        let recipe = FigureRecipe(shape: draft.shape, palette: draft.look.palette, scan: draft.scan)
         guard let recipeData = try? JSONEncoder().encode(recipe),
               let coatData = await Task.detached(priority: .userInitiated, operation: { coat.encoded() }).value,
               !pet.isDeleted, pet.modelContext != nil else { return nil }
@@ -157,6 +165,21 @@ enum FigureStore {
         } catch {
             context.rollback()
             return nil
+        }
+    }
+
+    @discardableResult
+    static func setScan(_ scan: BodyScan?, for pet: Pet, in context: ModelContext) -> Bool {
+        guard !pet.isGone, let figure = pet.figure, var recipe = recipe(of: figure) else { return false }
+        recipe.scan = scan
+        guard let data = try? JSONEncoder().encode(recipe) else { return false }
+        figure.recipe = data
+        do {
+            try context.save()
+            return true
+        } catch {
+            context.rollback()
+            return false
         }
     }
 

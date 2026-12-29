@@ -30,6 +30,7 @@ private struct FigureRoom: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var phase = DayPhase.current()
     @State private var confirmsRemoval = false
+    @State private var isScanning = false
 
     private var tone: Tone { pet.status == .remembered || pet.status == .comfortCare ? .memorial : .accent }
 
@@ -76,6 +77,22 @@ private struct FigureRoom: View {
                         Label("Make again from a photo", systemImage: "camera.fill")
                     }
                     .accessibilityIdentifier("figure.remake")
+                    if BodyScanController.isSupported {
+                        Button {
+                            isScanning = true
+                        } label: {
+                            Label(hasScan ? "Scan the body again" : "Scan the body", systemImage: "viewfinder")
+                        }
+                        .accessibilityIdentifier("figure.scan")
+                    }
+                    if hasScan {
+                        Button {
+                            FigureStore.setScan(nil, for: pet, in: context)
+                        } label: {
+                            Label("Use the photo only", systemImage: "photo")
+                        }
+                        .accessibilityIdentifier("figure.removeScan")
+                    }
                     Button(role: .destructive) {
                         confirmsRemoval = true
                     } label: {
@@ -88,6 +105,9 @@ private struct FigureRoom: View {
                 .accessibilityLabel(Text("3D pet options"))
                 .accessibilityIdentifier("figure.menu")
             }
+        }
+        .fullScreenCover(isPresented: $isScanning) {
+            BodyScanView(pet: pet) { FigureStore.setScan($0, for: pet, in: context) }
         }
         .confirmationDialog("Remove the 3D pet?", isPresented: $confirmsRemoval, titleVisibility: .visible) {
             Button("Remove", role: .destructive) {
@@ -104,6 +124,10 @@ private struct FigureRoom: View {
                 if next != phase { phase = next }
             }
         }
+    }
+
+    private var hasScan: Bool {
+        pet.figure.flatMap(FigureStore.recipe)?.scan != nil
     }
 
     private var panel: some View {

@@ -79,7 +79,7 @@ struct LicencesScreen: View {
             InfoCard(
                 icon: "pawprint.fill",
                 title: Text("3D pet"),
-                message: Text("The 3D shapes, fur, light and movement are Miago’s own work. Apple’s Vision and Metal frameworks analyse the photo and draw the pet. No third-party 3D model or AI model is used.")
+                message: Text("The 3D shapes, fur, light and movement are Miago’s own work. Apple’s Vision, ARKit and Metal frameworks analyse the photo, measure the body and draw the pet. No third-party 3D model or AI model is used.")
             )
             InfoCard(
                 icon: "square.grid.2x2.fill",

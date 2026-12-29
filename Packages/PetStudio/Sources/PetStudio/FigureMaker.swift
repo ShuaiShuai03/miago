@@ -22,12 +22,16 @@ public struct FigureRecipe: Codable, Sendable, Equatable {
     public var version: Int
     public var shape: PetShape
     public var palette: PetPalette
+    public var scan: BodyScan?
 
-    public init(version: Int = CoatPainter.version, shape: PetShape, palette: PetPalette) {
+    public init(version: Int = CoatPainter.version, shape: PetShape, palette: PetPalette, scan: BodyScan? = nil) {
         self.version = version
         self.shape = shape
         self.palette = palette
+        self.scan = scan
     }
+
+    public var fittedShape: PetShape { shape.fitted(to: scan) }
 }
 
 public enum FigureMaker {

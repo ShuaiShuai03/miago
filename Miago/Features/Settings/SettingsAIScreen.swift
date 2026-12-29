@@ -59,7 +59,7 @@ struct SettingsAIScreen: View {
                 InfoCard(
                     icon: "pawprint.fill",
                     title: Text("3D pet"),
-                    message: Text("Made from one photo with Apple’s photo analysis and Miago’s own shapes. It is a likeness, not a scan: what the photo doesn’t show is filled in."),
+                    message: Text("Made from one photo with Apple’s photo analysis and Miago’s own shapes. It is a likeness, not a scan: what the photo doesn’t show is filled in. On iPhones with a LiDAR scanner you can also measure the body."),
                     chip: onDevice
                 )
                 InfoCard(
