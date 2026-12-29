@@ -96,6 +96,8 @@ final class DictationController {
         self.language = language
     }
 
+    nonisolated deinit {}
+
     var isBusy: Bool { state == .preparing || state == .listening }
 
     func start(after existing: String, onText: @escaping (String) -> Void) {

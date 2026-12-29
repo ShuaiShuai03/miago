@@ -48,6 +48,8 @@ final class FigureStudio {
         self.pace = pace
     }
 
+    nonisolated deinit {}
+
     private static var defaultReader: any PetPhotoReader {
         #if DEBUG && targetEnvironment(simulator)
         if let folder = ProcessInfo.processInfo.environment["MIAGO_PET_ANALYSIS"] {

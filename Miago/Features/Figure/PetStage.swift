@@ -71,6 +71,8 @@ final class StageModel {
     fileprivate(set) var touchCount = 0
     @ObservationIgnored fileprivate weak var driver: StageDriver?
 
+    nonisolated deinit {}
+
     func touch(_ spot: TouchSpot) {
         driver?.touch(spot, side: 1)
     }
@@ -195,6 +197,8 @@ final class StageDriver: NSObject, MTKViewDelegate, UIGestureRecognizerDelegate 
         super.init()
         model.driver = self
     }
+
+    nonisolated deinit {}
 
     func attach(_ view: MTKView) {
         self.view = view

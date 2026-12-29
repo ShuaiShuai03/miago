@@ -134,6 +134,8 @@ final class AppRouter {
         selectedTab = .ask
     }
 
+    nonisolated deinit {}
+
     func push(_ route: Route) {
         if route == .askMiago {
             showAsk()
