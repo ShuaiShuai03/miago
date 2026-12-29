@@ -96,7 +96,13 @@ final class DuoAuditUITests: XCTestCase {
         Screen(name: "ask-action-nav", arguments: ["-MiagoPet", "Mochi", "-MiagoTab", "ask"], taps: ["@ask:Log 4.4 kg"]),
         Screen(name: "dock-menu-nav", arguments: ["-MiagoPet", "Mochi", "-MiagoTab", "today"], taps: ["#dock.menu"]),
         Screen(name: "settings-model-off", arguments: ["-MiagoPet", "Mochi", "-MiagoOpen", "settingsModel", "-MiagoModel", "off"]),
-        Screen(name: "welcome-ai-off", arguments: ["-MiagoModel", "off"], seed: nil)
+        Screen(name: "welcome-ai-off", arguments: ["-MiagoModel", "off"], seed: nil),
+        Screen(name: "today-figure", arguments: ["-MiagoPet", "Mochi", "-MiagoTab", "today", "-MiagoFigure", "-MiagoDayPhase", "day"]),
+        Screen(name: "figure-room", arguments: ["-MiagoPet", "Mochi", "-MiagoFigure", "-MiagoOpen", "petFigure", "-MiagoDayPhase", "evening"]),
+        Screen(name: "figure-invite", arguments: ["-MiagoPet", "Mochi", "-MiagoOpen", "petFigure"]),
+        Screen(name: "sheet-makefigure", arguments: ["-MiagoPet", "Mochi", "-MiagoOpen", "sheet:makeFigure"]),
+        Screen(name: "sheet-makefigure-ready-nav", arguments: ["-MiagoPet", "Mochi", "-MiagoOpen", "sheet:makeFigure"], taps: ["Use this photo"]),
+        Screen(name: "sheet-addmemory-nomic-nav", arguments: ["-MiagoPet", "Mochi", "-MiagoOpen", "sheet:addMemory", "-MiagoDictation", "microphoneDenied"], taps: ["Speak instead of typing"])
     ]
 
     private struct Geometry {
@@ -156,6 +162,7 @@ final class DuoAuditUITests: XCTestCase {
                 arguments += ["-MiagoSeed", seed]
             }
             app.launchArguments = arguments + screen.arguments
+            app.launchEnvironment["MIAGO_PET_ANALYSIS"] = FigureFixtures.analysis
             app.launch()
             guard app.wait(for: .runningForeground, timeout: 25) else {
                 report += "\(screen.name) | launch failed\n"
@@ -217,6 +224,7 @@ final class DuoAuditUITests: XCTestCase {
             arguments += ["-MiagoSeed", seed]
         }
         app.launchArguments = arguments + screen.arguments
+        app.launchEnvironment["MIAGO_PET_ANALYSIS"] = FigureFixtures.analysis
         app.launch()
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25))
         Thread.sleep(forTimeInterval: 2.0)
@@ -312,6 +320,7 @@ final class DuoAuditUITests: XCTestCase {
                 arguments += ["-MiagoSeed", seed]
             }
             app.launchArguments = arguments + screen.arguments
+            app.launchEnvironment["MIAGO_PET_ANALYSIS"] = FigureFixtures.analysis
             app.launch()
             guard app.wait(for: .runningForeground, timeout: 25) else { continue }
             Thread.sleep(forTimeInterval: 2.0)

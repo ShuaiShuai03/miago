@@ -321,6 +321,9 @@ public struct PetAnimator: Sendable {
         let closed: Float = -14
         let up = mixf(closed, upper, openness)
         let down = mixf(-closed, lower, openness)
+        for bone in [Bone.eyeLeft, .eyeRight, .lidUpperLeft, .lidUpperRight, .lidLowerLeft, .lidLowerRight] {
+            motion.scales[bone.rawValue] = Vec3(1, 1, mixf(0.86, 1, openness))
+        }
         for bone in [Bone.lidUpperLeft, .lidUpperRight] { motion[bone] = quat(-up, Vec3(1, 0, 0)) }
         for bone in [Bone.lidLowerLeft, .lidLowerRight] { motion[bone] = quat(down, Vec3(1, 0, 0)) }
     }

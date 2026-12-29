@@ -1,5 +1,13 @@
 import XCTest
 
+enum FigureFixtures {
+    static let folder = URL(fileURLWithPath: #filePath)
+        .deletingLastPathComponent().deletingLastPathComponent()
+        .appendingPathComponent("Tools/PetFigure/Fixtures")
+    static var analysis: String { folder.appendingPathComponent("analysis").path }
+    static func photo(_ name: String) -> String { folder.appendingPathComponent("photos/\(name).jpg").path }
+}
+
 extension XCUIApplication {
     @MainActor
     func tapBack(file: StaticString = #filePath, line: UInt = #line) {

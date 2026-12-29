@@ -606,11 +606,23 @@ struct VertexColors: Sendable {
             }
         }
         let dorsal = medianColor(top)
+        var front: [Vec3] = []
+        for index in 0..<count where seeds[index].w > 0.35 && vertices[index].region < 0.5 && vertices[index].canonicalNormal.z > 0.3 { front.append(seeds[index].xyz) }
+        let ventral = medianColor(front)
+        var isSolid = false
+        if let dorsal, let ventral {
+            let step = luma(dorsal) - luma(ventral)
+            isSolid = step > -0.03 && step < 0.28 && luma(dorsal) > 0.4
+            let white = front.filter { luma($0) > 0.7 && chroma($0) < 0.13 }.count
+            if white * 5 > front.count, chroma(dorsal) > 0.2 { isSolid = false }
+        }
         var anchors = [Float](repeating: 0, count: count)
         if dorsal != nil {
             for index in 0..<count where seeds[index].w < 0.1 {
                 let v = vertices[index]
-                if v.region == 0 {
+                if isSolid, v.region < 1.5 {
+                    anchors[index] = 0.14
+                } else if v.region == 0 {
                     anchors[index] = smooth(-0.45, 0.35, v.canonicalNormal.y) * smooth(0.5, 0.0, v.canonicalNormal.z) * 0.05
                 } else if v.region == 2 {
                     let q = build.coat.headInverse.point(v.canonical)

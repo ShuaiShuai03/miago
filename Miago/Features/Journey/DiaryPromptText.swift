@@ -203,7 +203,7 @@ extension Pet {
     }
 
     var diaryPages: [Memory] {
-        sortedMemories.filter { !$0.isLetter }
+        isGone ? [] : sortedMemories.filter { !$0.isLetter }
     }
 
     func diaryPrompt(on date: Date = .now, calendar: Calendar = .current) -> DiaryPrompt {

@@ -113,14 +113,12 @@ public enum MeshBuilder {
             fur *= mixf(0.12, 1, smooth(layout.eyeRadius * 0.95, layout.eyeRadius * 2.4, eye))
             let cheek = smooth(0.2, 0.5, abs(q.x)) * smooth(0.3, -0.2, q.y) * smooth(0.45, 0.0, q.z)
             fur *= 1 + cheek * 0.5 * shape.furLength
-            let noseRadii = (shape.kind == .cat ? Vec3(0.058, 0.04, 0.045) : Vec3(0.098, 0.073, 0.075)) * shape.noseSize
-            let noseCentre = layout.nose + (shape.kind == .cat ? Vec3(0, 0, -0.028) : Vec3(0, 0, -0.05))
-            let inNose = simd_length((q - noseCentre) / noseRadii)
+            let inNose = simd_length((q - layout.noseCenter) / layout.noseRadii)
             if inNose < 1.32 {
                 kind = 1
                 fur = 0
             }
-            fur *= smooth(1.2, 2.2, inNose)
+            fur *= smooth(1.3, 2.2, inNose)
             let mouthLine = abs(q.y - (layout.nose.y - (shape.kind == .cat ? 0.13 : 0.17)))
             if q.z > layout.nose.z - 0.4 { fur *= mixf(0.35, 1, smooth(0.0, 0.05, mouthLine)) }
         case .neck:
@@ -329,7 +327,7 @@ public enum MeshBuilder {
                     let canonicalPoint = map.point(base.point(Vec3(n.x * spread, n.y * spread + (upper ? 0.45 : -0.45), n.z) * radius))
                     mesh.vertices.append(PetVertex(
                         position: position, normal: normal, canonical: canonicalPoint, canonicalNormal: map.direction(base.direction(Vec3(0, 0, 1))),
-                        comb: base.direction(Vec3(0, upper ? 1 : -1, 0)), weights: Vec4(1, 0, 0, 0), bones: SIMD4<UInt8>(UInt8(bone.rawValue), 0, 0, 0), fur: 0.03 * smooth(0.12, 0.45, v), kind: 3,
+                        comb: base.direction(Vec3(0, upper ? 1 : -1, 0)), weights: Vec4(1, 0, 0, 0), bones: SIMD4<UInt8>(UInt8(bone.rawValue), 0, 0, 0), fur: 0.045 * smooth(0.06, 0.4, v), kind: 3,
                         occlusion: 0.92, region: Float(CoatRegion.head.rawValue), uv: Vec2(u, v)
                     ))
                 }
@@ -338,7 +336,7 @@ public enum MeshBuilder {
             for row in 0..<UInt32(rows) {
                 for column in 0..<UInt32(columns) {
                     let a = start + row * stride + column
-                    if !upper {
+                    if upper {
                         mesh.indices += [a, a + 1, a + stride, a + 1, a + stride + 1, a + stride]
                     } else {
                         mesh.indices += [a, a + stride, a + 1, a + 1, a + stride, a + stride + 1]

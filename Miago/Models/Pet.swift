@@ -103,8 +103,11 @@ final class Pet {
         (treatments ?? []).filter { $0.isActive }
     }
 
+    var isGone: Bool { isDeleted || modelContext == nil }
+
     var figure: PetFigure? {
-        (figures ?? []).filter { !$0.isDeleted }.max { ($0.createdAt, $0.id.uuidString) < ($1.createdAt, $1.id.uuidString) }
+        guard !isGone else { return nil }
+        return (figures ?? []).filter { !$0.isDeleted }.max { ($0.createdAt, $0.id.uuidString) < ($1.createdAt, $1.id.uuidString) }
     }
 
     var receivesReminders: Bool {

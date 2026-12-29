@@ -162,9 +162,10 @@ struct PetSculpt: Sendable {
             headEgg(Vec3(0, nose.y - 0.17, nose.z - 0.16), Vec3(0.12 * mw, 0.085, 0.11), 0.07)
             headEgg(Vec3(0, -0.2, 0.18), Vec3(0.24, 0.17, 0.26), 0.12)
             headEgg(nose + Vec3(0, 0.0, -0.028), Vec3(0.058, 0.04, 0.045) * shape.noseSize, 0.02)
-            headCone(nose + Vec3(0, -0.045, 0.012), Vec3(0, nose.y - 0.1, nose.z + 0.0), 0.006, 0.007, 0.012, carves: true)
+            headCone(nose + Vec3(0, -0.045, 0.012), Vec3(0, nose.y - 0.118, nose.z - 0.004), 0.006, 0.007, 0.012, carves: true)
             for side in [Float(1), -1] {
-                headCone(Vec3(side * 0.01, nose.y - 0.108, nose.z - 0.0), Vec3(side * 0.125 * mw, nose.y - 0.145, nose.z - 0.12), 0.009, 0.004, 0.016, carves: true)
+                headCone(Vec3(side * 0.008, nose.y - 0.126, nose.z - 0.006), Vec3(side * 0.075 * mw, nose.y - 0.138, nose.z - 0.05), 0.009, 0.007, 0.014, carves: true)
+                headCone(Vec3(side * 0.075 * mw, nose.y - 0.138, nose.z - 0.05), Vec3(side * 0.15 * mw, nose.y - 0.092, nose.z - 0.15), 0.007, 0.004, 0.014, carves: true)
                 headEgg(nose + Vec3(side * 0.03, -0.012, 0.012) * shape.noseSize, Vec3(0.012, 0.009, 0.012) * shape.noseSize, 0.008, carves: true)
             }
         } else {
@@ -182,7 +183,8 @@ struct PetSculpt: Sendable {
             headEgg(nose + Vec3(0, 0, -0.05), Vec3(0.098, 0.073, 0.075) * shape.noseSize, 0.022)
             headCone(nose + Vec3(0, -0.07, 0.0), Vec3(0, nose.y - 0.15, nose.z - 0.035), 0.007, 0.008, 0.014, carves: true)
             for side in [Float(1), -1] {
-                headCone(Vec3(side * 0.012, nose.y - 0.165, nose.z - 0.035), Vec3(side * 0.165 * mw, nose.y - 0.15, nose.z - 0.3 * min(1.2, m) - 0.1), 0.01, 0.005, 0.02, carves: true)
+                headCone(Vec3(side * 0.012, nose.y - 0.17, nose.z - 0.035), Vec3(side * 0.1 * mw, nose.y - 0.18, nose.z - 0.12), 0.01, 0.009, 0.02, carves: true)
+                headCone(Vec3(side * 0.1 * mw, nose.y - 0.18, nose.z - 0.12), Vec3(side * 0.2 * mw, nose.y - 0.1, nose.z - 0.3 * min(1.2, m) - 0.12), 0.01, 0.006, 0.02, carves: true)
                 headEgg(nose + Vec3(side * 0.048, -0.008, 0.018) * shape.noseSize, Vec3(0.021, 0.017, 0.02) * shape.noseSize, 0.012, carves: true)
             }
         }

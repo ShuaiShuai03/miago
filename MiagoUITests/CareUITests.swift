@@ -134,6 +134,7 @@ final class CareUITests: XCTestCase {
         XCTAssertTrue(recent.label.contains("Skipped"), recent.label)
         XCTAssertTrue(recent.label.contains("Ran out"), recent.label)
 
+        app.liftClearOfBottomBar(recent)
         recent.tap()
         let history = elements("treatment.history.row", in: app).firstMatch
         XCTAssertTrue(history.waitForExistence(timeout: 10))

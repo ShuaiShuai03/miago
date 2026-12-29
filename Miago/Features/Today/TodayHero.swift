@@ -24,10 +24,10 @@ struct TodayHero: View {
 
     var body: some View {
         Group {
-            if pet.status != .remembered, let look = StageLook(pet.figure) {
+            if !pet.isGone, pet.status != .remembered, let look = StageLook(pet.figure) {
                 figure(look)
             } else {
-                HeroPhoto(data: pet.photo, placeholderSymbol: pet.species.symbol, height: height) { measuredTexts }
+                HeroPhoto(data: pet.isGone ? nil : pet.photo, placeholderSymbol: pet.isGone ? "pawprint.fill" : pet.species.symbol, height: height) { measuredTexts }
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))

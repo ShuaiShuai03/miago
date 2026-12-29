@@ -264,7 +264,7 @@ private struct TodayContent: View {
             diaryCard
             quickLog
         case .active:
-            if pet.figure == nil, pet.photo != nil {
+            if !pet.isGone, pet.figure == nil, pet.photo != nil {
                 TodayLinkCard(
                     icon: "wand.and.stars",
                     title: Text("Bring \(pet.displayName) to life"),

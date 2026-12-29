@@ -291,6 +291,9 @@ struct FaceLayout: Sendable {
         }
     }
 
+    var noseCenter: Vec3 { nose + (shape.kind == .cat ? Vec3(0, 0, -0.028) : Vec3(0, 0, -0.05)) }
+    var noseRadii: Vec3 { (shape.kind == .cat ? Vec3(0.058, 0.04, 0.045) : Vec3(0.098, 0.073, 0.075)) * shape.noseSize }
+
     func eye(_ side: Float) -> Vec3 {
         switch shape.kind {
         case .cat: Vec3(side * 0.232 * shape.eyeSpacing, 0.045 + shape.eyeHeight, 0.336)
@@ -300,7 +303,8 @@ struct FaceLayout: Sendable {
 
     func eyeRotation(_ side: Float) -> simd_quatf {
         let yaw: Float = shape.kind == .cat ? 17 : 16
-        return quat(side * yaw, Vec3(0, 1, 0)) * quat(shape.kind == .cat ? -4 : -2, Vec3(1, 0, 0))
+        let tilt: Float = shape.kind == .cat ? 5 : -5
+        return quat(side * yaw, Vec3(0, 1, 0)) * quat(shape.kind == .cat ? -4 : -2, Vec3(1, 0, 0)) * quat(side * tilt, Vec3(0, 0, 1))
     }
 
     func earBase(_ side: Float) -> Vec3 {

@@ -108,6 +108,8 @@ struct SceneUniforms {
     var noseColor: Vec4
     var innerEarColor: Vec4
     var whiskerColor: Vec4
+    var noseCenter: Vec4
+    var noseRadii: Vec4
     var time: Float
     var furScale: Float
     var shells: Float
@@ -279,6 +281,7 @@ public final class PetRenderer: @unchecked Sendable {
             skyColor: Vec4(lighting.sky, 1), groundColor: Vec4(lighting.ground, 1), rimColor: Vec4(lighting.rim, 1),
             irisInner: Vec4(palette.irisInner, 1), irisOuter: Vec4(palette.irisOuter, 1), noseColor: Vec4(palette.nose, 1),
             innerEarColor: Vec4(palette.innerEar, 1), whiskerColor: Vec4(palette.whisker, 1),
+            noseCenter: Vec4(build.sculpt.layout.noseCenter, 1), noseRadii: Vec4(build.sculpt.layout.noseRadii, 1),
             time: time, furScale: 1, shells: Float(shells), pupil: motion.pupil, slit: build.shape.kind == .cat ? 1 : 0,
             density: mixf(66, 50, build.shape.furLength), shadowStrength: 0.75, furLength: build.shape.furLength
         )

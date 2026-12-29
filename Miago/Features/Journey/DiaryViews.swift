@@ -281,6 +281,10 @@ struct TodayDiaryCard: View {
     }
 
     var body: some View {
+        if !pet.isGone { section }
+    }
+
+    private var section: some View {
         ScreenSection("Diary") {
             Button("See all", action: onOpen)
                 .buttonStyle(.miagoHeaderLink)
