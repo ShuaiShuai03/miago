@@ -162,4 +162,31 @@ final class DiaryUITests: XCTestCase {
         confirm.tap()
         XCTAssertTrue(lookback.waitForNonExistence(timeout: 10))
     }
+
+    @MainActor
+    func testRealRecogniserStartsAndStopsWithoutLosingText() throws {
+        guard ProcessInfo.processInfo.environment["MIAGO_LIVE_DICTATION"] != nil else {
+            throw XCTSkip("Run on demand with MIAGO_LIVE_DICTATION set. It asks for the microphone and uses Apple's recogniser.")
+        }
+        let app = launch(["-MiagoOpen", "sheet:addMemory"])
+        let field = app.textFields["memory.caption"]
+        XCTAssertTrue(field.waitForExistence(timeout: 20))
+        field.tap()
+        field.typeText("Typed first")
+        app.buttons["diary.speak"].tap()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        for _ in 0..<2 {
+            let allow = springboard.buttons.matching(NSPredicate(format: "label IN {'Allow', 'OK'}")).firstMatch
+            if allow.waitForExistence(timeout: 6) { allow.tap() }
+        }
+        let listening = element("diary.dictationNote", in: app)
+        let problem = element("diary.dictationProblem", in: app)
+        XCTAssertTrue(listening.waitForExistence(timeout: 15) || problem.exists)
+        Thread.sleep(forTimeInterval: 4)
+        keepScreenshot("dictation-live", of: app)
+        if listening.exists { app.buttons["diary.speak"].tap() }
+        XCTAssertTrue(listening.waitForNonExistence(timeout: 10))
+        XCTAssertTrue((field.value as? String ?? "").hasPrefix("Typed first"))
+        XCTAssertEqual(app.state, .runningForeground)
+    }
 }

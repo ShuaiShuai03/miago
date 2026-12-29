@@ -153,6 +153,23 @@ struct FigureTests {
         #expect(FigureHints.make(species: .dog, breedNames: ["Pug", "Beagle"]) == PetHints())
     }
 
+    @Test func slowPhonesDrawLessFurInsteadOfStuttering() {
+        var budget = FurBudget()
+        budget.limit = 22
+        budget.frame = 1.0 / 30
+        #expect(budget.shells == 22)
+        for _ in 0..<40 { budget.note(0.005) }
+        #expect(budget.shells == 22)
+        for _ in 0..<20 { budget.note(0.03) }
+        #expect(budget.shells == 18)
+        budget.limit = 26
+        #expect(budget.shells == 18)
+        budget.limit = 16
+        #expect(budget.shells == 16)
+        for _ in 0..<400 { budget.note(0.2) }
+        #expect(budget.shells == FurBudget.fewest)
+    }
+
     @Test func undoBringsBackAFigure() async throws {
         let (container, pets) = try seeded()
         let context = container.mainContext

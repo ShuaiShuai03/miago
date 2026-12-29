@@ -1,5 +1,6 @@
 import AVFoundation
 import Foundation
+import os
 import Speech
 
 nonisolated final class SpeechDictation: DictationEngine, @unchecked Sendable {
@@ -12,7 +13,9 @@ nonisolated final class SpeechDictation: DictationEngine, @unchecked Sendable {
     private var isStopping = false
     private var generation = 0
     private var quietRestarts = 0
+    private var localFailed = false
     private let sink = AudioSink()
+    private let log = Logger(subsystem: "io.github.shuaishuai03.miago", category: "dictation")
 
     private final class AudioSink: @unchecked Sendable {
         private let lock = NSLock()
@@ -67,6 +70,7 @@ nonisolated final class SpeechDictation: DictationEngine, @unchecked Sendable {
             try session.setCategory(.record, mode: .measurement, options: .duckOthers)
             try session.setActive(true, options: .notifyOthersOnDeactivation)
         } catch {
+            report("audio session", error as NSError)
             return .failed
         }
         let engine = AVAudioEngine()
@@ -81,6 +85,7 @@ nonisolated final class SpeechDictation: DictationEngine, @unchecked Sendable {
         feed = continuation
         isStopping = false
         quietRestarts = 0
+        localFailed = false
         let sink = sink
         input.installTap(onBus: 0, bufferSize: 1024, format: format) { buffer, _ in sink.append(buffer) }
         listen()
@@ -88,6 +93,7 @@ nonisolated final class SpeechDictation: DictationEngine, @unchecked Sendable {
         do {
             try engine.start()
         } catch {
+            report("audio engine", error as NSError)
             close(nil)
             return .failed
         }
@@ -103,7 +109,7 @@ nonisolated final class SpeechDictation: DictationEngine, @unchecked Sendable {
         request.shouldReportPartialResults = true
         request.addsPunctuation = true
         request.taskHint = .dictation
-        request.requiresOnDeviceRecognition = recognizer.supportsOnDeviceRecognition
+        request.requiresOnDeviceRecognition = recognizer.supportsOnDeviceRecognition && !localFailed
         sink.use(request)
         task = recognizer.recognitionTask(with: request) { [weak self] result, error in
             let update = result.map { DictationUpdate(text: $0.bestTranscription.formattedString, endsSegment: $0.isFinal || $0.speechRecognitionMetadata != nil) }
@@ -127,10 +133,20 @@ nonisolated final class SpeechDictation: DictationEngine, @unchecked Sendable {
         if isFinal {
             listen()
         } else if let failure {
+            report("recogniser", failure)
             let heardNothing = failure.domain == "kAFAssistantErrorDomain" && [203, 1110, 216, 301].contains(failure.code)
+            if failure.domain == "kLSRErrorDomain", !localFailed {
+                localFailed = true
+                listen()
+                return
+            }
             quietRestarts += 1
             if heardNothing, quietRestarts < 12 { listen() } else { close(heardNothing ? nil : .failed) }
         }
+    }
+
+    private func report(_ stage: String, _ error: NSError) {
+        log.error("\(stage, privacy: .public) \(error.domain, privacy: .public) \(error.code)")
     }
 
     private func finishListening() {

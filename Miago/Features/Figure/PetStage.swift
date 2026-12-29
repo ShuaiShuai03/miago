@@ -137,6 +137,30 @@ private struct StageSurface: UIViewRepresentable {
     }
 }
 
+nonisolated struct FurBudget: Equatable, Sendable {
+    static let fewest = 8
+    var limit = 26 { didSet { shells = min(shells, limit) == shells && !isReduced ? limit : min(shells, limit) } }
+    var frame = 1.0 / 60
+    private(set) var shells = 26
+    private var isReduced = false
+    private var total = 0.0
+    private var count = 0
+
+    mutating func note(_ cost: Double) {
+        guard cost > 0, cost < 1 else { return }
+        total += cost
+        count += 1
+        guard count == 20 else { return }
+        let average = total / 20
+        total = 0
+        count = 0
+        if average > frame * 0.7, shells > Self.fewest {
+            shells = max(Self.fewest, shells - 4)
+            isReduced = true
+        }
+    }
+}
+
 final class StageDriver: NSObject, MTKViewDelegate, UIGestureRecognizerDelegate {
     private struct Key: Equatable {
         var look: StageLook
@@ -162,6 +186,7 @@ final class StageDriver: NSObject, MTKViewDelegate, UIGestureRecognizerDelegate 
     private var yawTarget: Float = -0.36
     private var dragStart: Float = 0
     private var isStroking = false
+    private var budget = FurBudget()
     private lazy var tap = UITapGestureRecognizer(target: self, action: #selector(tapped))
     private lazy var pan = UIPanGestureRecognizer(target: self, action: #selector(panned))
 
@@ -217,7 +242,8 @@ final class StageDriver: NSObject, MTKViewDelegate, UIGestureRecognizerDelegate 
         guard let view else { return }
         let saving = ProcessInfo.processInfo.isLowPowerModeEnabled
         view.preferredFramesPerSecond = framing == .hero || saving ? 30 : 60
-        renderer?.shells = saving ? 16 : (framing == .hero ? 22 : 26)
+        budget.limit = saving ? 16 : (framing == .hero ? 22 : 26)
+        budget.frame = 1 / Double(view.preferredFramesPerSecond)
         let shouldRun = isRunning && renderer != nil && animator != nil
         if view.isPaused == shouldRun {
             lastTime = 0
@@ -284,7 +310,12 @@ final class StageDriver: NSObject, MTKViewDelegate, UIGestureRecognizerDelegate 
         yaw += (yawTarget - yaw) * Float(min(1, step * 8))
         camera.yaw = yaw
         guard let motion = animator?.advance(by: Float(step)) else { return }
+        renderer.shells = budget.shells
         renderer.encode(commands, pass: pass, size: view.drawableSize, motion: motion, camera: camera, lighting: PetLighting(phase), time: Float(now.truncatingRemainder(dividingBy: 1000)))
+        commands.addCompletedHandler { [weak self] done in
+            let cost = done.gpuEndTime - done.gpuStartTime
+            Task { @MainActor in self?.budget.note(cost) }
+        }
         commands.present(drawable)
         commands.commit()
         if !model.isReady { model.isReady = true }
