@@ -18,6 +18,7 @@ struct RootView: View {
     @Query(sort: \Pet.sortIndex) private var pets: [Pet]
     @Environment(AppSettings.self) private var settings
     @Environment(ModelService.self) private var model
+    @Environment(\.modelContext) private var context
     @State private var router = AppRouter()
     @Namespace private var dockNamespace
 
@@ -54,6 +55,7 @@ struct RootView: View {
                 settings.hasOnboarded = true
             }
             #if DEBUG
+            await DebugLaunch.makeFigures(pets: pets, context: context)
             DebugLaunch.apply(router: router, settings: settings, pets: pets)
             #endif
         }
@@ -168,6 +170,7 @@ struct RouteDestination: View {
         case .sayingGoodbye: SayingGoodbyeScreen()
         case .remembrance: RemembranceScreen()
         case .petProfile: PetProfileScreen()
+        case .petFigure: PetFigureScreen()
         case .inMemory: InMemoryScreen()
         case .settings: SettingsScreen()
         case .settingsAI: SettingsAIScreen()
@@ -200,6 +203,7 @@ struct SheetDestination: View {
         case .logActivity(let kind): LogActivitySheet(kind: kind).miagoSheet(detents: [.medium, .large])
         case .logNote: LogNoteSheet().miagoSheet(detents: [.medium, .large])
         case .addMemory(let isLetter): AddMemorySheet(isLetter: isLetter).miagoSheet()
+        case .makeFigure: MakeFigureSheet().miagoSheet()
         case .dayEntry: DayEntrySheet().miagoSheet()
         case .addDocument: AddDocumentSheet().miagoSheet(detents: [.medium, .large])
         case .language: LanguageSheet().miagoSheet(detents: [.medium])

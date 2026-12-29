@@ -123,33 +123,23 @@ public enum PetRenderError: Error {
     case shaders
 }
 
-public final class PetRenderer {
+public final class PetPipelines: @unchecked Sendable {
     public let device: MTLDevice
-    public let queue: MTLCommandQueue
-    public static let colorFormat = MTLPixelFormat.bgra8Unorm_srgb
-    public static let depthFormat = MTLPixelFormat.depth32Float
-    public static let samples = 4
-    public var shells = 26
-    public private(set) var build: PetBuild?
+    let queue: MTLCommandQueue
+    let base: MTLRenderPipelineState
+    let fur: MTLRenderPipelineState
+    let eye: MTLRenderPipelineState
+    let whisker: MTLRenderPipelineState
+    let shadow: MTLRenderPipelineState
+    let ground: MTLRenderPipelineState
+    let depthWrite: MTLDepthStencilState
+    let depthRead: MTLDepthStencilState
 
-    private let base: MTLRenderPipelineState
-    private let fur: MTLRenderPipelineState
-    private let eye: MTLRenderPipelineState
-    private let whisker: MTLRenderPipelineState
-    private let shadow: MTLRenderPipelineState
-    private let ground: MTLRenderPipelineState
-    private let depthWrite: MTLDepthStencilState
-    private let depthRead: MTLDepthStencilState
-    private let shadowMap: MTLTexture
-    private var atlas: MTLTexture?
-    private var vertices: MTLBuffer?
-    private var indices: MTLBuffer?
-    private var eyeVertices: MTLBuffer?
-    private var eyeIndices: MTLBuffer?
-    private var whiskerVertices: MTLBuffer?
-    private var whiskerIndices: MTLBuffer?
-    private var binds: MTLBuffer?
-    private var palette = PetPalette.base(.cat)
+    private static let store = Task.detached(priority: .userInitiated) { try PetPipelines() }
+
+    public static func shared() async throws -> PetPipelines {
+        try await store.value
+    }
 
     public init(device: MTLDevice? = MTLCreateSystemDefaultDevice()) throws {
         guard let device, let queue = device.makeCommandQueue(),
@@ -162,10 +152,10 @@ public final class PetRenderer {
             let descriptor = MTLRenderPipelineDescriptor()
             descriptor.vertexFunction = library.makeFunction(name: vertex)
             descriptor.fragmentFunction = fragment.flatMap { library.makeFunction(name: $0) }
-            descriptor.depthAttachmentPixelFormat = Self.depthFormat
+            descriptor.depthAttachmentPixelFormat = PetRenderer.depthFormat
             if fragment != nil {
-                descriptor.rasterSampleCount = Self.samples
-                descriptor.colorAttachments[0].pixelFormat = Self.colorFormat
+                descriptor.rasterSampleCount = PetRenderer.samples
+                descriptor.colorAttachments[0].pixelFormat = PetRenderer.colorFormat
                 descriptor.isAlphaToCoverageEnabled = coverage
                 descriptor.isAlphaToOneEnabled = coverage
                 if blend {
@@ -189,15 +179,61 @@ public final class PetRenderer {
         write.isDepthWriteEnabled = true
         let read = MTLDepthStencilDescriptor()
         read.depthCompareFunction = .less
-        let shadowDescriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: Self.depthFormat, width: 1024, height: 1024, mipmapped: false)
-        shadowDescriptor.usage = [.renderTarget, .shaderRead]
-        shadowDescriptor.storageMode = .private
         guard let depthWrite = device.makeDepthStencilState(descriptor: write),
-              let depthRead = device.makeDepthStencilState(descriptor: read),
-              let shadowMap = device.makeTexture(descriptor: shadowDescriptor) else { throw PetRenderError.unavailable }
+              let depthRead = device.makeDepthStencilState(descriptor: read) else { throw PetRenderError.unavailable }
         self.depthWrite = depthWrite
         self.depthRead = depthRead
+    }
+}
+
+public final class PetRenderer: @unchecked Sendable {
+    public var device: MTLDevice { pipelines.device }
+    public var queue: MTLCommandQueue { pipelines.queue }
+    public static let colorFormat = MTLPixelFormat.bgra8Unorm_srgb
+    public static let depthFormat = MTLPixelFormat.depth32Float
+    public static let samples = 4
+    public var shells = 26
+    public private(set) var build: PetBuild?
+
+    private let pipelines: PetPipelines
+    private let shadowMap: MTLTexture
+    private var atlas: MTLTexture?
+    private var vertices: MTLBuffer?
+    private var indices: MTLBuffer?
+    private var eyeVertices: MTLBuffer?
+    private var eyeIndices: MTLBuffer?
+    private var whiskerVertices: MTLBuffer?
+    private var whiskerIndices: MTLBuffer?
+    private var binds: MTLBuffer?
+    private var palette = PetPalette.base(.cat)
+
+    public convenience init() throws {
+        try self.init(pipelines: PetPipelines())
+    }
+
+    public init(pipelines: PetPipelines) throws {
+        self.pipelines = pipelines
+        let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: Self.depthFormat, width: 1024, height: 1024, mipmapped: false)
+        descriptor.usage = [.renderTarget, .shaderRead]
+        descriptor.storageMode = .private
+        guard let shadowMap = pipelines.device.makeTexture(descriptor: descriptor) else { throw PetRenderError.unavailable }
         self.shadowMap = shadowMap
+    }
+
+    public func project(_ spot: TouchSpot, side: Float, camera: PetCamera, size: CGSize) -> CGPoint? {
+        guard let build, size.width > 0, size.height > 0 else { return nil }
+        let skeleton = build.sculpt.skeleton
+        let bone: Bone = switch spot {
+        case .head: .head
+        case .ear: side > 0 ? .earLeft : .earRight
+        case .back: build.pose == .sit ? .chest : .spine
+        case .tail: .tail2
+        }
+        let start = skeleton[bone].origin
+        let point = spot == .ear ? skeleton.end(bone) : start
+        let clip = camera.matrix(aspect: Float(size.width / size.height)) * Vec4(point, 1)
+        guard clip.w > 0 else { return nil }
+        return CGPoint(x: CGFloat(clip.x / clip.w * 0.5 + 0.5) * size.width, y: CGFloat(0.5 - clip.y / clip.w * 0.5) * size.height)
     }
 
     public func load(_ build: PetBuild, coat: CoatImage, palette: PetPalette) {
@@ -261,8 +297,8 @@ public final class PetRenderer {
         shadowPass.depthAttachment.storeAction = .store
         shadowPass.depthAttachment.clearDepth = 1
         if let encoder = commands.makeRenderCommandEncoder(descriptor: shadowPass) {
-            encoder.setRenderPipelineState(shadow)
-            encoder.setDepthStencilState(depthWrite)
+            encoder.setRenderPipelineState(pipelines.shadow)
+            encoder.setDepthStencilState(pipelines.depthWrite)
             bind(encoder, vertices)
             encoder.drawIndexedPrimitives(type: .triangle, indexCount: build.mesh.furIndexCount, indexType: .uint32, indexBuffer: indices, indexBufferOffset: 0)
             encoder.endEncoding()
@@ -272,25 +308,25 @@ public final class PetRenderer {
         encoder.setFragmentTexture(atlas, index: 0)
         encoder.setFragmentTexture(shadowMap, index: 1)
         bind(encoder, vertices)
-        encoder.setDepthStencilState(depthRead)
-        encoder.setRenderPipelineState(ground)
+        encoder.setDepthStencilState(pipelines.depthRead)
+        encoder.setRenderPipelineState(pipelines.ground)
         encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
-        encoder.setDepthStencilState(depthWrite)
-        encoder.setRenderPipelineState(base)
+        encoder.setDepthStencilState(pipelines.depthWrite)
+        encoder.setRenderPipelineState(pipelines.base)
         encoder.drawIndexedPrimitives(type: .triangle, indexCount: build.mesh.indices.count, indexType: .uint32, indexBuffer: indices, indexBufferOffset: 0)
         bind(encoder, eyeVertices)
         encoder.setVertexBuffer(binds, offset: 0, index: 3)
-        encoder.setRenderPipelineState(eye)
+        encoder.setRenderPipelineState(pipelines.eye)
         encoder.drawIndexedPrimitives(type: .triangle, indexCount: build.mesh.eyeIndices.count, indexType: .uint32, indexBuffer: eyeIndices, indexBufferOffset: 0)
         bind(encoder, vertices)
-        encoder.setRenderPipelineState(fur)
+        encoder.setRenderPipelineState(pipelines.fur)
         encoder.setCullMode(.back)
         encoder.drawIndexedPrimitives(type: .triangle, indexCount: build.mesh.furIndexCount, indexType: .uint32, indexBuffer: indices, indexBufferOffset: 0, instanceCount: max(1, shells - 1), baseVertex: 0, baseInstance: 1)
         encoder.setCullMode(.none)
         if let whiskerVertices, let whiskerIndices {
             bind(encoder, whiskerVertices)
-            encoder.setDepthStencilState(depthRead)
-            encoder.setRenderPipelineState(whisker)
+            encoder.setDepthStencilState(pipelines.depthRead)
+            encoder.setRenderPipelineState(pipelines.whisker)
             encoder.drawIndexedPrimitives(type: .triangle, indexCount: build.mesh.whiskerIndices.count, indexType: .uint32, indexBuffer: whiskerIndices, indexBufferOffset: 0)
         }
         encoder.endEncoding()

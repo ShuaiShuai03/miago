@@ -123,6 +123,8 @@ public struct PetAnimator: Sendable {
         lids.target = restingLids
     }
 
+    public var isBusy: Bool { reaction != nil || touched != nil }
+
     private var restingLids: Float {
         switch pose {
         case .sleep: 0

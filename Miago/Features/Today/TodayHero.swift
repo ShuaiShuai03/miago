@@ -1,4 +1,5 @@
 import MiagoKit
+import PetStudio
 import SwiftUI
 
 struct TodayHeroContent {
@@ -13,6 +14,8 @@ struct TodayHero: View {
     var topInset: CGFloat = 0
     var minHeight: CGFloat = 340
     var cornerRadius: CGFloat = 0
+    @Environment(AppRouter.self) private var router
+    var now: Date = .now
     @State private var textHeight: CGFloat = 0
 
     private var height: CGFloat {
@@ -20,11 +23,52 @@ struct TodayHero: View {
     }
 
     var body: some View {
-        HeroPhoto(data: pet.photo, placeholderSymbol: pet.species.symbol, height: height) {
-            texts
-                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { textHeight = $0 }
+        Group {
+            if pet.status != .remembered, let look = StageLook(pet.figure) {
+                figure(look)
+            } else {
+                HeroPhoto(data: pet.photo, placeholderSymbol: pet.species.symbol, height: height) { measuredTexts }
+            }
         }
         .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+    }
+
+    private var measuredTexts: some View {
+        texts
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { textHeight = $0 }
+    }
+
+    private func figure(_ look: StageLook) -> some View {
+        let phase = DayPhase.current(now)
+        return ZStack(alignment: .bottomLeading) {
+            StageBackdrop(phase: phase)
+            PetFigureView(pet: pet, look: look, phase: phase, framing: .hero)
+                .padding(.top, topInset + Space.s8)
+                .padding(.bottom, min(textHeight * 0.72, height * 0.3))
+            LinearGradient(colors: [.black.opacity(0), .black.opacity(0.62)], startPoint: UnitPoint(x: 0.5, y: 0.55), endPoint: .bottom)
+                .allowsHitTesting(false)
+            measuredTexts
+                .padding(Space.s16)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .allowsHitTesting(false)
+        }
+        .frame(height: height)
+        .overlay(alignment: .topTrailing) {
+            Button {
+                router.push(.petFigure)
+            } label: {
+                Image(systemName: "arrow.up.left.and.arrow.down.right")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.mTextPrimary)
+                    .frame(width: 44, height: 44)
+                    .miagoGlass(nil, in: Circle(), fallback: .mCard)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text("Open \(pet.displayName) in 3D"))
+            .accessibilityIdentifier("today.openFigure")
+            .padding(.top, topInset + Space.s12)
+            .padding(.trailing, Space.s16)
+        }
     }
 
     private var texts: some View {

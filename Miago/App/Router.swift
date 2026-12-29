@@ -26,6 +26,7 @@ enum Route: Codable, Hashable, Sendable {
     case sayingGoodbye
     case remembrance
     case petProfile
+    case petFigure
     case inMemory
     case settings
     case settingsAI
@@ -62,6 +63,7 @@ enum SheetRoute: Codable, Identifiable, Hashable, Sendable {
     case logActivity(RoutineKind?)
     case logNote
     case addMemory(isLetter: Bool)
+    case makeFigure
     case dayEntry
     case addDocument
     case language

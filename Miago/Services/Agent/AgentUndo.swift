@@ -23,6 +23,7 @@ extension ActivityLogRecord: AgentRecord {}
 extension MemoryRecord: AgentRecord {}
 extension DayEntryRecord: AgentRecord {}
 extension SeniorCheckInRecord: AgentRecord {}
+extension PetFigureRecord: AgentRecord {}
 
 enum AgentUndoFailure: Error {
     case changedSince
@@ -211,12 +212,16 @@ struct AgentTable {
         }),
         .make(.memory, \.memories, id: { (model: Memory) in model.id }, record: { DataExport.record($0) }, apply: { r, m in
             m.date = r.date; m.caption = r.caption; m.photo = r.photo; m.isMilestone = r.isMilestone; m.isLetter = r.isLetter
+            m.moodRaw = r.moodRaw; m.promptID = r.promptID
         }),
         .make(.dayEntry, \.dayEntries, id: { (model: DayEntry) in model.id }, record: { DataExport.record($0) }, apply: { r, m in
             m.date = r.date; m.ratingRaw = r.ratingRaw; m.goodTags = r.goodTags; m.hardTags = r.hardTags; m.note = r.note
         }),
         .make(.seniorCheckIn, \.seniorCheckIns, id: { (model: SeniorCheckIn) in model.id }, record: { DataExport.record($0) }, apply: { r, m in
             m.date = r.date; m.itemIDs = r.itemIDs
+        }),
+        .make(.petFigure, \.petFigures, id: { (model: PetFigure) in model.id }, record: { DataExport.record($0) }, apply: { r, m in
+            m.createdAt = r.createdAt; m.recipe = r.recipe; m.coat = r.coat; m.photoMark = r.photoMark
         }),
         .make(.treatment, \.treatments, coupled: [["doseAmount", "doseUnit", "form", "name"], ["frequencyUnitRaw", "frequencyInterval", "timesPerDay", "minutesOfDay"]], id: { (model: Treatment) in model.id }, record: { DataExport.record($0) }, apply: { r, m in
             m.kindRaw = r.kindRaw; m.vaccineTypeRaw = r.vaccineTypeRaw; m.name = r.name; m.doseAmount = r.doseAmount
@@ -341,6 +346,7 @@ struct AgentUndo: Codable {
             || contains(.memory, current.memories.map { ($0.id, $0.pet) }, in: pets)
             || contains(.dayEntry, current.dayEntries.map { ($0.id, $0.pet) }, in: pets)
             || contains(.seniorCheckIn, current.seniorCheckIns.map { ($0.id, $0.pet) }, in: pets)
+            || contains(.petFigure, current.petFigures.map { ($0.id, $0.pet) }, in: pets)
         if added { throw AgentUndoFailure.addedToSince }
     }
 
@@ -363,6 +369,7 @@ struct AgentUndo: Codable {
         owners += deleted.memories.map(\.pet)
         owners += deleted.dayEntries.map(\.pet)
         owners += deleted.seniorCheckIns.map(\.pet)
+        owners += deleted.petFigures.map(\.pet)
         if owners.compactMap({ $0 }).contains(where: { !pets.contains($0) }) { throw AgentUndoFailure.parentGone }
         for dose in deleted.doseLogs {
             if let treatment = dose.treatment, !treatments.contains(treatment) { throw AgentUndoFailure.parentGone }
@@ -468,11 +475,12 @@ final class AgentBlobs {
         for index in archive.healthEvents.indices { if let data = before[archive.healthEvents[index].id] { archive.healthEvents[index].photo = data } }
         for index in archive.petDocuments.indices { if let data = before[archive.petDocuments[index].id] { archive.petDocuments[index].image = data } }
         for index in archive.memories.indices { if let data = before[archive.memories[index].id] { archive.memories[index].photo = data } }
+        for index in archive.petFigures.indices { if let data = before[archive.petFigures[index].id] { archive.petFigures[index].coat = data } }
     }
 }
 
 extension BackupArchive {
     var photoOwnerIDs: Set<UUID> {
-        Set(pets.map(\.id) + healthEvents.map(\.id) + petDocuments.map(\.id) + memories.map(\.id))
+        Set(pets.map(\.id) + healthEvents.map(\.id) + petDocuments.map(\.id) + memories.map(\.id) + petFigures.map(\.id))
     }
 }

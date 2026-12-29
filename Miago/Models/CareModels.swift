@@ -226,6 +226,8 @@ final class Memory {
     @Attribute(.externalStorage) var photo: Data?
     var isMilestone: Bool = false
     var isLetter: Bool = false
+    var moodRaw: String = ""
+    var promptID: String = ""
     var pet: Pet?
 
     init(date: Date = .now, caption: String, photo: Data? = nil, isMilestone: Bool = false, isLetter: Bool = false) {
@@ -234,6 +236,11 @@ final class Memory {
         self.photo = photo
         self.isMilestone = isMilestone
         self.isLetter = isLetter
+    }
+
+    var mood: DiaryMood? {
+        get { DiaryMood(rawValue: moodRaw) }
+        set { moodRaw = newValue?.rawValue ?? "" }
     }
 }
 
@@ -278,6 +285,7 @@ enum MiagoSchema {
     static let models: [any PersistentModel.Type] = [
         Pet.self, WeightEntry.self, BodyConditionEntry.self, HealthEvent.self, SymptomCheckRecord.self,
         AssessmentRecord.self, PetDocument.self, Treatment.self, DoseLog.self, SnackItem.self, SnackLog.self,
-        SnackPlanItem.self, RoutineReminder.self, ActivityLog.self, Memory.self, DayEntry.self, SeniorCheckIn.self
+        SnackPlanItem.self, RoutineReminder.self, ActivityLog.self, Memory.self, DayEntry.self, SeniorCheckIn.self,
+        PetFigure.self
     ]
 }

@@ -145,6 +145,8 @@ struct DataExportTests {
         activity.pet = pet
 
         let memory = Memory(date: date(150), caption: "A letter to Pixel", photo: Data([4, 4, 4, 4]), isMilestone: true, isLetter: true)
+        memory.moodRaw = "tender"
+        memory.promptID = "thankYou"
         context.insert(memory)
         memory.pet = pet
 
@@ -155,6 +157,10 @@ struct DataExportTests {
         let checkIn = SeniorCheckIn(date: date(170), itemIDs: ["slowerOnStairs", "sleepingMore"])
         context.insert(checkIn)
         checkIn.pet = pet
+
+        let figure = PetFigure(createdAt: date(175), recipe: Data([7, 7]), coat: Data([8, 8, 8]), photoMark: "a1b2")
+        context.insert(figure)
+        figure.pet = pet
 
         let orphan = ActivityLog(date: date(180), kind: .walk, durationMinutes: 30)
         orphan.note = "No pet attached"
@@ -183,7 +189,8 @@ struct DataExportTests {
             .activityLog: try count(ActivityLog.self),
             .memory: try count(Memory.self),
             .dayEntry: try count(DayEntry.self),
-            .seniorCheckIn: try count(SeniorCheckIn.self)
+            .seniorCheckIn: try count(SeniorCheckIn.self),
+            .petFigure: try count(PetFigure.self)
         ]
     }
 
@@ -210,6 +217,7 @@ struct DataExportTests {
         sorted.memories.sort { $0.id.uuidString < $1.id.uuidString }
         sorted.dayEntries.sort { $0.id.uuidString < $1.id.uuidString }
         sorted.seniorCheckIns.sort { $0.id.uuidString < $1.id.uuidString }
+        sorted.petFigures.sort { $0.id.uuidString < $1.id.uuidString }
         return sorted
     }
 
@@ -260,7 +268,7 @@ struct DataExportTests {
         let data = try DataExport.makeBackup(context: context, now: fixedNow)
         let json = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
 
-        #expect(json["formatVersion"] as? Int == 1)
+        #expect(json["formatVersion"] as? Int == 2)
         #expect(json["exportedAt"] as? String == "2026-12-23T04:26:40.000Z")
         let app = try #require(json["app"] as? [String: Any])
         #expect(app["name"] as? String == "Miago")
@@ -587,12 +595,12 @@ struct DataExportTests {
         SampleData.seed("cat", into: context)
         let before = try snapshot(context)
 
-        let newer = try rewritten(valid) { $0["formatVersion"] = 2 }
-        #expect(throws: DataExportError.newerFormat(found: 2, supported: 1)) {
+        let newer = try rewritten(valid) { $0["formatVersion"] = 3 }
+        #expect(throws: DataExportError.newerFormat(found: 3, supported: 2)) {
             try DataExport.restore(from: newer, into: context, mode: mode)
         }
         let newerWithUnknownShape = Data("{\"formatVersion\": 99, \"animals\": []}".utf8)
-        #expect(throws: DataExportError.newerFormat(found: 99, supported: 1)) {
+        #expect(throws: DataExportError.newerFormat(found: 99, supported: 2)) {
             try DataExport.restore(from: newerWithUnknownShape, into: context, mode: mode)
         }
         let zero = try rewritten(valid) { $0["formatVersion"] = 0 }
@@ -600,7 +608,35 @@ struct DataExportTests {
             try DataExport.restore(from: zero, into: context, mode: mode)
         }
         #expect(try snapshot(context) == before)
-        #expect(DataExportError.newerFormat(found: 2, supported: 1).errorDescription?.contains("newer version") == true)
+        #expect(DataExportError.newerFormat(found: 3, supported: 2).errorDescription?.contains("newer version") == true)
+    }
+
+    @Test(arguments: [ImportMode.merge, ImportMode.replace])
+    func backupFromVersionOneStillRestores(mode: ImportMode) throws {
+        let source = try makeSeededContainer()
+        let current = try DataExport.makeBackup(context: source.mainContext, now: fixedNow)
+        let old = try rewritten(current) { json in
+            json["formatVersion"] = 1
+            json["petFigures"] = nil
+            let memories = json["memories"] as? [[String: Any]] ?? []
+            json["memories"] = memories.map { $0.filter { $0.key != "moodRaw" && $0.key != "promptID" } }
+        }
+        let target = try makeContainer()
+        try DataExport.restore(from: old, into: target.mainContext, mode: mode)
+        var expected = try counts(in: source.mainContext)
+        expected[.petFigure] = 0
+        #expect(try counts(in: target.mainContext) == expected)
+        let restored = try target.mainContext.fetch(FetchDescriptor<Memory>())
+        let originals = try source.mainContext.fetch(FetchDescriptor<Memory>())
+        #expect(Set(restored.map(\.caption)) == Set(originals.map(\.caption)))
+        #expect(restored.allSatisfy { $0.moodRaw.isEmpty && $0.promptID.isEmpty })
+    }
+
+    @Test func versionTwoBackupMustCarryItsFigures() throws {
+        let source = try makeSeededContainer()
+        let current = try DataExport.makeBackup(context: source.mainContext, now: fixedNow)
+        let broken = try rewritten(current) { $0["petFigures"] = nil }
+        #expect(throws: DataExportError.unreadable) { try BackupCoding.archive(from: broken) }
     }
 
     @Test func eraseAllDeletesEveryObject() throws {

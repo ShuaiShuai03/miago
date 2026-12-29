@@ -69,8 +69,8 @@ struct LogNoteSheet: View {
         RowGroup {
             ToggleRow(
                 icon: "book.pages.fill",
-                title: pet.name.isEmpty ? Text("Also add to their story") : Text("Also add to \(pet.name)’s story"),
-                subtitle: Text("Shows in memories as well as the health log"),
+                title: pet.name.isEmpty ? Text("Also add to the diary") : Text("Also add to \(pet.name)’s diary"),
+                subtitle: Text("Shows in the diary as well as the health log"),
                 isOn: $addToStory
             )
             .accessibilityIdentifier("logNote.addToStory")
@@ -146,9 +146,7 @@ struct LogNoteSheet: View {
         event.pet = pet
         context.insert(event)
         if addToStory {
-            let memory = Memory(date: when, caption: trimmedText, photo: photo)
-            memory.pet = pet
-            context.insert(memory)
+            JourneyActions.saveMemory(nil, for: pet, caption: trimmedText, date: when, photo: photo, isMilestone: false, isLetter: false, in: context)
         }
         CareActions.saved(context)
         dismiss()

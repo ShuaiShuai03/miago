@@ -67,6 +67,7 @@ struct AgentExecutor {
         for event in pet.healthEvents ?? [] { blobs.keep(event.id, event.photo) }
         for document in pet.documents ?? [] { blobs.keep(document.id, document.image) }
         for memory in pet.memories ?? [] { blobs.keep(memory.id, memory.photo) }
+        for figure in pet.figures ?? [] { blobs.keep(figure.id, figure.coat) }
     }
 
     var namedPets: [Pet] {

@@ -25,6 +25,7 @@ nonisolated enum BackupKind: String, Codable, CaseIterable, Sendable {
     case memory
     case dayEntry
     case seniorCheckIn
+    case petFigure
 
     var archiveKey: String {
         switch self {
@@ -45,6 +46,7 @@ nonisolated enum BackupKind: String, Codable, CaseIterable, Sendable {
         case .memory: "memories"
         case .dayEntry: "dayEntries"
         case .seniorCheckIn: "seniorCheckIns"
+        case .petFigure: "petFigures"
         }
     }
 
@@ -67,6 +69,7 @@ nonisolated enum BackupKind: String, Codable, CaseIterable, Sendable {
         case .memory: Memory.self
         case .dayEntry: DayEntry.self
         case .seniorCheckIn: SeniorCheckIn.self
+        case .petFigure: PetFigure.self
         }
     }
 }
@@ -139,6 +142,36 @@ nonisolated struct BackupArchive: Codable, Equatable, Sendable {
     var memories: [MemoryRecord] = []
     var dayEntries: [DayEntryRecord] = []
     var seniorCheckIns: [SeniorCheckInRecord] = []
+    var petFigures: [PetFigureRecord] = []
+}
+
+extension BackupArchive {
+    nonisolated init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            formatVersion: try container.decode(Int.self, forKey: .formatVersion),
+            exportedAt: try container.decode(Date.self, forKey: .exportedAt),
+            app: try container.decode(BackupAppInfo.self, forKey: .app)
+        )
+        pets = try container.decode([PetRecord].self, forKey: .pets)
+        weightEntries = try container.decode([WeightEntryRecord].self, forKey: .weightEntries)
+        bodyConditionEntries = try container.decode([BodyConditionEntryRecord].self, forKey: .bodyConditionEntries)
+        healthEvents = try container.decode([HealthEventRecord].self, forKey: .healthEvents)
+        symptomCheckRecords = try container.decode([SymptomCheckRecordRecord].self, forKey: .symptomCheckRecords)
+        assessmentRecords = try container.decode([AssessmentRecordRecord].self, forKey: .assessmentRecords)
+        petDocuments = try container.decode([PetDocumentRecord].self, forKey: .petDocuments)
+        treatments = try container.decode([TreatmentRecord].self, forKey: .treatments)
+        doseLogs = try container.decode([DoseLogRecord].self, forKey: .doseLogs)
+        snackItems = try container.decode([SnackItemRecord].self, forKey: .snackItems)
+        snackLogs = try container.decode([SnackLogRecord].self, forKey: .snackLogs)
+        snackPlanItems = try container.decode([SnackPlanItemRecord].self, forKey: .snackPlanItems)
+        routineReminders = try container.decode([RoutineReminderRecord].self, forKey: .routineReminders)
+        activityLogs = try container.decode([ActivityLogRecord].self, forKey: .activityLogs)
+        memories = try container.decode([MemoryRecord].self, forKey: .memories)
+        dayEntries = try container.decode([DayEntryRecord].self, forKey: .dayEntries)
+        seniorCheckIns = try container.decode([SeniorCheckInRecord].self, forKey: .seniorCheckIns)
+        petFigures = formatVersion < 2 && !container.contains(.petFigures) ? [] : try container.decode([PetFigureRecord].self, forKey: .petFigures)
+    }
 }
 
 nonisolated struct PetRecord: Codable, Equatable, Sendable {
@@ -338,6 +371,34 @@ nonisolated struct MemoryRecord: Codable, Equatable, Sendable {
     var photo: Data?
     var isMilestone: Bool
     var isLetter: Bool
+    var moodRaw: String = ""
+    var promptID: String = ""
+    var pet: UUID?
+}
+
+extension MemoryRecord {
+    nonisolated init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            id: try container.decode(UUID.self, forKey: .id),
+            date: try container.decode(Date.self, forKey: .date),
+            caption: try container.decode(String.self, forKey: .caption),
+            photo: try container.decodeIfPresent(Data.self, forKey: .photo),
+            isMilestone: try container.decode(Bool.self, forKey: .isMilestone),
+            isLetter: try container.decode(Bool.self, forKey: .isLetter),
+            moodRaw: try container.decodeIfPresent(String.self, forKey: .moodRaw) ?? "",
+            promptID: try container.decodeIfPresent(String.self, forKey: .promptID) ?? "",
+            pet: try container.decodeIfPresent(UUID.self, forKey: .pet)
+        )
+    }
+}
+
+nonisolated struct PetFigureRecord: Codable, Equatable, Sendable {
+    var id: UUID
+    var createdAt: Date
+    var recipe: Data
+    var coat: Data?
+    var photoMark: String
     var pet: UUID?
 }
 
@@ -359,7 +420,7 @@ nonisolated struct SeniorCheckInRecord: Codable, Equatable, Sendable {
 }
 
 nonisolated enum BackupCoding {
-    static let formatVersion = 1
+    static let formatVersion = 2
 
     static func encoder() -> JSONEncoder {
         let encoder = JSONEncoder()
@@ -451,6 +512,7 @@ enum DataExport {
         archive.memories = try all(Memory.self, context).map { record($0, includingPhoto: includingPhoto($0.id)) }.sorted(by: \.date, \.id)
         archive.dayEntries = try all(DayEntry.self, context).map(record).sorted(by: \.date, \.id)
         archive.seniorCheckIns = try all(SeniorCheckIn.self, context).map(record).sorted(by: \.date, \.id)
+        archive.petFigures = try all(PetFigure.self, context).map { record($0, includingPhoto: includingPhoto($0.id)) }.sorted(by: \.createdAt, \.id)
         return archive
     }
 
@@ -540,6 +602,7 @@ enum DataExport {
         objects += try all(Memory.self, context)
         objects += try all(DayEntry.self, context)
         objects += try all(SeniorCheckIn.self, context)
+        objects += try all(PetFigure.self, context)
         return objects
     }
 
@@ -701,6 +764,13 @@ enum DataExport {
         }
 
         for record in fresh(archive.seniorCheckIns, id: \.id, known: try known(SeniorCheckIn.self) { $0.id }, kind: .seniorCheckIn, summary: &plan.summary) {
+            let object = model(record)
+            plan.insertions.append(object)
+            let owner = record.pet.flatMap { pets[$0] }
+            plan.links.append { object.pet = owner }
+        }
+
+        for record in fresh(archive.petFigures, id: \.id, known: try known(PetFigure.self) { $0.id }, kind: .petFigure, summary: &plan.summary) {
             let object = model(record)
             plan.insertions.append(object)
             let owner = record.pet.flatMap { pets[$0] }
@@ -1045,13 +1115,15 @@ extension DataExport {
     static func record(_ memory: Memory, includingPhoto: Bool = true) -> MemoryRecord {
         MemoryRecord(
             id: memory.id, date: memory.date, caption: memory.caption, photo: includingPhoto ? memory.photo : nil,
-            isMilestone: memory.isMilestone, isLetter: memory.isLetter, pet: memory.pet?.id
+            isMilestone: memory.isMilestone, isLetter: memory.isLetter, moodRaw: memory.moodRaw, promptID: memory.promptID, pet: memory.pet?.id
         )
     }
 
     static func model(_ record: MemoryRecord) -> Memory {
         let memory = Memory(date: record.date, caption: record.caption, photo: record.photo, isMilestone: record.isMilestone, isLetter: record.isLetter)
         memory.id = record.id
+        memory.moodRaw = record.moodRaw
+        memory.promptID = record.promptID
         return memory
     }
 
@@ -1077,5 +1149,15 @@ extension DataExport {
         let checkIn = SeniorCheckIn(date: record.date, itemIDs: record.itemIDs)
         checkIn.id = record.id
         return checkIn
+    }
+
+    static func record(_ figure: PetFigure, includingPhoto: Bool = true) -> PetFigureRecord {
+        PetFigureRecord(id: figure.id, createdAt: figure.createdAt, recipe: figure.recipe, coat: includingPhoto ? figure.coat : nil, photoMark: figure.photoMark, pet: figure.pet?.id)
+    }
+
+    static func model(_ record: PetFigureRecord) -> PetFigure {
+        let figure = PetFigure(createdAt: record.createdAt, recipe: record.recipe, coat: record.coat, photoMark: record.photoMark)
+        figure.id = record.id
+        return figure
     }
 }

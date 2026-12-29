@@ -178,6 +178,7 @@ extension AgentExecutor {
             for event in try context.fetch(FetchDescriptor<HealthEvent>()) { blobs.keep(event.id, event.photo) }
             for document in try context.fetch(FetchDescriptor<PetDocument>()) { blobs.keep(document.id, document.image) }
             for memory in try context.fetch(FetchDescriptor<Memory>()) { blobs.keep(memory.id, memory.photo) }
+            for figure in try context.fetch(FetchDescriptor<PetFigure>()) { blobs.keep(figure.id, figure.coat) }
             try DataExport.eraseAll(in: context, forgettingHistory: false)
             settings.selectedPetID = nil
             return .done(String(localized: "Deleted all pet records"), String(localized: "Your AI provider settings were kept."))

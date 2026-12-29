@@ -56,6 +56,17 @@ struct SettingsAIScreen: View {
                     message: Text("Timing comes from your pet's profile and what you log, and every reminder says why."),
                     chip: onDevice
                 )
+                InfoCard(
+                    icon: "pawprint.fill",
+                    title: Text("3D pet"),
+                    message: Text("Made from one photo with Apple’s photo analysis and Miago’s own shapes. It is a likeness, not a scan: what the photo doesn’t show is filled in."),
+                    chip: onDevice
+                )
+                InfoCard(
+                    icon: "mic.fill",
+                    title: Text("Speaking to the diary"),
+                    message: Text("Speech is turned into text on this iPhone when the language is supported here. Otherwise Apple’s speech service does it. The sound is never saved.")
+                )
             }
 
             BannerView(

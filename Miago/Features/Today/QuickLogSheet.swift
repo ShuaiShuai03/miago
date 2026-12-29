@@ -73,7 +73,7 @@ struct QuickLogSheet: View {
         TodayLinkCard(
             icon: "note.text",
             title: Text("Note or photo"),
-            message: pet.name.isEmpty ? Text("Add to their story") : Text("Add to \(pet.name)’s story"),
+            message: Text("Kept in the health log"),
             identifier: "quickLog.note"
         ) {
             router.replaceSheet(with: .logNote)

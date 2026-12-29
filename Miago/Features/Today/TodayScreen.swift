@@ -114,7 +114,8 @@ private struct TodayContent: View {
                                 pet: pet,
                                 content: hero,
                                 minHeight: proxy.size.height,
-                                cornerRadius: Radius.r28
+                                cornerRadius: Radius.r28,
+                                now: now
                             )
                         }
                         .padding(.vertical, Space.s16)
@@ -133,7 +134,8 @@ private struct TodayContent: View {
                             pet: pet,
                             content: hero,
                             topInset: proxy.safeAreaInsets.top,
-                            minHeight: heroHeight(container: proxy)
+                            minHeight: heroHeight(container: proxy),
+                            now: now
                         )
                         .padding(.top, -proxy.safeAreaInsets.top)
                         VStack(alignment: .leading, spacing: LayoutMetrics.sectionSpacing) {
@@ -159,7 +161,8 @@ private struct TodayContent: View {
                     pet: pet,
                     content: hero,
                     topInset: proxy.safeAreaInsets.top,
-                    minHeight: min(300, proxy.size.height * 0.36) + proxy.safeAreaInsets.top
+                    minHeight: min(300, proxy.size.height * 0.36) + proxy.safeAreaInsets.top,
+                    now: now
                 )
                 .padding(.top, -proxy.safeAreaInsets.top)
                 HStack(alignment: .top, spacing: columns.gutter) {
@@ -258,8 +261,20 @@ private struct TodayContent: View {
             ) {
                 router.open(.comfortCare, in: .journey)
             }
+            diaryCard
             quickLog
         case .active:
+            if pet.figure == nil, pet.photo != nil {
+                TodayLinkCard(
+                    icon: "wand.and.stars",
+                    title: Text("Bring \(pet.displayName) to life"),
+                    message: Text("Make a 3D pet from a photo"),
+                    identifier: "today.makeFigure"
+                ) {
+                    router.present(.makeFigure)
+                }
+            }
+            diaryCard
             TodayTreatsCard(petName: displayName, snackDay: pet.snackDay(now: now, calendar: calendar)) {
                 router.careSegment = .snacks
                 router.selectedTab = .care
@@ -267,6 +282,14 @@ private struct TodayContent: View {
                 router.present(.logWeight)
             }
             quickLog
+        }
+    }
+
+    private var diaryCard: some View {
+        TodayDiaryCard(pet: pet, now: now) {
+            router.present(.addMemory(isLetter: false))
+        } onOpen: {
+            router.push(.memories)
         }
     }
 

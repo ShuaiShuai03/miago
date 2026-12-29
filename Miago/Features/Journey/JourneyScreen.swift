@@ -415,7 +415,7 @@ private struct JourneyContent: View {
     @ViewBuilder private var memoriesSection: some View {
         let photos = pet.photoMemories
         if pet.status != .preparing {
-            ScreenSection("Memories") {
+            ScreenSection("Diary") {
                 Button("See all") {
                     router.push(.memories)
                 }
@@ -432,7 +432,7 @@ private struct JourneyContent: View {
                                 Text("Their story starts here")
                                     .font(.mBodyEmphasized)
                                     .foregroundStyle(.mTextPrimary)
-                                Text("Add a first photo.")
+                                Text("Write a first page or add a photo.")
                                     .font(.mFootnote)
                                     .foregroundStyle(.mTextSecondary)
                             }

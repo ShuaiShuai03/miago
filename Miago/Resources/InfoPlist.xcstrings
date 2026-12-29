@@ -36,6 +36,42 @@
           }
         }
       }
+    },
+    "NSMicrophoneUsageDescription" : {
+      "comment" : "Privacy - Microphone Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miago uses the microphone while you dictate a diary entry. The sound is turned into text and is never saved."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miago 在你用语音写日记时使用麦克风。声音会转成文字，不会被保存。"
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription" : {
+      "comment" : "Privacy - Speech Recognition Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miago turns what you say into diary text. This happens on this iPhone when it can. Otherwise Apple’s speech service does it. Miago never keeps the recording."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miago 把你说的话转成日记文字。支持时在这台 iPhone 上完成，否则由 Apple 的语音服务完成。Miago 不会保留录音。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

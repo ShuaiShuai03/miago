@@ -725,7 +725,7 @@ enum Tabby {
             phase = p.y * 14 + warp * 2.6
             strength *= 0.6
         }
-        strength *= 1 - smooth(0.62, 0.8, luma(base))
+        strength *= 1 - smooth(0.46, 0.64, luma(base))
         let band = smooth(0.0, 0.95, sin(phase)) * clamp01(0.55 + 0.75 * wave(p * 2.3))
         let contrast = max(0.42, min(0.88, luma(sampler.darkCoat) / max(0.08, luma(sampler.lightCoat))))
         let deep = base * contrast
