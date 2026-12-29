@@ -48,7 +48,9 @@ In the Chinese run the ten screens that are reached by tapping a button were che
 
 ## Release
 
-Build 5 was archived from commit `ba96410`, the code the runs above tested, and uploaded to App Store Connect on 2026-12-28. The TestFlight app on the Mac then listed Miago with version 1.0, Build 5, an expiry in 90 days and an Install button, which shows the build finished processing and is offered to that tester. App Store Connect itself was not opened, so the tester groups were not looked at. Nothing was installed.
+Build 5 was archived from commit `ba96410`, the code the runs above tested, and uploaded to App Store Connect on 2026-12-28. The TestFlight app on the Mac then listed Miago with version 1.0, Build 5, an expiry in 90 days and an Install button, which shows the build finished processing and is offered to that tester. Nothing was installed.
+
+TestFlight also sent a tester the email "Miago 喵狗 1.0 (5) for iOS is now available to test." at 15:23 UTC on 2026-12-28, three minutes after the upload finished. Builds 2, 3 and 4 produced the same email soon after their uploads. A build that reaches a tester within minutes, with nobody adding it to a group and no Beta App Review wait, is how an internal group with automatic distribution behaves, so this is read as build 5 being available to the existing internal testers. That is an inference from Apple's notification: the App Store Connect website was not opened (no signed-in session was available), so the tester group page itself was not looked at.
 
 ## Simulator notes for iOS 27.3
 
