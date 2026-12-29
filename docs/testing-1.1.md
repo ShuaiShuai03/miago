@@ -72,3 +72,23 @@ The owner decided that 1.1 ships without a run on a physical iPhone. These parts
 - Not submitted to external testing or App Store review.
 
 The first export stopped with "Copy failed" because Homebrew's `rsync` came first in `PATH` and does not work with the system `rsync` that Xcode calls. Run the export with `PATH=/usr/bin:/bin:/usr/sbin:/sbin`.
+
+## Build 8: body scan with LiDAR
+
+Run on 2026-12-29 on commit `a108af3`, the code that was uploaded.
+
+| Command or check | OS | Result |
+|---|---|---|
+| `xcodegen generate` | | Project created, no difference to the committed one |
+| `(cd Packages/MiagoKit && swift test)` | macOS 27.3.1 | 163 passed |
+| `(cd Packages/PetStudio && swift test)` | macOS 27.3.1 | 29 passed |
+| `xcodebuild -project Miago.xcodeproj -scheme Miago -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test` | iOS 27.3 | `TEST SUCCEEDED`, exit code 0: 265 app, 163 engine and 28 3D pet unit tests, and 140 UI test cases with 0 failures and 8 skipped |
+| The same tests in three parts, without the on-demand tools | iOS 26.2 | All passed: the same unit tests, and the UI tests with 0 failures and 1 skipped |
+
+New tests: `BodyScanTests` in PetStudio (measuring computed bodies that move, limits, missing parts, disagreement, coat position, how the phone is held) and in the app (camera refused, pause, unsteady, saving, removing, remaking, backup), and `BodyScanUITests` (both entry points in both languages, refused camera, unsteady pet, sideways, large text, no scanner).
+
+A first full run on iOS 26.2 found that legs were counted as part of the body from slanted views, so some scans of a pet standing still were refused. This was fixed and everything was run again. No earlier test was changed for this build.
+
+**Not tested: a real scan.** No LiDAR iPhone was available, and the simulator has no camera. The ARKit connection has only been compiled. Depth images in the tests are computed from bodies of known shape. The owner will test on a supported iPhone.
+
+Archived as version 1.1, build 8, and uploaded on 2026-12-29 at 19:47 (UTC+8), for internal testing only. TestFlight's email "Miago 喵狗 1.1 (8) for iOS is now available to test." was sent at 19:50. The build was not installed on a phone and not submitted for any review.
