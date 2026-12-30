@@ -55,6 +55,24 @@ struct BodyScanTests {
         #expect(base.fitted(to: result).legLength < 0.85)
     }
 
+    @Test func theScanStartsOnceCameraAccessIsTurnedOnInSettings() async throws {
+        let source = SilentSource()
+        var isReady = false
+        let controller = BodyScanController(source: source, isCameraReady: { isReady })
+        await controller.begin()
+        source.deliver?(.cameraDenied)
+        try await wait(controller) { $0 == .cameraDenied }
+        controller.returnToApp()
+        #expect(controller.state == .cameraDenied)
+        isReady = true
+        controller.returnToApp()
+        #expect(controller.state == .scanning(BodyScanStatus()))
+        source.deliver?(.paused)
+        try await wait(controller) { $0 == .paused }
+        controller.returnToApp()
+        #expect(controller.state == .paused)
+    }
+
     @Test func refusedCameraAndUnsteadyPetAreExplained() async throws {
         let denied = BodyScanController(source: ScriptedBodySource(.denied, kind: .cat, pace: .milliseconds(1)))
         await denied.begin()
