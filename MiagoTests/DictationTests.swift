@@ -91,6 +91,38 @@ struct DictationControllerTests {
         #expect(controller.state == .idle)
     }
 
+    @Test func speakingAgainRightAfterCancellingDeliversText() async {
+        let box = Box()
+        let controller = DictationController(engine: ScriptedDictation(interval: .milliseconds(5)), language: .english)
+        controller.start(after: "Old") { box.text = $0 }
+        await wait { controller.state == .listening }
+        for round in 1...3 {
+            controller.cancel()
+            controller.start(after: "Round \(round)") { box.text = $0 }
+        }
+        await wait { box.text == "Round 3 She chased the red ball and looked so happy" }
+        #expect(box.text == "Round 3 She chased the red ball and looked so happy")
+        #expect(controller.state == .listening)
+        await controller.finish()
+        #expect(controller.state == .idle)
+    }
+
+    @Test func finishingACancelledSessionLeavesTheNextOneListening() async {
+        let box = Box()
+        let controller = DictationController(engine: ScriptedDictation(interval: .milliseconds(5)), language: .english)
+        controller.start(after: "") { _ in }
+        await wait { controller.state == .listening }
+        let finishing = Task { await controller.finish() }
+        await Task.yield()
+        controller.cancel()
+        controller.start(after: "Next") { box.text = $0 }
+        await finishing.value
+        await wait { box.text == "Next She chased the red ball and looked so happy" }
+        #expect(box.text == "Next She chased the red ball and looked so happy")
+        #expect(controller.state == .listening)
+        await controller.finish()
+    }
+
     @Test func languageFollowsTheAppLanguage() {
         #expect(DictationLanguage.preferred(for: Locale(identifier: "zh-Hans")) == .simplifiedChinese)
         #expect(DictationLanguage.preferred(for: Locale(identifier: "en_GB")) == .english)

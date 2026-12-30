@@ -310,9 +310,9 @@ struct AskMiagoScreen: View {
                         .disabled(session.isWorking)
                         .accessibilityIdentifier("ask.undo")
                     }
-                    if let link = activity.link, activity.status != .undone {
+                    if activity.link != nil, activity.status != .undone {
                         Button("Open") {
-                            open(link)
+                            stage.open(activity, in: session)
                         }
                         .buttonStyle(.miagoSmallOutline)
                         .accessibilityIdentifier("ask.open")
@@ -490,14 +490,6 @@ struct AskMiagoScreen: View {
             router.present(.providerConsent(provider.id))
         } else {
             router.push(.settingsModel)
-        }
-    }
-
-    private func open(_ link: AgentLink) {
-        switch link {
-        case .route(let route): router.push(route)
-        case .sheet(let sheet): router.present(sheet)
-        case .share(let document): session.share(document, stage: stage)
         }
     }
 

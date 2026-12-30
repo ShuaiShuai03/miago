@@ -14,17 +14,28 @@ struct AgentExecutor {
     var calendar: Calendar = .current
     var identifier: any BreedIdentifying = BreedIdentifierFactory.make()
     var blobs = AgentBlobs()
+    var subject = AgentSubject()
+    var isActive: () -> Bool = { true }
 
     var pets: [Pet] {
         (try? context.fetch(FetchDescriptor<Pet>(sortBy: [SortDescriptor(\.sortIndex)]))) ?? []
     }
 
     func perform(_ action: AgentAction) async -> AgentActivity {
+        var executor = self
+        executor.subject = AgentSubject()
+        var activity = await executor.carryOut(action)
+        if activity.petID == nil { activity.petID = executor.subject.petID }
+        return activity
+    }
+
+    private func carryOut(_ action: AgentAction) async -> AgentActivity {
         do {
             try validate(action)
             var breed: BreedOutcome?
             if action.kind == .identifyBreed, let attachment, let image = UIImage(data: attachment) {
                 breed = await identifier.identify(image)
+                guard isActive() else { throw AgentRefusal(String(localized: "There was nothing to change.")) }
             }
             try context.save()
             var executor = self
@@ -142,6 +153,12 @@ struct AgentExecutor {
     }
 
     func pet(_ action: AgentAction) throws -> Pet {
+        let found = try resolvedPet(action)
+        subject.petID = found.id
+        return found
+    }
+
+    private func resolvedPet(_ action: AgentAction) throws -> Pet {
         let all = pets
         if let name = action.text("pet") {
             let exact = [AgentActionKind.deletePet, .changeStatus].contains(action.kind)
@@ -158,6 +175,12 @@ struct AgentExecutor {
     }
 
     func item<Model: PersistentModel>(_ action: AgentAction, _ children: (Pet) -> [Model], newest: ([Model]) -> Model? = { $0.first }, names: (Model) -> [String]) throws -> (Model, Pet) {
+        let found = try resolvedItem(action, children, newest: newest, names: names)
+        subject.petID = found.1.id
+        return found
+    }
+
+    private func resolvedItem<Model: PersistentModel>(_ action: AgentAction, _ children: (Pet) -> [Model], newest: ([Model]) -> Model?, names: (Model) -> [String]) throws -> (Model, Pet) {
         let wanted = action.text("item") ?? ""
         let all = pets
         let named = namedPets

@@ -18,6 +18,7 @@ extension AgentExecutor {
             details.weightKilograms = try action.number("weight_kg").map(validWeight)
             details.photo = attachment.flatMap(UIImage.init(data:))
             let pet = try OnboardingCompletion.finish(details, in: context, settings: settings, now: now)
+            subject.petID = pet.id
             return .done(String(localized: "Added \(pet.name)"), pet.species.label, link: .route(.petProfile))
         case .editPet:
             return try editPet(action)

@@ -130,6 +130,7 @@ extension AgentExecutor {
             chosen = try pet(action)
         }
         guard let pet = chosen else { throw AgentRefusal(String(localized: "Add a pet first.")) }
+        subject.petID = pet.id
         let isJuvenile = pet.lifeStageResult(now: now)?.stage == .juvenile
         let items = preparing
             ? PreparingChecklist.groups(for: pet.species).flatMap(\.items)
