@@ -62,6 +62,9 @@ struct BodyScanView: View {
             UIApplication.shared.isIdleTimerDisabled = false
             controller.stop()
         }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { controller.returnToApp() }
+        }
         .onChange(of: hint) { _, hint in
             guard let hint else { return }
             AccessibilityNotification.Announcement(BodyScanText.title(hint, pet: pet)).post()

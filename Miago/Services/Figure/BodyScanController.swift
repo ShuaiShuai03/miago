@@ -18,9 +18,11 @@ final class BodyScanController {
     private(set) var source: (any BodyScanSource)?
     @ObservationIgnored private var scanner = BodyScanner()
     @ObservationIgnored private var run = 0
+    @ObservationIgnored private let isCameraReady: () -> Bool
 
-    init(source: (any BodyScanSource)? = nil) {
+    init(source: (any BodyScanSource)? = nil, isCameraReady: @escaping () -> Bool = { CameraAccess.current == .ready }) {
         self.source = source
+        self.isCameraReady = isCameraReady
     }
 
     nonisolated deinit {}
@@ -47,6 +49,11 @@ final class BodyScanController {
             return
         }
         if Task.isCancelled { return }
+        start()
+    }
+
+    func returnToApp() {
+        guard state == .cameraDenied, isCameraReady() else { return }
         start()
     }
 
