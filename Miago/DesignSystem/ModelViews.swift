@@ -45,7 +45,7 @@ struct ModelOffCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s8) {
-            Text("Plain-language help is off")
+            Text("AI is off")
                 .font(.mHeadline)
                 .foregroundStyle(.mTextPrimary)
             Text(message)
@@ -62,6 +62,7 @@ struct ModelOffCard: View {
 
     private var buttonTitle: LocalizedStringKey {
         if case .providerNeedsConsent = readiness { return "Review and agree" }
+        if case .turnedOffInMiago = readiness { return "Set up AI in Settings" }
         return "Set up a provider"
     }
 
@@ -69,6 +70,8 @@ struct ModelOffCard: View {
         switch readiness {
         case .ready:
             return ""
+        case .turnedOffInMiago:
+            return "AI is not set up yet. You can set it up in Settings. Everything else works as usual."
         case .providerNeedsConsent(let provider):
             return "\(provider.trimmedName) needs your agreement before Miago sends it anything. Everything else works as usual."
         case .siriUnavailable(.turnedOff):

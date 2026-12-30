@@ -1,9 +1,11 @@
 import Foundation
+import FoundationModels
 import MiagoKit
 import Observation
 
 enum ModelReadiness: Hashable {
     case ready
+    case turnedOffInMiago
     case siriUnavailable(SiriAIStatus)
     case providerNeedsConsent(ModelProvider)
 
@@ -36,6 +38,7 @@ final class ModelService {
     }
 
     var readiness: ModelReadiness {
+        guard settings.isAIEnabled else { return .turnedOffInMiago }
         if let provider = settings.selectedProvider {
             return settings.hasConsent(provider) ? .ready : .providerNeedsConsent(provider)
         }
@@ -99,14 +102,42 @@ final class ModelService {
         }
     }
 
+    var contextSize: Int? {
+        usesProvider ? nil : stubClient != nil ? 4_096 : SystemLanguageModel.default.contextSize
+    }
+
+    func plan(_ request: AgentRequest, context: ([AgentCategory]) -> [String]) async -> Result<AgentPlan, ModelFailure> {
+        guard let client = activeClient() else { return .failure(.modelUnavailable) }
+        var request = request
+        var categories: [AgentCategory] = []
+        let routing = AgentPromptBuilder.routing(request, language: Self.language)
+        switch await client.structuredReply(to: routing, shape: .categories) {
+        case .failure(let failure): return .failure(failure)
+        case .success(let reply): categories = AgentParser.categories(from: reply) ?? []
+        }
+        if let size = contextSize { categories = AgentPromptBuilder.fitting(categories, contextSize: size) }
+        if categories.isEmpty { return .success(AgentPlan()) }
+        request.context = context(categories)
+        let prompt = AgentPromptBuilder.planning(request, categories: categories, language: Self.language, contextSize: contextSize)
+        let shape = AgentReplyShape.plan([.answerQuestion] + categories.flatMap(\.actions))
+        switch await client.structuredReply(to: prompt, shape: shape) {
+        case .failure(let failure): return .failure(failure)
+        case .success(let reply): return .success(AgentParser.plan(from: reply) ?? AgentPlan())
+        }
+    }
+
     func explanation(for key: String) -> ScreenedText? {
         explanations[cacheKey(key)]
     }
 
     func explain(key: String, petName: String, findings: [String], allowedNames: [String]) async -> Result<ScreenedText, ModelFailure> {
+        await cached(key, task: .explainAssessment(petName: petName, findings: findings), allowedNames: allowedNames)
+    }
+
+    func cached(_ key: String, task: ModelTask, allowedNames: [String]) async -> Result<ScreenedText, ModelFailure> {
         let stored = cacheKey(key)
         if let cached = explanations[stored] { return .success(cached) }
-        let result = await run(.explainAssessment(petName: petName, findings: findings), allowedNames: allowedNames)
+        let result = await run(task, allowedNames: allowedNames)
         if case .success(let text) = result { explanations[stored] = text }
         return result
     }

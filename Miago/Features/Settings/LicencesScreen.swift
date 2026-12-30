@@ -77,6 +77,11 @@ struct LicencesScreen: View {
                 chip: Chip("CC0 or public domain")
             )
             InfoCard(
+                icon: "pawprint.fill",
+                title: Text("3D pet"),
+                message: Text("The 3D shapes, fur, light and movement are Miago’s own work. Apple’s Vision, ARKit and Metal frameworks analyse the photo, measure the body and draw the pet. No third-party 3D model or AI model is used.")
+            )
+            InfoCard(
                 icon: "square.grid.2x2.fill",
                 title: Text("Symbols"),
                 message: Text("Icons are SF Symbols, provided by Apple and used under the licence agreement for Xcode and the Apple SDKs.")

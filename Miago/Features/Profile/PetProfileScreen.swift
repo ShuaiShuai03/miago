@@ -90,6 +90,15 @@ private struct ProfileContent: View {
                 }
             }
             aboutRows
+            RowGroup {
+                Button {
+                    if pet.figure == nil { router.present(.makeFigure) } else { router.push(.petFigure) }
+                } label: {
+                    DetailRow(icon: "wand.and.stars", tone: tone, title: Text("3D pet"), subtitle: Text("Made from a photo, on this iPhone"), value: pet.figure == nil ? Text("Make") : Text("Open"))
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("profile.figure")
+            }
             ScreenSection("Care team") {
                 RowGroup {
                     rowButton("profile.vet", editor: .vet) {

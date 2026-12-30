@@ -33,6 +33,7 @@ private struct CareContent: View {
     @Environment(AppRouter.self) private var router
     @Environment(\.scenePhase) private var scenePhase
     @State private var permission = NotificationPermission()
+    @Namespace private var actionNamespace
 
     private var isPreparing: Bool { pet.status == .preparing }
 
@@ -104,6 +105,7 @@ private struct CareContent: View {
         })
         .careBottomActions(showsBottomAction(medical)) {
             bottomAction
+                .glassEffectID("care.action", in: actionNamespace)
         }
     }
 
@@ -114,14 +116,12 @@ private struct CareContent: View {
                 router.present(.petSwitcher)
             }
             .accessibilityIdentifier("care.pet")
-            Picker(selection: $router.careSegment) {
-                Text("Medical").tag(CareSegment.medical)
-                Text("Snacks").tag(CareSegment.snacks)
-                Text("Routine").tag(CareSegment.routine)
-            } label: {
-                Text("Care section")
-            }
-            .pickerStyle(.segmented)
+            MiagoSegmented(
+                options: [(.medical, "Medical"), (.snacks, "Snacks"), (.routine, "Routine")],
+                selection: $router.careSegment
+            )
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel(Text("Care section"))
             .accessibilityIdentifier("care.segment")
         }
     }

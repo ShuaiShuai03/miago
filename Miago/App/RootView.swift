@@ -3,16 +3,28 @@ import SwiftData
 import SwiftUI
 
 enum AppTab: String, Hashable, CaseIterable, Sendable {
+    case ask
     case today
     case health
     case care
     case journey
+
+    static func atLaunch(hasOnboarded: Bool, isModelReady: Bool) -> AppTab {
+        hasOnboarded && isModelReady ? .ask : .today
+    }
 }
 
 struct RootView: View {
     @Query(sort: \Pet.sortIndex) private var pets: [Pet]
     @Environment(AppSettings.self) private var settings
+    @Environment(ModelService.self) private var model
+    @Environment(\.modelContext) private var context
     @State private var router = AppRouter()
+    @Namespace private var dockNamespace
+
+    private var themePhoto: Data? {
+        CurrentPet.resolve(pets, settings: settings)?.photo
+    }
 
     var body: some View {
         Group {
@@ -23,19 +35,27 @@ struct RootView: View {
             }
         }
         .environment(router)
-        .sheet(item: sheetBinding) { route in
+        .environment(\.dockNamespace, dockNamespace)
+        .sheet(item: sheetBinding, onDismiss: sheetDidClose) { route in
             SheetDestination(route: route)
+                .miagoDockZoom(route, in: dockNamespace)
                 .environment(router)
         }
         .fullScreenCover(item: coverBinding) { route in
             SheetDestination(route: route)
                 .environment(router)
         }
+        .tint(.mAccent)
+        .onAppear(perform: chooseLaunchTab)
+        .onChange(of: themePhoto, initial: true) { _, photo in
+            PetTheme.shared.use(photo: photo)
+        }
         .task {
             if !pets.isEmpty && !settings.hasOnboarded {
                 settings.hasOnboarded = true
             }
             #if DEBUG
+            await DebugLaunch.makeFigures(pets: pets, context: context)
             DebugLaunch.apply(router: router, settings: settings, pets: pets)
             #endif
         }
@@ -51,6 +71,20 @@ struct RootView: View {
         }
     }
 
+    private func chooseLaunchTab() {
+        guard !AppRouter.hasChosenLaunchTab else { return }
+        AppRouter.hasChosenLaunchTab = true
+        #if DEBUG
+        if DebugLaunch.keepsTodayAtLaunch { return }
+        #endif
+        router.selectedTab = .atLaunch(hasOnboarded: settings.hasOnboarded || !pets.isEmpty, isModelReady: model.isReady)
+    }
+
+    private func sheetDidClose() {
+        if router.sheet == nil { DockZoom.shared.source = nil }
+        router.sheetDidClose()
+    }
+
     private var sheetBinding: Binding<SheetRoute?> {
         Binding(get: { router.sheet }, set: { router.sheet = $0 })
     }
@@ -62,24 +96,39 @@ struct RootView: View {
     private var tabs: some View {
         @Bindable var router = router
         return TabView(selection: $router.selectedTab) {
+            Tab("Ask Miago", systemImage: "sparkles", value: AppTab.ask) {
+                NavigationStack(path: $router.askPath) {
+                    AskMiagoScreen()
+                        .miagoDockToolbar(.ask)
+                        .routeDestinations()
+                }
+            }
             Tab("Today", systemImage: "house.fill", value: AppTab.today) {
                 NavigationStack(path: $router.todayPath) {
-                    TodayScreen().routeDestinations()
+                    TodayScreen()
+                        .miagoDockToolbar(.today)
+                        .routeDestinations()
                 }
             }
             Tab("Health", systemImage: "heart.text.square.fill", value: AppTab.health) {
                 NavigationStack(path: $router.healthPath) {
-                    HealthScreen().routeDestinations()
+                    HealthScreen()
+                        .miagoDockToolbar(.health)
+                        .routeDestinations()
                 }
             }
             Tab("Care", systemImage: "checklist", value: AppTab.care) {
                 NavigationStack(path: $router.carePath) {
-                    CareScreen().routeDestinations()
+                    CareScreen()
+                        .miagoDockToolbar(.care)
+                        .routeDestinations()
                 }
             }
             Tab("Journey", systemImage: "pawprint.fill", value: AppTab.journey) {
                 NavigationStack(path: $router.journeyPath) {
-                    JourneyScreen().routeDestinations()
+                    JourneyScreen()
+                        .miagoDockToolbar(.journey)
+                        .routeDestinations()
                 }
             }
         }
@@ -121,6 +170,7 @@ struct RouteDestination: View {
         case .sayingGoodbye: SayingGoodbyeScreen()
         case .remembrance: RemembranceScreen()
         case .petProfile: PetProfileScreen()
+        case .petFigure: PetFigureScreen()
         case .inMemory: InMemoryScreen()
         case .settings: SettingsScreen()
         case .settingsAI: SettingsAIScreen()
@@ -153,6 +203,7 @@ struct SheetDestination: View {
         case .logActivity(let kind): LogActivitySheet(kind: kind).miagoSheet(detents: [.medium, .large])
         case .logNote: LogNoteSheet().miagoSheet(detents: [.medium, .large])
         case .addMemory(let isLetter): AddMemorySheet(isLetter: isLetter).miagoSheet()
+        case .makeFigure: MakeFigureSheet().miagoSheet()
         case .dayEntry: DayEntrySheet().miagoSheet()
         case .addDocument: AddDocumentSheet().miagoSheet(detents: [.medium, .large])
         case .language: LanguageSheet().miagoSheet(detents: [.medium])

@@ -40,7 +40,10 @@ final class BrandUITests: XCTestCase {
         XCUIDevice.shared.press(.home)
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let icon = springboard.icons["Miago"].firstMatch
-        _ = icon.waitForExistence(timeout: 8)
+        if !icon.waitForExistence(timeout: 8) {
+            app.terminate()
+            _ = icon.waitForExistence(timeout: 8)
+        }
         attach("brand-home-screen")
         XCTAssertTrue(icon.exists)
     }

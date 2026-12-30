@@ -60,6 +60,18 @@ struct SiriAIClient: LanguageModelClient {
         }
     }
 
+    func structuredReply(to prompt: ModelPrompt, shape: AgentReplyShape) async -> Result<String, ModelFailure> {
+        guard SystemLanguageModel.default.isAvailable else { return .failure(.modelUnavailable) }
+        let session = LanguageModelSession(instructions: prompt.system)
+        do {
+            let schema = try AgentSchema.make(shape)
+            let response = try await session.respond(to: prompt.user, schema: schema, includeSchemaInPrompt: false)
+            return .success(response.content.jsonString)
+        } catch {
+            return .failure(Self.failure(for: error))
+        }
+    }
+
     static func image(from data: Data) -> CGImage? {
         guard let source = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
         return CGImageSourceCreateImageAtIndex(source, 0, nil)

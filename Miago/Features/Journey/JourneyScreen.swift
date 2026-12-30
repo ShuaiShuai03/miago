@@ -352,8 +352,7 @@ private struct JourneyContent: View {
         .padding(.vertical, Space.s8)
         .padding(.horizontal, Space.s16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.mCard, in: RoundedRectangle(cornerRadius: Radius.r20, style: .continuous))
-        .miagoCardShadow()
+        .miagoSurface(radius: Radius.r20)
     }
 
     private func subtitle(_ status: JourneyStepStatus, journey: Journey) -> String {
@@ -416,7 +415,7 @@ private struct JourneyContent: View {
     @ViewBuilder private var memoriesSection: some View {
         let photos = pet.photoMemories
         if pet.status != .preparing {
-            ScreenSection("Memories") {
+            ScreenSection("Diary") {
                 Button("See all") {
                     router.push(.memories)
                 }
@@ -433,7 +432,7 @@ private struct JourneyContent: View {
                                 Text("Their story starts here")
                                     .font(.mBodyEmphasized)
                                     .foregroundStyle(.mTextPrimary)
-                                Text("Add a first photo.")
+                                Text("Write a first page or add a photo.")
                                     .font(.mFootnote)
                                     .foregroundStyle(.mTextSecondary)
                             }

@@ -77,7 +77,11 @@ private struct NewPetFlow: View {
                     },
                     siriStatus: model.siriStatus,
                     onModelSetupDone: { addsProvider in
-                        model.settings.setupPromptShown = true
+                        if addsProvider {
+                            model.settings.setupPromptShown = true
+                        } else {
+                            model.settings.skipAI()
+                        }
                         if finish(), addsProvider {
                             router.push(.settingsModel)
                             router.replaceSheet(with: .editProvider(nil))

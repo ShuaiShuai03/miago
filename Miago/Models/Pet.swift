@@ -49,6 +49,7 @@ final class Pet {
     @Relationship(deleteRule: .cascade, inverse: \DayEntry.pet) var dayEntries: [DayEntry]? = []
     @Relationship(deleteRule: .cascade, inverse: \SeniorCheckIn.pet) var seniorCheckIns: [SeniorCheckIn]? = []
     @Relationship(deleteRule: .cascade, inverse: \PetDocument.pet) var documents: [PetDocument]? = []
+    @Relationship(deleteRule: .cascade, inverse: \PetFigure.pet) var figures: [PetFigure]? = []
 
     init(name: String = "", species: Species = .cat, status: PetStatus = .active) {
         self.name = name
@@ -100,6 +101,13 @@ final class Pet {
 
     var activeTreatments: [Treatment] {
         (treatments ?? []).filter { $0.isActive }
+    }
+
+    var isGone: Bool { isDeleted || modelContext == nil }
+
+    var figure: PetFigure? {
+        guard !isGone else { return nil }
+        return (figures ?? []).filter { !$0.isDeleted }.max { ($0.createdAt, $0.id.uuidString) < ($1.createdAt, $1.id.uuidString) }
     }
 
     var receivesReminders: Bool {
@@ -233,5 +241,22 @@ final class PetDocument {
         self.date = date
         self.title = title
         self.image = image
+    }
+}
+
+@Model
+final class PetFigure {
+    var id: UUID = UUID()
+    var createdAt: Date = Date.now
+    var recipe: Data = Data()
+    @Attribute(.externalStorage) var coat: Data?
+    var photoMark: String = ""
+    var pet: Pet?
+
+    init(createdAt: Date = .now, recipe: Data, coat: Data?, photoMark: String = "") {
+        self.createdAt = createdAt
+        self.recipe = recipe
+        self.coat = coat
+        self.photoMark = photoMark
     }
 }

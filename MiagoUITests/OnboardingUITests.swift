@@ -181,7 +181,7 @@ final class OnboardingUITests: XCTestCase {
         guard photo.waitForExistence(timeout: timeout) else {
             throw XCTSkip("The simulator photo library is empty or the system picker changed; add media with simctl addmedia.")
         }
-        photo.tap()
+        photo.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         XCTAssertTrue(exists("onboarding.saveMixed", in: app))
     }
 

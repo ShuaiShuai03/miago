@@ -4,8 +4,9 @@ Miago (喵狗) is a native iOS app that helps owners care for a cat or dog throu
 
 ## Status
 
-The first release is built: a native SwiftUI app for iPhone (iOS 26 or later) in English and Simplified Chinese, with all five capabilities below working on-device and an optional AI model for wording, answers and drafts. It is in internal TestFlight testing. It has not been submitted to the App Store.
+Version 1.1 is built: a native SwiftUI app for iPhone (iOS 26 or later) in English and Simplified Chinese, with all five capabilities below working on-device and AI that can operate the app (optional: everything manual and rules-based works without it). It is in internal TestFlight testing. It has not been submitted to the App Store.
 
+- Testing: [docs/testing-1.1.md](docs/testing-1.1.md) records what was run for 1.1, on which device and OS, and what was not tested. [docs/testing-1.0-5.md](docs/testing-1.0-5.md) is the record for 1.0 (5).
 - Research: [docs/synthesis.md](docs/synthesis.md) ranks what owners struggle with and ties each point to a feature or to the reason it is left out.
 - Decisions: [docs/decisions.md](docs/decisions.md) records the minimum iOS version, languages, AI model, storage and reference-data choices.
 - Design: a Figma prototype of every first-release screen, with light and dark appearance, larger text sizes, iPhone Duo layouts, and empty, loading, error and permission states.
@@ -18,7 +19,14 @@ The first release is built: a native SwiftUI app for iPhone (iOS 26 or later) in
 4. **Schedules** for medical treatments (medicines, vaccines, deworming) and, separately, for snacks.
 5. **Reminders** for grooming, walks and daily care that say why they appear and can be edited, snoozed or turned off.
 
-On top of these, an **AI model** puts health check results in plain words, answers care questions from the pet's record ("Ask Miago"), gives a second opinion on breed from the photo and drafts memory captions and vet notes. The model is Siri AI (Apple's system model) by default, or a provider the owner adds that speaks the OpenAI API protocol. It never decides a health result: findings, citations and "see a vet" warnings still come from the rules. A question that mentions a warning sign is answered by the triage rules without the model, and wording about medicines or doses is removed from model text.
+New in 1.1:
+
+6. **Diary.** A question for today that follows what was logged, dictation in Chinese and English, and pages from the same time in earlier years.
+7. **3D pet.** One photo becomes an animated 3D pet with the same coat, markings and eyes. It breathes, blinks, sleeps at night, responds to touch and reacts to the diary. Everything is made on the iPhone.
+
+On top of these, **AI operates the app**. In "Ask Miago" the owner says what to do and Miago does it at once, showing each action with its result and an Undo. It also answers care questions from the pet's record, gives its own view and advice on health results (labelled as AI-generated), gives a second opinion on breed from the photo and drafts memory captions and vet notes. The model is Siri AI (Apple's system model) by default, or a provider the owner adds that speaks the OpenAI API protocol.
+
+Two things stay outside AI control, in code: the rules-based urgent and same-day vet warnings are always shown and cannot be downgraded or deleted by AI, and AI cannot invent or change a medicine dose or log a dose beyond the schedule. Without a model, the manual screens and everything rules-based keep working. See [docs/decisions.md](docs/decisions.md).
 
 ## Build and run
 
@@ -37,15 +45,17 @@ Or open `Miago.xcodeproj` in Xcode and run the `Miago` scheme.
 - **Signing for a device.** Copy `Config/Signing.example.xcconfig` to `Config/Signing.local.xcconfig` and set your team ID and bundle identifier. That file is git-ignored. iCloud sync needs an Apple Developer Program membership; without it the app runs with local storage only.
 - **Sample data.** Launch with `-MiagoInMemory -MiagoSeed sample` to get three sample pets in a throwaway store. Other debug launch arguments are listed in `CLAUDE.md`.
 - **Breed model on the Simulator.** Vision runs on the CPU in the Simulator and its suggestions there are not representative. Judge breed suggestions on a device.
+- **3D pet on the Simulator.** The Simulator cannot analyse the photo. Set `MIAGO_PET_ANALYSIS` to `Tools/PetFigure/Fixtures/analysis` in the app's environment to use recorded results for the sample photos. To add a photo, run `swift run -c release --package-path Packages/PetStudio petstudio analyse <folder> <photo>`.
 
 ## Tests
 
 ```sh
 (cd Packages/MiagoKit && swift test)
+(cd Packages/PetStudio && swift test)
 xcodebuild -project Miago.xcodeproj -scheme Miago -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test
 ```
 
-`MiagoKit` holds the rules engines (nutrition, body condition, life stages, vaccine plan, dose schedules, symptom triage, health assessment, reminder scheduling), the model layer (provider validation, OpenAI-protocol coding, prompts, and the screens that keep medicine wording out and route warning signs to the rules) and their tests. `MiagoTests` covers the app's own logic, including notification planning, data export and import, localisation and the breed decision rules. `MiagoUITests` drives the main flows.
+`MiagoKit` holds the rules engines (nutrition, body condition, life stages, vaccine plan, dose schedules, symptom triage, health assessment, reminder scheduling), the model layer (provider validation, OpenAI-protocol coding, prompts, the action catalogue and parser, and the guards for doses and warnings) and their tests. `MiagoTests` covers the app's own logic, including notification planning, data export and import, localisation and the breed decision rules. `MiagoUITests` drives the main flows.
 
 The iPhone Duo is checked separately on the iPhone Duo simulator: `DuoAuditUITests` opens every screen in each posture (folded and unfolded, in portrait, upside down and both landscapes), saves a screenshot and reports anything off-screen, under the system strip or across the fold. The procedure is in [CLAUDE.md](CLAUDE.md).
 
@@ -53,6 +63,7 @@ The iPhone Duo is checked separately on the iPhone Duo simulator: `DuoAuditUITes
 
 - `Packages/MiagoKit`: pure Swift rules engines. Every health value is listed with its source and verification status in [Packages/MiagoKit/README.md](Packages/MiagoKit/README.md); the values were re-read at their primary sources in [docs/research-verified-values.md](docs/research-verified-values.md).
 - `Miago`: the SwiftUI app, SwiftData storage with optional private iCloud sync, local notifications, and the Vision plus Core ML breed identifier.
+- `Packages/PetStudio`: the 3D pet, from photo analysis to Metal drawing. How it was chosen and what it cannot do is in [docs/decisions.md](docs/decisions.md), section 7. It uses no third-party model, asset or code.
 - Breed model: 69 breeds, trained on openly licensed photos and released under CC BY-SA 4.0. Sources, accuracy, thresholds and limits are in [docs/breed-model.md](docs/breed-model.md); the scripts to rebuild it are in `Tools/BreedModel`.
 - iPhone Duo: layouts follow the measured sizes and platform notes in [docs/research-iphone-duo.md](docs/research-iphone-duo.md). Unfolded, screens use two pages aligned to the fold; folded, they fit the outer screen beside the system strip, in every orientation.
 

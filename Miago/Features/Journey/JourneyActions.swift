@@ -107,18 +107,23 @@ enum JourneyActions {
         photo: Data?,
         isMilestone: Bool,
         isLetter: Bool,
+        promptID: String? = nil,
         in context: ModelContext
     ) -> Memory {
         let trimmed = caption.trimmingCharacters(in: .whitespacesAndNewlines)
+        let mood = isLetter || trimmed.isEmpty ? nil : DiaryMoodReader.mood(of: trimmed)
         if let existing {
             existing.caption = trimmed
             existing.date = date
             existing.photo = photo
             existing.isMilestone = isMilestone
+            existing.mood = mood
             try? context.save()
             return existing
         }
         let memory = Memory(date: date, caption: trimmed, photo: photo, isMilestone: isMilestone, isLetter: isLetter)
+        memory.mood = mood
+        memory.promptID = promptID ?? ""
         memory.pet = pet
         context.insert(memory)
         try? context.save()
@@ -157,12 +162,7 @@ extension Pet {
 
 extension AppRouter {
     func replaceCurrentStack(with routes: [Route]) {
-        switch selectedTab {
-        case .today: todayPath = routes
-        case .health: healthPath = routes
-        case .care: carePath = routes
-        case .journey: journeyPath = routes
-        }
+        currentPath = routes
     }
 }
 

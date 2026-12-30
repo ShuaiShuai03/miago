@@ -2,5 +2,5 @@ import Testing
 @testable import Miago
 
 @Test func schemaListsEveryModel() {
-    #expect(MiagoSchema.models.count == 17)
+    #expect(MiagoSchema.models.count == 18)
 }

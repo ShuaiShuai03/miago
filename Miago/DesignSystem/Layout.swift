@@ -124,12 +124,25 @@ struct GroupLabel: View {
     }
 }
 
+private struct BottomActionsModifier<Actions: View>: ViewModifier {
+    @ViewBuilder var actions: () -> Actions
+    @Environment(\.colorScheme) private var colorScheme
+
+    func body(content: Content) -> some View {
+        content.safeAreaBar(edge: .bottom, spacing: 0) {
+            BottomActionBar(content: actions)
+                .environment(\.colorScheme, colorScheme)
+        }
+    }
+}
+
 struct BottomActionBar<Content: View>: View {
     @ViewBuilder var content: () -> Content
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var columns: PageLayout.Columns?
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     private var stack: AnyLayout {
         verticalSizeClass == .compact && !dynamicTypeSize.isAccessibilitySize
@@ -137,8 +150,22 @@ struct BottomActionBar<Content: View>: View {
             : AnyLayout(VStackLayout(spacing: Space.s8))
     }
 
+    @ViewBuilder
+    private var backing: some View {
+        if reduceTransparency {
+            Color.mCanvas
+        } else {
+            VStack(spacing: 0) {
+                LinearGradient(colors: [Color.mCanvas.opacity(0), Color.mCanvas.opacity(0.94)], startPoint: .top, endPoint: .bottom)
+                    .frame(height: Space.s20)
+                Color.mCanvas.opacity(0.94)
+            }
+            .allowsHitTesting(false)
+        }
+    }
+
     var body: some View {
-        Group {
+        GlassEffectContainer(spacing: Space.s4) {
             if PagesEnvironment.isTwoPage(horizontalSizeClass), let columns {
                 VStack(spacing: Space.s8) {
                     content()
@@ -159,11 +186,11 @@ struct BottomActionBar<Content: View>: View {
         .padding(.bottom, Space.s8)
         .background(alignment: .trailing) {
             if PagesEnvironment.isTwoPage(horizontalSizeClass), let columns {
-                Color.mCanvas
+                backing
                     .frame(width: columns.trailing + LayoutMetrics.screenPadding + columns.gutter / 2)
                     .ignoresSafeArea(edges: .bottom)
             } else {
-                Color.mCanvas
+                backing
                     .ignoresSafeArea(edges: .bottom)
             }
         }
@@ -177,16 +204,14 @@ struct BottomActionBar<Content: View>: View {
 
 extension View {
     func bottomActions<Actions: View>(@ViewBuilder _ actions: @escaping () -> Actions) -> some View {
-        safeAreaInset(edge: .bottom, spacing: 0) {
-            BottomActionBar(content: actions)
-        }
+        modifier(BottomActionsModifier(actions: actions))
     }
 
     func miagoSheet(detents: Set<PresentationDetent> = [.large]) -> some View {
         self
             .presentationDetents(Set(detents.map { $0 == .medium ? .custom(RoomyMediumDetent.self) : $0 }))
             .presentationDragIndicator(.visible)
-            .presentationBackground(.mCanvas)
+            .presentationBackground { MiagoBackdrop() }
             .presentationCornerRadius(Radius.r28)
     }
 }

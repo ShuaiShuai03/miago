@@ -11,7 +11,7 @@ struct AddMemorySheet: View {
 
     var body: some View {
         if let pet = CurrentPet.resolve(pets, settings: settings) {
-            MemoryForm(pet: pet, existing: nil, isLetter: isLetter) {
+            NewMemoryFlow(pet: pet, isLetter: isLetter) {
                 dismiss()
             }
         } else {
@@ -22,12 +22,30 @@ struct AddMemorySheet: View {
     }
 }
 
+private struct NewMemoryFlow: View {
+    let pet: Pet
+    let isLetter: Bool
+    let onDone: () -> Void
+    @State private var saved: Memory?
+
+    var body: some View {
+        if let saved, let look = StageLook(pet.figure), !saved.isDeleted {
+            DiaryReactionView(pet: pet, look: look, memory: saved, onDone: onDone)
+        } else {
+            MemoryForm(pet: pet, existing: nil, isLetter: isLetter) { memory in
+                if !isLetter, pet.figure?.coat != nil { saved = memory } else { onDone() }
+            }
+        }
+    }
+}
+
 struct MemoryForm: View {
     let pet: Pet
     let existing: Memory?
     let isLetter: Bool
-    var onDone: () -> Void
+    var onDone: (Memory) -> Void
     @Environment(\.modelContext) private var context
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(AppSettings.self) private var settings
     @Environment(ModelService.self) private var model
     @State private var draft: DraftState = .idle
@@ -38,10 +56,13 @@ struct MemoryForm: View {
     @State private var pickerItem: PhotosPickerItem?
     @State private var isLoadingPhoto = false
     @State private var photoFailed = false
+    @State private var dictation = DictationController()
+    @State private var prompt: DiaryPrompt?
     @FocusState private var letterFocused: Bool
+    @FocusState private var captionFocused: Bool
     @ScaledMetric(relativeTo: .body) private var photoHeight: CGFloat = 180
 
-    init(pet: Pet, existing: Memory?, isLetter: Bool, onDone: @escaping () -> Void) {
+    init(pet: Pet, existing: Memory?, isLetter: Bool, onDone: @escaping (Memory) -> Void) {
         self.pet = pet
         self.existing = existing
         self.isLetter = isLetter
@@ -50,6 +71,7 @@ struct MemoryForm: View {
         _date = State(initialValue: existing?.date ?? .now)
         _photo = State(initialValue: existing?.photo)
         _isMilestone = State(initialValue: existing?.isMilestone ?? false)
+        _prompt = State(initialValue: existing == nil && !isLetter ? pet.diaryPrompt() : nil)
     }
 
     private var trimmed: String { caption.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -61,7 +83,7 @@ struct MemoryForm: View {
 
     private var title: LocalizedStringKey {
         if isLetter { return existing == nil ? "A note" : "Edit note" }
-        return existing == nil ? "New memory" : "Edit memory"
+        return existing == nil ? "Diary" : "Edit diary page"
     }
 
     var body: some View {
@@ -76,6 +98,10 @@ struct MemoryForm: View {
             guard let item else { return }
             loadPhoto(item)
         }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background { Task { await dictation.finish() } }
+        }
+        .onDisappear { dictation.cancel() }
     }
 
     @ViewBuilder private var letter: some View {
@@ -113,6 +139,16 @@ struct MemoryForm: View {
     }
 
     @ViewBuilder private var memory: some View {
+        if let prompt {
+            DiaryPromptCard(invitation: DiaryPromptText.invitation(prompt, pet: pet), tone: pet.diaryTone, showsOpenings: trimmed.isEmpty && !dictation.isBusy) { opening in
+                caption = opening
+                captionFocused = true
+            }
+        }
+        DiaryTextField(text: $caption, isFocused: $captionFocused, dictation: dictation, tone: pet.diaryTone)
+        if model.isReady {
+            DraftCaptionRow(state: draft, modelName: model.modelName, action: draftCaption)
+        }
         photoArea
         if photoFailed {
             BannerView(
@@ -122,23 +158,13 @@ struct MemoryForm: View {
                 icon: "exclamationmark.circle.fill"
             )
         }
-        MiagoField(label: "Caption") {
-            TextField("What happened?", text: $caption, axis: .vertical)
-                .lineLimit(1...4)
-                .padding(.vertical, Space.s12)
-                .accessibilityIdentifier("memory.caption")
-        }
-        if model.isReady {
-            DraftCaptionRow(state: draft, modelName: model.modelName, action: draftCaption)
-        }
         VStack(spacing: 0) {
             datePicker(tone: .accent)
             Divider().overlay(Color.mBorder).padding(.leading, Space.s16)
             ToggleRow(icon: "star.fill", title: Text("Mark as a milestone"), isOn: $isMilestone)
                 .accessibilityIdentifier("memory.milestone")
         }
-        .background(.mCard, in: RoundedRectangle(cornerRadius: Radius.r20, style: .continuous))
-        .miagoCardShadow()
+        .miagoSurface(radius: Radius.r20)
     }
 
     private func draftCaption() {
@@ -164,8 +190,7 @@ struct MemoryForm: View {
 
     private func dateRow(tone: Tone) -> some View {
         datePicker(tone: tone)
-            .background(.mCard, in: RoundedRectangle(cornerRadius: Radius.r20, style: .continuous))
-            .miagoCardShadow()
+            .miagoSurface(radius: Radius.r20)
     }
 
     private func datePicker(tone: Tone) -> some View {
@@ -234,7 +259,15 @@ struct MemoryForm: View {
     }
 
     private func save() {
-        JourneyActions.saveMemory(
+        Task {
+            await dictation.finish()
+            store()
+        }
+    }
+
+    private func store() {
+        guard canSave else { return }
+        let memory = JourneyActions.saveMemory(
             existing,
             for: pet,
             caption: caption,
@@ -242,9 +275,10 @@ struct MemoryForm: View {
             photo: isLetter ? nil : photo,
             isMilestone: isLetter ? false : isMilestone,
             isLetter: isLetter,
+            promptID: prompt?.id,
             in: context
         )
-        onDone()
+        onDone(memory)
     }
 }
 

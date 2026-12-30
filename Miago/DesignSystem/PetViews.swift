@@ -70,6 +70,11 @@ struct PetContextRow: View {
     let pet: Pet
     let detail: String
     var action: (() -> Void)?
+    @Environment(\.petSwitchingInDock) private var switchingInDock
+
+    private var isSwitcher: Bool {
+        action != nil && !switchingInDock
+    }
 
     var body: some View {
         Button {
@@ -86,7 +91,7 @@ struct PetContextRow: View {
                         .foregroundStyle(.mTextSecondary)
                 }
                 Spacer(minLength: Space.s8)
-                if action != nil {
+                if isSwitcher {
                     Image(systemName: "chevron.down")
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(.mTextTertiary)
@@ -97,8 +102,9 @@ struct PetContextRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .disabled(action == nil)
-        .accessibilityHint(action == nil ? Text(verbatim: "") : Text("Switch pet"))
+        .allowsHitTesting(isSwitcher)
+        .accessibilityRemoveTraits(isSwitcher ? [] : .isButton)
+        .accessibilityHint(isSwitcher ? Text("Switch pet") : Text(verbatim: ""))
     }
 }
 

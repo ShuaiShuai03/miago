@@ -50,7 +50,7 @@ final class SettingsUITests: XCTestCase {
 
     @MainActor
     private func brightness(of app: XCUIApplication) -> Double {
-        XCUIScreen.screens.map { brightness(of: $0.screenshot().image.cgImage) }.max() ?? -1
+        brightness(of: app.surface.screenshot().image.cgImage)
     }
 
     private func brightness(of image: CGImage?) -> Double {

@@ -1,108 +1,112 @@
 import MiagoKit
+import PhotosUI
 import SwiftData
 import SwiftUI
-
-struct AskEntry: Identifiable, Equatable {
-    enum State: Equatable {
-        case working
-        case finished(AskOutcome)
-    }
-
-    var id = UUID()
-    var question: String
-    var state: State = .working
-    var record: [RecordLine] = []
-}
 
 struct AskMiagoScreen: View {
     @Query(sort: \Pet.sortIndex) private var pets: [Pet]
     @Environment(AppSettings.self) private var settings
     @Environment(AppRouter.self) private var router
     @Environment(ModelService.self) private var model
+    @Environment(AgentSession.self) private var session
+    @Environment(\.modelContext) private var context
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    @State private var entries: [AskEntry] = []
-    @State private var draft = ""
+    @State private var pickerItem: PhotosPickerItem?
+    @State private var photoFailed = false
     @FocusState private var fieldFocused: Bool
 
     private var pet: Pet? { CurrentPet.resolve(pets, settings: settings) }
 
-    private var isWorking: Bool {
-        entries.contains { $0.state == .working }
+    private var stage: AgentStage {
+        AgentStage(context: context, settings: settings, router: router, model: model)
     }
 
     var body: some View {
-        Group {
-            if let pet {
-                content(pet)
-                    .bottomActions { composer(pet) }
-            } else {
-                ScreenScroll {
-                    EmptyStateView(icon: "sparkles", title: "Add a pet first", message: "Ask Miago answers from a pet’s record.")
-                }
+        @Bindable var session = session
+        return content
+            .bottomActions { composer }
+            .sheet(item: $session.sharedFile) { file in
+                ActivityShareSheet(items: [file.url])
             }
-        }
-        .navigationTitle("Ask Miago")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbarVisibility(.hidden, for: .tabBar)
+            .navigationTitle("Ask Miago")
+            .navigationBarTitleDisplayMode(.inline)
+            .onAppear { AppRouter.pendingRoute = nil }
+            .onChange(of: pickerItem) { _, item in
+                guard let item else { return }
+                Task { await attach(item) }
+            }
     }
 
     @ViewBuilder
-    private func content(_ pet: Pet) -> some View {
+    private var content: some View {
         if PagesEnvironment.isTwoPage(horizontalSizeClass) {
             ScreenPages {
-                petRow(pet)
+                petRow
             } leading: {
-                if let latest = entries.first, case .finished(.answer(let answer, _)) = latest.state {
+                if let latest = session.turns.first, let answer = latest.answer {
                     if hasEvidence(answer) {
                         VStack(alignment: .leading, spacing: Space.s8) {
-                            evidence(answer, entry: latest, pet: pet)
+                            evidence(answer, turn: latest)
                         }
                         .miagoCard()
                     }
-                    vetBanner(pet)
+                    vetBanner
                 } else {
-                    intro(pet)
-                    disclaimer(pet)
+                    intro
+                    disclaimer
                 }
             } trailing: {
-                if entries.isEmpty {
-                    suggestions(pet)
+                if session.turns.isEmpty {
+                    suggestions
                     answeredBy
                 } else {
-                    conversation(pet, inlineEvidence: false)
+                    conversation(inlineEvidence: false)
                 }
             }
         } else {
             ScreenScroll(spacing: Space.s16) {
-                petRow(pet)
-                if entries.isEmpty {
-                    intro(pet)
-                    suggestions(pet)
-                    disclaimer(pet)
+                petRow
+                if session.turns.isEmpty {
+                    intro
+                    suggestions
+                    disclaimer
                     answeredBy
                 } else {
-                    conversation(pet, inlineEvidence: true)
+                    conversation(inlineEvidence: true)
                 }
             }
         }
     }
 
-    private func petRow(_ pet: Pet) -> some View {
-        PetContextRow(pet: pet, detail: pet.contextLine(settings: settings)) {
-            router.present(.petSwitcher)
+    @ViewBuilder
+    private var petRow: some View {
+        if let pet {
+            PetContextRow(pet: pet, detail: pet.contextLine(settings: settings)) {
+                router.present(.petSwitcher)
+            }
+            .accessibilityIdentifier("ask.pet")
         }
-        .accessibilityIdentifier("ask.pet")
     }
 
-    private func intro(_ pet: Pet) -> some View {
+    private var intro: some View {
         VStack(alignment: .leading, spacing: Space.s8) {
-            Text("Ask about \(pet.name)’s care")
-                .font(.mTitle2)
-                .foregroundStyle(.mTextPrimary)
-                .accessibilityAddTraits(.isHeader)
-            Text("Answers use \(pet.name)’s record and the published guidelines Miago follows, and show their sources.")
-                .font(.mSubheadline)
-                .foregroundStyle(.mTextSecondary)
+            if let pet {
+                Text("Ask about \(pet.name)’s care, or tell Miago what to do")
+                    .font(.mTitle2)
+                    .foregroundStyle(.mTextPrimary)
+                    .accessibilityAddTraits(.isHeader)
+                Text("Miago can log, change and delete things for you, and you can undo each one. Answers use \(pet.name)’s record and published guidelines.")
+                    .font(.mSubheadline)
+                    .foregroundStyle(.mTextSecondary)
+            } else {
+                EmptyStateView(icon: "sparkles", title: "Add a pet first", message: "Tell Miago about your cat or dog, or add one yourself.") {
+                    Button("Add a pet") {
+                        router.present(.addPet(preparing: false))
+                    }
+                    .buttonStyle(.miago(.primary, fullWidth: false))
+                    .accessibilityIdentifier("ask.addPet")
+                }
+            }
             if !model.isReady {
                 ModelOffCard(readiness: model.readiness, onSetUp: openSetup)
                     .padding(.top, Space.s8)
@@ -110,18 +114,21 @@ struct AskMiagoScreen: View {
         }
     }
 
-    private func suggestions(_ pet: Pet) -> some View {
-        ScreenSection("Try asking") {
-            RowGroup {
-                ForEach(suggestedQuestions(pet), id: \.self) { question in
-                    Button {
-                        send(question, pet: pet)
-                    } label: {
-                        DetailRow(title: Text(verbatim: question))
+    @ViewBuilder
+    private var suggestions: some View {
+        if let pet {
+            ScreenSection("Try asking") {
+                RowGroup {
+                    ForEach(suggestedQuestions(pet), id: \.self) { question in
+                        Button {
+                            send(question)
+                        } label: {
+                            DetailRow(title: Text(verbatim: question))
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(session.isWorking)
+                        .accessibilityIdentifier("ask.suggestion")
                     }
-                    .buttonStyle(.plain)
-                    .disabled(isWorking)
-                    .accessibilityIdentifier("ask.suggestion")
                 }
             }
         }
@@ -135,8 +142,8 @@ struct AskMiagoScreen: View {
         ]
     }
 
-    private func disclaimer(_ pet: Pet) -> some View {
-        BannerView("Guidance, not a diagnosis", message: "Miago can’t examine \(pet.name) or suggest medicines. If you’re worried, see a vet.", tone: .neutral, icon: "info.circle.fill")
+    private var disclaimer: some View {
+        BannerView("Guidance, not a diagnosis", message: "AI advice can be wrong. Miago can’t examine your pet or suggest medicines. If you’re worried, see a vet.", tone: .neutral, icon: "info.circle.fill")
     }
 
     private var answeredBy: some View {
@@ -146,59 +153,200 @@ struct AskMiagoScreen: View {
     }
 
     @ViewBuilder
-    private func conversation(_ pet: Pet, inlineEvidence: Bool) -> some View {
-        ForEach(entries) { entry in
+    private func conversation(inlineEvidence: Bool) -> some View {
+        ForEach(session.turns) { turn in
             VStack(alignment: .leading, spacing: Space.s12) {
-                questionBubble(entry.question)
-                answer(entry, pet: pet, inlineEvidence: inlineEvidence || entry.id != entries.first?.id)
+                questionBubble(turn)
+                reply(turn, inlineEvidence: inlineEvidence || turn.id != session.turns.first?.id)
             }
         }
     }
 
-    private func questionBubble(_ text: String) -> some View {
-        Text(verbatim: text)
-            .font(.mBody)
-            .foregroundStyle(.mTextPrimary)
-            .padding(.horizontal, Space.s16)
-            .padding(.vertical, Space.s12)
-            .background(Color.mAccentSubtle, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-            .frame(maxWidth: 420, alignment: .trailing)
-            .frame(maxWidth: .infinity, alignment: .trailing)
-            .padding(.leading, Space.s40)
-            .accessibilityIdentifier("ask.question")
+    private func questionBubble(_ turn: AgentTurn) -> some View {
+        VStack(alignment: .trailing, spacing: Space.s8) {
+            if let data = turn.attachment, let image = UIImage(data: data) {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 96, height: 96)
+                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .accessibilityLabel(Text("Attached photo"))
+            }
+            Text(verbatim: turn.question)
+                .font(.mBody)
+                .foregroundStyle(.mTextPrimary)
+                .padding(.horizontal, Space.s16)
+                .padding(.vertical, Space.s12)
+                .background(Color.mAccentSubtle, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .accessibilityIdentifier("ask.question")
+        }
+        .frame(maxWidth: 420, alignment: .trailing)
+        .frame(maxWidth: .infinity, alignment: .trailing)
+        .padding(.leading, Space.s40)
     }
 
     @ViewBuilder
-    private func answer(_ entry: AskEntry, pet: Pet, inlineEvidence: Bool) -> some View {
-        switch entry.state {
-        case .working:
-            ModelTextCard(state: .working, modelName: model.modelName, workingText: "Looking through the record…", onRetry: {})
-        case .finished(.answer(let answer, let leftOut)):
+    private func reply(_ turn: AgentTurn, inlineEvidence: Bool) -> some View {
+        if let result = turn.warning {
+            warning(result, petName: turn.warningPetName)
+        }
+        if turn.warning == nil, let earlier = turn.earlierWarning, turn.answer != nil || !turn.say.isEmpty || !turn.advice.isEmpty || turn.removedAdvice {
+            Banner.View(tone: earlier == .emergency ? .urgent : .caution, icon: "stethoscope", title: turn.earlierWarningPetName.isEmpty ? "An earlier vet warning still applies" : "An earlier vet warning for \(turn.earlierWarningPetName) still applies", message: nil) {
+                Text(earlier == .emergency ? "See a vet now. Don’t wait." : "Arrange to see a vet today. Don’t leave it for later.")
+                    .font(.mFootnote)
+                    .foregroundStyle(.mTextSecondary)
+            }
+            .accessibilityIdentifier("ask.earlierWarning")
+        }
+        ForEach(turn.activities) { activity in
+            activityCard(activity, turn: turn)
+            if let result = activity.warning, result.urgency > (turn.warning?.urgency ?? .monitor) {
+                warning(result, petName: pets.first { $0.id == activity.petID ?? turn.petID }?.name ?? "")
+            }
+        }
+        if !turn.say.isEmpty || !turn.advice.isEmpty || ((turn.leftSomethingOut || turn.removedAdvice) && turn.answer == nil) {
+            VStack(alignment: .leading, spacing: Space.s8) {
+                ModelChip(name: model.modelName)
+                if !turn.say.isEmpty {
+                    modelText(turn.say, identifier: "ask.say")
+                }
+                if !turn.advice.isEmpty {
+                    Text("AI advice")
+                        .font(.mFootnoteEmphasized)
+                        .foregroundStyle(.mTextSecondary)
+                    modelText(turn.advice, identifier: "ask.advice")
+                }
+                if turn.leftSomethingOut { LeftOutBanner() }
+                if turn.removedAdvice { removedAdviceNote }
+            }
+            .miagoCard()
+        }
+        if let answer = turn.answer {
             VStack(alignment: .leading, spacing: Space.s8) {
                 ModelChip(name: model.modelName)
                 if !answer.text.isEmpty {
-                    Text(verbatim: answer.text)
-                        .font(.mSubheadline)
-                        .foregroundStyle(.mTextPrimary)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityIdentifier("ask.answer")
+                    modelText(answer.text, identifier: "ask.answer")
                 }
-                if leftOut { LeftOutBanner() }
-                if inlineEvidence { evidence(answer, entry: entry, pet: pet) }
+                if turn.leftSomethingOut { LeftOutBanner() }
+                if turn.removedAdvice { removedAdviceNote }
+                if inlineEvidence { evidence(answer, turn: turn) }
             }
             .miagoCard()
-            if inlineEvidence { vetBanner(pet) }
-        case .finished(.warning(let result)):
-            warning(result, pet: pet)
-        case .finished(.failed(let failure)):
+            if inlineEvidence { vetBanner }
+        }
+        if let failure = turn.failure {
             if failure == .modelUnavailable, !model.isReady {
                 ModelOffCard(readiness: model.readiness, onSetUp: openSetup)
             } else {
                 ModelFailureView(failure: failure, modelName: model.modelName, title: "Couldn’t get an answer") {
-                    retry(entry, pet: pet)
+                    Task { await session.retry(turn.id, stage: stage) }
                 }
                 .miagoCard()
             }
+        }
+        if turn.isWorking {
+            ModelTextCard(state: .working, modelName: model.modelName, workingText: "Looking through the record…", onRetry: {})
+        }
+    }
+
+    private var removedAdviceNote: some View {
+        BannerView("Advice left out", message: "It played down a vet warning, so Miago removed it.", tone: .caution, icon: "stethoscope")
+            .accessibilityIdentifier("ask.adviceRemoved")
+    }
+
+    private func modelText(_ text: String, identifier: String) -> some View {
+        Text(verbatim: text)
+            .font(.mSubheadline)
+            .foregroundStyle(.mTextPrimary)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier(identifier)
+    }
+
+    private func activityCard(_ activity: AgentActivity, turn: AgentTurn) -> some View {
+        VStack(alignment: .leading, spacing: Space.s8) {
+            HStack(alignment: .top, spacing: Space.s12) {
+                Image(systemName: symbol(activity.status))
+                    .foregroundStyle(activity.status == .notDone ? Tone.caution.foreground : Tone.ok.foreground)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: Space.s4) {
+                    Text(verbatim: activity.title)
+                        .font(.mSubheadlineEmphasized)
+                        .foregroundStyle(.mTextPrimary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("ask.activity")
+                    if !activity.detail.isEmpty {
+                        Text(verbatim: activity.detail)
+                            .font(.mFootnote)
+                            .foregroundStyle(.mTextSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("ask.activity.detail")
+                    }
+                    status(activity.status)
+                }
+                Spacer(minLength: 0)
+            }
+            ForEach(activity.alerts, id: \.self) { alert in
+                Banner.View(tone: .urgent, icon: "stethoscope", title: "See a vet", message: nil) {
+                    Text(verbatim: alert)
+                        .font(.mFootnote)
+                        .foregroundStyle(.mTextSecondary)
+                }
+            }
+            if let message = activity.undoMessage {
+                Text(verbatim: message)
+                    .font(.mFootnote)
+                    .foregroundStyle(.mTextSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if activity.canUndo || activity.link != nil {
+                FlowLayout {
+                    if activity.canUndo {
+                        Button {
+                            session.undo(turn: turn.id, activity: activity.id, stage: stage)
+                        } label: {
+                            Label("Undo", systemImage: "arrow.uturn.backward")
+                        }
+                        .buttonStyle(.miagoSmall)
+                        .disabled(session.isWorking)
+                        .accessibilityIdentifier("ask.undo")
+                    }
+                    if let link = activity.link, activity.status != .undone {
+                        Button("Open") {
+                            open(link)
+                        }
+                        .buttonStyle(.miagoSmallOutline)
+                        .accessibilityIdentifier("ask.open")
+                    }
+                }
+            }
+        }
+        .miagoCard()
+    }
+
+    private func symbol(_ status: AgentActivity.Status) -> String {
+        switch status {
+        case .done: "checkmark.circle.fill"
+        case .opened: "arrow.up.forward.circle.fill"
+        case .notDone: "exclamationmark.circle.fill"
+        case .undone: "arrow.uturn.backward.circle.fill"
+        }
+    }
+
+    @ViewBuilder
+    private func status(_ status: AgentActivity.Status) -> some View {
+        switch status {
+        case .notDone:
+            Text("Not done")
+                .font(.mCaption)
+                .foregroundStyle(.mTextSecondary)
+                .accessibilityIdentifier("ask.notDone")
+        case .undone:
+            Text("Undone")
+                .font(.mCaption)
+                .foregroundStyle(.mTextSecondary)
+                .accessibilityIdentifier("ask.undone")
+        case .done, .opened:
+            EmptyView()
         }
     }
 
@@ -207,10 +355,10 @@ struct AskMiagoScreen: View {
     }
 
     @ViewBuilder
-    private func evidence(_ answer: ModelAnswer, entry: AskEntry, pet: Pet) -> some View {
-        let labels = answer.usedRecordLines.compactMap { entry.record.indices.contains($0) ? entry.record[$0].label : nil }
+    private func evidence(_ answer: ModelAnswer, turn: AgentTurn) -> some View {
+        let labels = answer.usedRecordLines.compactMap { turn.record.indices.contains($0) ? turn.record[$0].label : nil }
         if !labels.isEmpty {
-            Text("From \(pet.name)’s record")
+            Text("From \(pets.first { $0.id == turn.petID }?.name ?? "")’s record")
                 .font(.mFootnoteEmphasized)
                 .foregroundStyle(.mTextSecondary)
             FlowLayout {
@@ -230,18 +378,21 @@ struct AskMiagoScreen: View {
         }
     }
 
-    private func vetBanner(_ pet: Pet) -> some View {
-        let message: LocalizedStringKey = pet.species == .cat
-            ? "\(pet.name) is also eating less, hiding, or hard to wake. Those signs need a vet, not an answer here."
-            : "\(pet.name) is also eating less, unusually quiet, or hard to wake. Those signs need a vet, not an answer here."
-        return BannerView("See a vet if", message: message, tone: .caution, icon: "stethoscope")
+    @ViewBuilder
+    private var vetBanner: some View {
+        if let pet {
+            let message: LocalizedStringKey = pet.species == .cat
+                ? "\(pet.name) is also eating less, hiding, or hard to wake. Those signs need a vet, not an answer here."
+                : "\(pet.name) is also eating less, unusually quiet, or hard to wake. Those signs need a vet, not an answer here."
+            BannerView("See a vet if", message: message, tone: .caution, icon: "stethoscope")
+        }
     }
 
     @ViewBuilder
-    private func warning(_ result: TriageResult, pet: Pet) -> some View {
+    private func warning(_ result: TriageResult, petName: String) -> some View {
         let emergency = result.urgency == .emergency
         let driver = result.drivers.first { $0.urgency == result.urgency } ?? result.drivers.first
-        let explanation = driver.map { SymptomText.explanation($0.reason, petName: pet.name) } ?? ""
+        let explanation = driver.map { SymptomText.explanation($0.reason, petName: petName.isEmpty ? String(localized: "your pet") : petName) } ?? ""
         let action = emergency ? String(localized: "If this is happening now, see a vet now. Don’t wait for it to pass.") : String(localized: "If this is happening now, arrange to see a vet today.")
         Banner.View(tone: emergency ? .urgent : .caution, icon: "stethoscope", title: emergency ? "This can be an emergency" : "This needs a vet today", message: nil) {
             Text(verbatim: Fmt.sentences(explanation, action))
@@ -271,38 +422,67 @@ struct AskMiagoScreen: View {
         .accessibilityIdentifier("ask.symptomCheck")
     }
 
-    private func composer(_ pet: Pet) -> some View {
-        HStack(alignment: .bottom, spacing: Space.s8) {
-            TextField("Ask about \(pet.name)’s care", text: $draft, axis: .vertical)
-                .lineLimit(1...4)
-                .font(.mBody)
-                .focused($fieldFocused)
-                .submitLabel(.send)
-                .onSubmit { send(draft, pet: pet) }
-                .padding(.horizontal, Space.s16)
-                .padding(.vertical, Space.s12)
-                .frame(minHeight: 48)
-                .background(.mCard, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-                .overlay { RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Color.mBorder, lineWidth: 1) }
-                .accessibilityIdentifier("ask.field")
-            Button {
-                send(draft, pet: pet)
-            } label: {
-                Image(systemName: "arrow.up")
-                    .font(.body.weight(.bold))
-                    .foregroundStyle(.mOnAccent)
-                    .frame(width: 48, height: 48)
-                    .background(Color.mAccent, in: Circle())
+    private var composer: some View {
+        @Bindable var session = session
+        return VStack(alignment: .leading, spacing: Space.s8) {
+            if let data = session.attachment, let image = UIImage(data: data) {
+                HStack(spacing: Space.s8) {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 48, height: 48)
+                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .accessibilityLabel(Text("Attached photo"))
+                    Button("Remove photo") {
+                        session.attachment = nil
+                        pickerItem = nil
+                    }
+                    .buttonStyle(.miagoSmallOutline)
+                    .accessibilityIdentifier("ask.removePhoto")
+                }
             }
-            .disabled(!canSend)
-            .opacity(canSend ? 1 : 0.4)
-            .accessibilityLabel(Text("Send"))
-            .accessibilityIdentifier("ask.send")
+            if photoFailed {
+                Text("Miago couldn’t read that photo.")
+                    .font(.mCaption)
+                    .foregroundStyle(.mTextSecondary)
+            }
+            HStack(alignment: .bottom, spacing: Space.s8) {
+                PhotosPicker(selection: $pickerItem, matching: .images) {
+                    AttachPhotoIcon()
+                }
+                .accessibilityLabel(Text("Attach a photo"))
+                .accessibilityIdentifier("ask.photo")
+                TextField("Ask or tell Miago", text: $session.draft, axis: .vertical)
+                    .lineLimit(1...4)
+                    .font(.mBody)
+                    .focused($fieldFocused)
+                    .submitLabel(.send)
+                    .onSubmit { send(session.draft) }
+                    .padding(.horizontal, Space.s16)
+                    .padding(.vertical, Space.s12)
+                    .frame(minHeight: 48)
+                    .background(.mCard, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+                    .overlay { RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Color.mBorder, lineWidth: 1) }
+                    .accessibilityIdentifier("ask.field")
+                Button {
+                    send(session.draft)
+                } label: {
+                    Image(systemName: "arrow.up")
+                        .font(.body.weight(.bold))
+                        .foregroundStyle(.mOnAccent)
+                        .frame(width: 48, height: 48)
+                        .background(Color.mAccent, in: Circle())
+                }
+                .disabled(!canSend)
+                .opacity(canSend ? 1 : 0.4)
+                .accessibilityLabel(Text("Send"))
+                .accessibilityIdentifier("ask.send")
+            }
         }
     }
 
     private var canSend: Bool {
-        !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !isWorking
+        !session.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !session.isWorking
     }
 
     private func openSetup() {
@@ -313,33 +493,41 @@ struct AskMiagoScreen: View {
         }
     }
 
-    private func send(_ text: String, pet: Pet) {
-        let question = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !question.isEmpty, !isWorking else { return }
-        draft = ""
-        fieldFocused = false
-        let record = PetRecordText.lines(pet: pet, settings: settings)
-        let entry = AskEntry(question: question, record: record)
-        entries.insert(entry, at: 0)
-        run(entry, pet: pet)
-    }
-
-    private func retry(_ entry: AskEntry, pet: Pet) {
-        guard !isWorking, let index = entries.firstIndex(where: { $0.id == entry.id }) else { return }
-        entries[index].state = .working
-        run(entries[index], pet: pet)
-    }
-
-    private func run(_ entry: AskEntry, pet: Pet) {
-        let name = pet.name
-        let profile = pet.profile
-        let references = PetRecordText.references(for: pet)
-        let allowed = PetRecordText.allowedNames(pet: pet)
-        Task {
-            let outcome = await model.ask(entry.question, petName: name, profile: profile, record: entry.record.map(\.text), references: references, allowedNames: allowed)
-            if let index = entries.firstIndex(where: { $0.id == entry.id }) {
-                entries[index].state = .finished(outcome)
-            }
+    private func open(_ link: AgentLink) {
+        switch link {
+        case .route(let route): router.push(route)
+        case .sheet(let sheet): router.present(sheet)
+        case .share(let document): session.share(document, stage: stage)
         }
+    }
+
+    private func attach(_ item: PhotosPickerItem) async {
+        photoFailed = false
+        guard let data = try? await item.loadTransferable(type: Data.self),
+              let image = UIImage(data: data),
+              let prepared = PhotoCodec.prepared(image) else {
+            photoFailed = true
+            return
+        }
+        session.attachment = prepared
+    }
+
+    private func send(_ text: String) {
+        guard !session.isWorking else { return }
+        fieldFocused = false
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        pickerItem = nil
+        let stage = stage
+        Task { await session.send(text, stage: stage) }
+    }
+}
+
+private struct AttachPhotoIcon: View {
+    var body: some View {
+        Image(systemName: "photo")
+            .font(.body.weight(.semibold))
+            .foregroundStyle(.mTextPrimary)
+            .frame(width: 48, height: 48)
+            .background(.mCard, in: Circle())
     }
 }

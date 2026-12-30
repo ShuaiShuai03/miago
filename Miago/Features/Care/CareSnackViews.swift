@@ -291,8 +291,7 @@ struct CareSnacksTrailing: View {
                         )
                     }
                     .buttonStyle(.plain)
-                    .background(.mCard, in: RoundedRectangle(cornerRadius: Radius.r20, style: .continuous))
-                    .miagoCardShadow()
+                    .miagoSurface(radius: Radius.r20)
                     .accessibilityIdentifier("care.snacks.planEmpty")
                 } else {
                     RowGroup {

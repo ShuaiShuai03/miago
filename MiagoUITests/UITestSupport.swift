@@ -1,5 +1,13 @@
 import XCTest
 
+enum FigureFixtures {
+    static let folder = URL(fileURLWithPath: #filePath)
+        .deletingLastPathComponent().deletingLastPathComponent()
+        .appendingPathComponent("Tools/PetFigure/Fixtures")
+    static var analysis: String { folder.appendingPathComponent("analysis").path }
+    static func photo(_ name: String) -> String { folder.appendingPathComponent("photos/\(name).jpg").path }
+}
+
 extension XCUIApplication {
     @MainActor
     func tapBack(file: StaticString = #filePath, line: UInt = #line) {
@@ -29,6 +37,26 @@ extension XCUIElement {
             let current = frame
             if current == last { return }
             last = current
+        }
+    }
+}
+
+extension XCUIElement {
+    @MainActor
+    func waitUntilStill(for quiet: TimeInterval = 1.5, timeout: TimeInterval = 8) {
+        guard exists else { return }
+        var last = frame
+        var stillSince = Date()
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            Thread.sleep(forTimeInterval: 0.2)
+            let current = frame
+            if current != last {
+                last = current
+                stillSince = Date()
+            } else if Date().timeIntervalSince(stillSince) >= quiet {
+                return
+            }
         }
     }
 }
@@ -82,5 +110,17 @@ extension XCUIApplication {
         if lingering.waitForExistence(timeout: 1), pickerWheels.count == 0, harmless.exists {
             harmless.tap()
         }
+    }
+}
+
+extension XCUIApplication {
+    @MainActor
+    func openFromDock(_ identifier: String, file: StaticString = #filePath, line: UInt = #line) {
+        let menu = buttons.matching(identifier: "dock.menu").firstMatch
+        XCTAssertTrue(menu.waitForExistence(timeout: 10), "No dock menu", file: file, line: line)
+        menu.tap()
+        let item = buttons.matching(identifier: identifier).firstMatch
+        XCTAssertTrue(item.waitForExistence(timeout: 5), "No \(identifier) in the dock menu", file: file, line: line)
+        item.tap()
     }
 }

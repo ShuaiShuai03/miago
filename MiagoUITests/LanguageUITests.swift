@@ -7,9 +7,7 @@ final class LanguageUITests: XCTestCase {
         app.launchArguments = ["-MiagoInMemory", "-MiagoSeed", "sample", "-MiagoPet", "Mochi", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         XCTAssertTrue(app.buttons["Today"].waitForExistence(timeout: 20))
-        let language = app.buttons["language.button"].firstMatch
-        XCTAssertTrue(language.waitForExistence(timeout: 10))
-        language.tap()
+        app.openFromDock("language.button")
         let chinese = app.buttons["language.option.zh-Hans"].firstMatch
         XCTAssertTrue(chinese.waitForExistence(timeout: 10))
         chinese.tap()
@@ -20,7 +18,7 @@ final class LanguageUITests: XCTestCase {
         shot.name = "language-chinese"
         shot.lifetime = .keepAlways
         add(shot)
-        app.buttons["language.button"].firstMatch.tap()
+        app.openFromDock("language.button")
         let english = app.buttons["language.option.en"].firstMatch
         XCTAssertTrue(english.waitForExistence(timeout: 10))
         english.tap()

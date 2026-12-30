@@ -111,21 +111,11 @@ extension SymptomDuration {
 
 enum HealthNavigation {
     static func path(of router: AppRouter) -> [Route] {
-        switch router.selectedTab {
-        case .today: router.todayPath
-        case .health: router.healthPath
-        case .care: router.carePath
-        case .journey: router.journeyPath
-        }
+        router.currentPath
     }
 
     static func setPath(_ path: [Route], on router: AppRouter) {
-        switch router.selectedTab {
-        case .today: router.todayPath = path
-        case .health: router.healthPath = path
-        case .care: router.carePath = path
-        case .journey: router.journeyPath = path
-        }
+        router.currentPath = path
     }
 
     static func replaceTop(of router: AppRouter, with route: Route) {

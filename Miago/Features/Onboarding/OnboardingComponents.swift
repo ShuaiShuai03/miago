@@ -60,7 +60,7 @@ struct OnboardingStepLayout<Content: View, Aside: View, Actions: View>: View {
                 flowing
             }
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
+        .safeAreaBar(edge: .bottom, spacing: 0) {
             if !actionsScrollWithContent {
                 BottomActionBar(content: actions)
             }

@@ -111,7 +111,7 @@ final class TodayUITests: XCTestCase {
         let check = app.buttons["today.check.Flea and tick treatment"]
         XCTAssertTrue(check.waitForExistence(timeout: 10))
         XCTAssertEqual(check.value as? String, "Not done")
-        let chip = app.buttons["today.petChip"]
+        let chip = app.buttons["dock.menu"]
         XCTAssertTrue(chip.isHittable)
 
         tap(check, in: app)
@@ -156,7 +156,7 @@ final class TodayUITests: XCTestCase {
         let app = launch(pet: "Mochi")
         XCTAssertFalse(app.buttons["today.item.Puppy vaccine"].exists)
 
-        app.buttons["today.petChip"].tap()
+        app.openFromDock("today.petChip")
         let biscuit = app.buttons["petSwitcher.pet.Biscuit"]
         XCTAssertTrue(waitUntilHittable(biscuit))
         XCTAssertTrue(app.buttons["petSwitcher.pet.Mochi"].isSelected)
@@ -294,7 +294,7 @@ final class TodayUITests: XCTestCase {
     @MainActor
     func testHeaderControlsOpenProfileAndSettings() {
         let app = launch(pet: "Mochi")
-        app.buttons["today.petChip"].tap()
+        app.openFromDock("today.petChip")
         let profile = app.buttons["petSwitcher.profile"]
         XCTAssertTrue(waitUntilHittable(profile))
         XCTAssertFalse(app.buttons["petSwitcher.inMemory"].exists)
@@ -302,10 +302,29 @@ final class TodayUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Profile"].waitForExistence(timeout: 10))
         app.tapBack()
 
-        let gear = app.buttons["today.settings"]
-        XCTAssertTrue(waitUntilHittable(gear))
-        gear.tap()
+        XCTAssertTrue(waitUntilHittable(app.buttons["dock.menu"]))
+        app.openFromDock("today.settings")
         XCTAssertTrue(app.buttons["settings.appearance"].waitForExistence(timeout: 10))
+    }
+
+    @MainActor
+    func testEveryTabOffersTheDockMenuAndAskIsATab() {
+        let app = launch(pet: "Mochi")
+        for (tab, prefix) in [("Today", "today"), ("Health", "health"), ("Care", "care"), ("Journey", "journey"), ("Ask Miago", "ask")] {
+            app.buttons[tab].firstMatch.tap()
+            let menu = app.buttons.matching(identifier: "dock.menu").firstMatch
+            XCTAssertTrue(waitUntilHittable(menu), tab)
+            menu.tap()
+            XCTAssertTrue(app.buttons["\(prefix).petChip"].waitForExistence(timeout: 5), tab)
+            XCTAssertTrue(app.buttons["\(prefix).settings"].exists, tab)
+            XCTAssertTrue(app.buttons["language.button"].exists, tab)
+            app.buttons["\(prefix).petChip"].tap()
+            let close = app.buttons["Close"].firstMatch
+            XCTAssertTrue(waitUntilHittable(close), tab)
+            close.tap()
+            XCTAssertTrue(waitUntilHittable(menu), tab)
+        }
+        XCTAssertTrue(app.textFields["ask.field"].exists)
     }
 
     @MainActor

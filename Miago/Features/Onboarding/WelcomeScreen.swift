@@ -4,18 +4,43 @@ import SwiftUI
 
 struct WelcomeScreen: View {
     @Environment(AppRouter.self) private var router
+    @Environment(AppSettings.self) private var settings
+    @Environment(ModelService.self) private var model
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     var body: some View {
-        GeometryReader { proxy in
-            if usesTwoColumns(in: proxy.size), !hasHorizontalFold(proxy) {
-                sideBySide(proxy)
-            } else {
-                stacked(proxy)
+        NavigationStack {
+            GeometryReader { proxy in
+                if usesTwoColumns(in: proxy.size), !hasHorizontalFold(proxy) {
+                    sideBySide(proxy)
+                } else {
+                    stacked(proxy)
+                }
+            }
+            .miagoScreenBackground()
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        router.present(.language)
+                    } label: {
+                        Label {
+                            Text(verbatim: settings.language == .system ? AppLanguage.systemLanguageName : settings.language.nativeName)
+                        } icon: {
+                            Image(systemName: "globe")
+                        }
+                    }
+                    .accessibilityLabel(Text("Language"))
+                    .accessibilityIdentifier("language.button")
+                }
             }
         }
-        .miagoScreenBackground()
+    }
+
+    private var pinsActions: Bool {
+        horizontalSizeClass == .compact && verticalSizeClass != .compact && !dynamicTypeSize.isAccessibilitySize
     }
 
     private func usesTwoColumns(in size: CGSize) -> Bool {
@@ -34,19 +59,25 @@ struct WelcomeScreen: View {
     private func stacked(_ proxy: GeometryProxy) -> some View {
         ScrollView {
             VStack(spacing: 0) {
-                hero(wordmarkInsets: EdgeInsets(top: proxy.safeAreaInsets.top, leading: 0, bottom: 0, trailing: 0))
-                    .frame(minHeight: foldAlignedHeroHeight(proxy) ?? minimumHeroHeight(in: proxy.size), maxHeight: foldAlignedHeroHeight(proxy) ?? .infinity)
-                content
+                hero(wordmarkInsets: EdgeInsets(top: proxy.safeAreaInsets.top, leading: 0, bottom: 0, trailing: 0), imageLift: imageLift(in: proxy.size))
+                    .frame(minHeight: foldAlignedHeroHeight(proxy) ?? minimumHeroHeight(in: proxy.size), maxHeight: foldAlignedHeroHeight(proxy) ?? (pinsActions ? pinnedHeroHeight(in: proxy.size) : .infinity))
+                content(includesActions: !pinsActions)
                     .frame(maxWidth: LayoutMetrics.readableWidth, alignment: .leading)
                     .padding(.horizontal, LayoutMetrics.screenPadding)
-                    .padding(.top, Space.s24)
+                    .padding(.top, Space.s16)
                     .padding(.bottom, Space.s12)
                     .frame(maxWidth: .infinity)
+                    .background { WelcomeAmbience() }
             }
             .frame(minHeight: proxy.size.height + proxy.safeAreaInsets.top, alignment: .top)
         }
         .scrollBounceBehavior(.basedOnSize)
         .ignoresSafeArea(edges: .top)
+        .safeAreaBar(edge: .bottom, spacing: 0) {
+            if pinsActions {
+                BottomActionBar(content: { actions })
+            }
+        }
     }
 
     private func sideBySide(_ proxy: GeometryProxy) -> some View {
@@ -58,11 +89,12 @@ struct WelcomeScreen: View {
                 .frame(maxHeight: .infinity)
                 .ignoresSafeArea(edges: [.top, .bottom, .leading])
             ScrollView {
-                content
+                content(includesActions: true)
                     .padding(.leading, OnboardingMetrics.columnSpacing + (fold?.width ?? 0) / 2)
                     .padding(.trailing, OnboardingMetrics.columnSpacing)
                     .padding(.vertical, Space.s24)
                     .frame(minHeight: proxy.size.height)
+                    .background { WelcomeAmbience() }
             }
             .scrollBounceBehavior(.basedOnSize)
             .frame(maxWidth: .infinity)
@@ -71,15 +103,30 @@ struct WelcomeScreen: View {
 
     private func minimumHeroHeight(in size: CGSize) -> CGFloat {
         if verticalSizeClass == .compact { return max(110, size.height * 0.28) }
-        return dynamicTypeSize.isAccessibilitySize ? max(160, size.height * 0.22) : max(220, size.height * 0.3)
+        if pinsActions, isShort(size) { return max(120, size.height * 0.2) }
+        return dynamicTypeSize.isAccessibilitySize ? max(160, size.height * 0.22) : max(180, size.height * 0.24)
     }
 
-    private func hero(wordmarkInsets: EdgeInsets) -> some View {
+    private func pinnedHeroHeight(in size: CGSize) -> CGFloat {
+        isShort(size) ? minimumHeroHeight(in: size) : max(minimumHeroHeight(in: size), size.height * 0.32)
+    }
+
+    private func imageLift(in size: CGSize) -> CGFloat {
+        guard pinsActions else { return 0 }
+        return isShort(size) ? 0.2 : 0.06
+    }
+
+    private func isShort(_ size: CGSize) -> Bool {
+        size.height < 700
+    }
+
+    private func hero(wordmarkInsets: EdgeInsets, imageLift: CGFloat = 0) -> some View {
         Color.mSunken
-            .overlay {
+            .overlay(alignment: .top) {
                 Image("SampleCorgi")
                     .resizable()
                     .scaledToFill()
+                    .alignmentGuide(.top) { dimensions in dimensions.height * imageLift }
                     .accessibilityHidden(true)
             }
             .clipped()
@@ -89,13 +136,6 @@ struct WelcomeScreen: View {
                     startPoint: .center,
                     endPoint: .bottom
                 )
-            }
-            .overlay(alignment: .topTrailing) {
-                LanguageButton(showsName: true)
-                    .foregroundStyle(.white)
-                    .glassEffect(.regular.interactive(), in: .capsule)
-                    .padding(.trailing, LayoutMetrics.screenPadding + wordmarkInsets.trailing)
-                    .padding(.top, Space.s12 + wordmarkInsets.top)
             }
             .overlay(alignment: .bottomLeading) {
                 wordmark
@@ -112,33 +152,43 @@ struct WelcomeScreen: View {
             .accessibilityAddTraits(.isHeader)
     }
 
-    private var content: some View {
-        VStack(alignment: .leading, spacing: Space.s20) {
-            StepHeader(
-                title: Text("Care for every chapter of their life"),
-                message: Text("Health, treatments and daily care for your cat or dog in one calm place, from the first day home to the last.")
-            )
-            VStack(spacing: Space.s8) {
-                Button {
-                    router.present(.addPet(preparing: false))
-                } label: {
-                    Text("Add my pet")
+    private func content(includesActions: Bool) -> some View {
+        VStack(alignment: .leading, spacing: Space.s16) {
+            StepHeader(title: Text("Care for every chapter of their life"), titleFont: .mTitle2)
+            WelcomeAIPanel()
+            if includesActions {
+                VStack(spacing: Space.s8) {
+                    actions
                 }
-                .buttonStyle(.miagoPrimary)
-                .accessibilityIdentifier("onboarding.addPet")
-                Button {
-                    router.present(.addPet(preparing: true))
-                } label: {
-                    Text("I’m preparing for a pet")
-                }
-                .buttonStyle(.miagoSecondary)
-                .accessibilityIdentifier("onboarding.preparing")
             }
-            Text("Your pet’s records stay on your devices.")
+            Text("Your pet’s records stay on your devices. A provider you add gets only what you agree to send.")
                 .font(.mFootnote)
                 .foregroundStyle(.mTextTertiary)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
         }
+    }
+
+    @ViewBuilder
+    private var actions: some View {
+        Button {
+            start(preparing: false)
+        } label: {
+            Text("Add my pet")
+        }
+        .buttonStyle(.miagoPrimary)
+        .accessibilityIdentifier("onboarding.addPet")
+        Button {
+            start(preparing: true)
+        } label: {
+            Text("I’m preparing for a pet")
+        }
+        .buttonStyle(.miagoSecondary)
+        .accessibilityIdentifier("onboarding.preparing")
+    }
+
+    private func start(preparing: Bool) {
+        model.settings.setupPromptShown = true
+        router.present(.addPet(preparing: preparing))
     }
 }

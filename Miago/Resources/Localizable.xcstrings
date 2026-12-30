@@ -133,6 +133,16 @@
         }
       }
     },
+    "%@ already has the suggested reminders.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@已经有建议的提醒了。"
+          }
+        }
+      }
+    },
     "%@ and %@": {
       "comment": "Two diary counts, as in 4 good and 2 mixed",
       "localizations": {
@@ -390,6 +400,16 @@
         }
       }
     },
+    "%@ is already on %@’s schedule. Ask to change it instead.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@已经在%2$@的日程里了。可以让我修改它。"
+          }
+        }
+      }
+    },
     "%@ is also eating less, hiding, or hard to wake. Those signs need a vet, not an answer here.": {
       "localizations": {
         "zh-Hans": {
@@ -456,6 +476,16 @@
         }
       }
     },
+    "%@ is home": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@到家了"
+          }
+        }
+      }
+    },
     "%@ is in the place you chose.": {
       "localizations": {
         "zh-Hans": {
@@ -481,7 +511,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@现在不在这个阶段，所以这里暂时没有需要做的事。"
+            "value": "%@现在不在这个阶段，这里暂时不需要做什么。"
           }
         }
       }
@@ -512,6 +542,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@目前保存为狗"
+          }
+        }
+      }
+    },
+    "%@ is stopped, so no dose can be logged.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@已停用，无法记录用药。"
           }
         }
       }
@@ -1459,6 +1499,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@的幼犬期"
+          }
+        }
+      }
+    },
+    "%@’s record holds vet warnings, so Miago won’t delete it for you. You can manage your data yourself in Settings.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@的记录里有就医警示，喵狗不会代为删除。你可以在设置中自行管理数据。"
           }
         }
       }
@@ -2899,6 +2949,16 @@
         }
       }
     },
+    "A daily or weekly reminder needs the name and how often, in your own words.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每天或每周的提醒需要你亲口说出名称和频率。"
+          }
+        }
+      }
+    },
     "A diary makes it easier to see the pattern, and to talk it through with your vet.": {
       "localizations": {
         "zh-Hans": {
@@ -3587,6 +3647,26 @@
         }
       }
     },
+    "AI advice": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 建议"
+          }
+        }
+      }
+    },
+    "AI advice can be wrong. Miago can’t examine your pet or suggest medicines. If you’re worried, see a vet.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 建议可能有误。喵狗无法为宠物做检查，也不会推荐药物。如果担心，请就医。"
+          }
+        }
+      }
+    },
     "AI and privacy": {
       "localizations": {
         "zh-Hans": {
@@ -3597,12 +3677,62 @@
         }
       }
     },
+    "AI carries out what you ask and gives advice": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 替你完成操作并给出建议"
+          }
+        }
+      }
+    },
+    "AI is not set up yet. You can set it up in Settings. Everything else works as usual.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未设置 AI。你可以在设置中开启。其他功能照常使用。"
+          }
+        }
+      }
+    },
+    "AI is off": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 已关闭"
+          }
+        }
+      }
+    },
+    "AI is off for now": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 暂未开启"
+          }
+        }
+      }
+    },
     "AI model": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "AI 模型"
+          }
+        }
+      }
+    },
+    "AI view and advice": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 看法与建议"
           }
         }
       }
@@ -3783,6 +3913,16 @@
         }
       }
     },
+    "Actions, judgments and advice": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "操作、判断与建议"
+          }
+        }
+      }
+    },
     "Active schedules": {
       "localizations": {
         "zh-Hans": {
@@ -3923,26 +4063,6 @@
         }
       }
     },
-    "Add a first photo.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "添加第一张照片。"
-          }
-        }
-      }
-    },
-    "Add a first photo. Milestones like the first day home are saved for you.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "添加第一张照片。像到家第一天这样的里程碑会自动为你保存。"
-          }
-        }
-      }
-    },
     "Add a medicine, if %@ takes one": {
       "localizations": {
         "zh-Hans": {
@@ -3963,6 +4083,16 @@
         }
       }
     },
+    "Add a memory first, then the keepsake book can be made.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先添加一条回忆，才能制作纪念册。"
+          }
+        }
+      }
+    },
     "Add a name, a photo, a birthday or best guess, and a first weight. Miago uses them for the life stage, the vaccine plan and the first weeks at home.": {
       "localizations": {
         "zh-Hans": {
@@ -3979,6 +4109,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "添加新零食"
+          }
+        }
+      }
+    },
+    "Add a note": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加记录"
           }
         }
       }
@@ -4163,6 +4303,16 @@
         }
       }
     },
+    "Add a snack": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加零食"
+          }
+        }
+      }
+    },
     "Add a treatment": {
       "localizations": {
         "zh-Hans": {
@@ -4343,32 +4493,12 @@
         }
       }
     },
-    "Add to %@’s story": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "加入%@的故事"
-          }
-        }
-      }
-    },
     "Add to summary": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "加入摘要"
-          }
-        }
-      }
-    },
-    "Add to their story": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "加入它的故事"
           }
         }
       }
@@ -4473,6 +4603,96 @@
         }
       }
     },
+    "Added %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已添加%@"
+          }
+        }
+      }
+    },
+    "Added %@ for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已为%2$@添加%1$@"
+          }
+        }
+      }
+    },
+    "Added a document for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已为%@添加文件"
+          }
+        }
+      }
+    },
+    "Added a memory of %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已添加%@的回忆"
+          }
+        }
+      }
+    },
+    "Added a note for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已为%@添加记录"
+          }
+        }
+      }
+    },
+    "Added a reminder for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已为%@添加提醒"
+          }
+        }
+      }
+    },
+    "Added a snack for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已为%@添加零食"
+          }
+        }
+      }
+    },
+    "Added suggested reminders for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已为%@添加建议的提醒"
+          }
+        }
+      }
+    },
+    "Added to the things %@ loves": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已加入%@喜欢的事物"
+          }
+        }
+      }
+    },
     "Added. You can change them in Care.": {
       "localizations": {
         "zh-Hans": {
@@ -4565,6 +4785,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "成年。进入老年的时间取决于品种和体型。"
+          }
+        }
+      }
+    },
+    "Advice left out": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已略去部分建议"
+          }
+        }
+      }
+    },
+    "Advice that played down a vet warning was left out. The warning above comes from the rules and always applies.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "淡化就医警示的建议已略去。上方的警示来自规则，始终有效。"
+          }
+        }
+      }
+    },
+    "Advice that played down a vet warning was left out. The warnings and findings come from the guideline rules.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "淡化就医警示的建议已略去。警示和检查结论来自指南规则。"
           }
         }
       }
@@ -4745,26 +4995,6 @@
         }
       }
     },
-    "Also add to %@’s story": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "同时加入%@的故事"
-          }
-        }
-      }
-    },
-    "Also add to their story": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "同时加入它的故事"
-          }
-        }
-      }
-    },
     "Always available": {
       "localizations": {
         "zh-Hans": {
@@ -4801,6 +5031,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "需要地址、模型名称和你的密钥。它必须支持 OpenAI API 协议。"
+          }
+        }
+      }
+    },
+    "An earlier vet warning for %@ still applies": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "之前关于%@的就医警示仍然有效"
+          }
+        }
+      }
+    },
+    "An earlier vet warning still applies": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "之前的就医警示仍然有效"
           }
         }
       }
@@ -4865,6 +5115,16 @@
         }
       }
     },
+    "Answer": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回答"
+          }
+        }
+      }
+    },
     "Answer the three checks": {
       "localizations": {
         "zh-Hans": {
@@ -4901,6 +5161,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "任意"
+          }
+        }
+      }
+    },
+    "Any service that supports the OpenAI API protocol": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任何支持 OpenAI API 协议的服务"
           }
         }
       }
@@ -5075,6 +5345,16 @@
         }
       }
     },
+    "Arrange to see a vet today. Don’t leave it for later.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请今天就安排就医，不要拖延。"
+          }
+        }
+      }
+    },
     "Arrival date": {
       "localizations": {
         "zh-Hans": {
@@ -5135,6 +5415,16 @@
         }
       }
     },
+    "Ask about %@’s care, or tell Miago what to do": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "询问%@的照护问题，或直接告诉喵狗要做什么"
+          }
+        }
+      }
+    },
     "Ask about a home visit or a quiet time at the clinic": {
       "localizations": {
         "zh-Hans": {
@@ -5171,6 +5461,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "索要健康和疫苗记录"
+          }
+        }
+      }
+    },
+    "Ask or tell Miago": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提问或让喵狗去做"
           }
         }
       }
@@ -5441,6 +5741,56 @@
         }
       }
     },
+    "Attach a photo": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加照片"
+          }
+        }
+      }
+    },
+    "Attach a photo of the document to your message, or add it yourself.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在消息里附上文件照片，或自行添加。"
+          }
+        }
+      }
+    },
+    "Attach a photo to your message, or choose one in breed identification.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在消息里附上照片，或在品种识别中选择。"
+          }
+        }
+      }
+    },
+    "Attach a photo to your message, or choose one on the profile.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在消息里附上照片，或在档案中选择。"
+          }
+        }
+      }
+    },
+    "Attached photo": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已附照片"
+          }
+        }
+      }
+    },
     "Backup from %@.": {
       "localizations": {
         "zh-Hans": {
@@ -5517,6 +5867,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "低于理想"
+          }
+        }
+      }
+    },
+    "Birth date": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出生日期"
           }
         }
       }
@@ -5697,6 +6057,16 @@
         }
       }
     },
+    "Born %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出生于%@"
+          }
+        }
+      }
+    },
     "Both": {
       "localizations": {
         "zh-Hans": {
@@ -5823,6 +6193,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "品种建议"
+          }
+        }
+      }
+    },
+    "Breed suggestion saved for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存%@的品种建议"
           }
         }
       }
@@ -6183,16 +6563,6 @@
         }
       }
     },
-    "Caption": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "说明"
-          }
-        }
-      }
-    },
     "Care": {
       "localizations": {
         "zh-Hans": {
@@ -6359,12 +6729,32 @@
         }
       }
     },
+    "Change a setting": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修改设置"
+          }
+        }
+      }
+    },
     "Change anything that isn’t right and save it again.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "修改不对的地方，然后重新保存。"
+          }
+        }
+      }
+    },
+    "Change life status": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修改生命状态"
           }
         }
       }
@@ -6399,6 +6789,16 @@
         }
       }
     },
+    "Change the photo": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更换照片"
+          }
+        }
+      }
+    },
     "Change this if they’ve been with you longer": {
       "localizations": {
         "zh-Hans": {
@@ -6415,6 +6815,96 @@
           "stringUnit": {
             "state": "translated",
             "value": "修改今天的记录"
+          }
+        }
+      }
+    },
+    "Changed %@ for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已修改%2$@的%1$@"
+          }
+        }
+      }
+    },
+    "Changed %@’s photo": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已更换%@的照片"
+          }
+        }
+      }
+    },
+    "Changed a dose record for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已修改%@的用药记录"
+          }
+        }
+      }
+    },
+    "Changed a memory of %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已修改%@的回忆"
+          }
+        }
+      }
+    },
+    "Changed a planned snack for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已修改%@的零食计划"
+          }
+        }
+      }
+    },
+    "Changed a reminder for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已修改%@的提醒"
+          }
+        }
+      }
+    },
+    "Changed a setting": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已修改设置"
+          }
+        }
+      }
+    },
+    "Changed a snack for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已修改%@的零食"
+          }
+        }
+      }
+    },
+    "Changed a weight for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已修改%@的体重记录"
           }
         }
       }
@@ -6595,6 +7085,16 @@
         }
       }
     },
+    "Check-ins": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "定期回访"
+          }
+        }
+      }
+    },
     "Checking": {
       "localizations": {
         "zh-Hans": {
@@ -6615,6 +7115,16 @@
         }
       }
     },
+    "Checklist": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清单"
+          }
+        }
+      }
+    },
     "Checks for signs that need a vet": {
       "localizations": {
         "zh-Hans": {
@@ -6631,6 +7141,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "巧克力、咖啡和咖啡因"
+          }
+        }
+      }
+    },
+    "Choose Export to save a backup file.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点“导出”保存备份文件。"
+          }
+        }
+      }
+    },
+    "Choose Import and pick your backup file.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点“导入”并选择备份文件。"
           }
         }
       }
@@ -7455,6 +7985,16 @@
         }
       }
     },
+    "Couldn’t get the AI view": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法获取 AI 看法"
+          }
+        }
+      }
+    },
     "Couldn’t load that photo": {
       "localizations": {
         "zh-Hans": {
@@ -7811,6 +8351,126 @@
         }
       }
     },
+    "Delete a document": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除文件"
+          }
+        }
+      }
+    },
+    "Delete a dose record": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除用药记录"
+          }
+        }
+      }
+    },
+    "Delete a memory": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除回忆"
+          }
+        }
+      }
+    },
+    "Delete a note": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除记录"
+          }
+        }
+      }
+    },
+    "Delete a pet": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除宠物"
+          }
+        }
+      }
+    },
+    "Delete a planned snack": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除零食计划"
+          }
+        }
+      }
+    },
+    "Delete a reminder": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除提醒"
+          }
+        }
+      }
+    },
+    "Delete a snack": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除零食"
+          }
+        }
+      }
+    },
+    "Delete a snack entry": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除零食记录"
+          }
+        }
+      }
+    },
+    "Delete a symptom check": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除症状检查"
+          }
+        }
+      }
+    },
+    "Delete a treatment": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除治疗"
+          }
+        }
+      }
+    },
+    "Delete a weight": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除体重记录"
+          }
+        }
+      }
+    },
     "Delete all data": {
       "localizations": {
         "zh-Hans": {
@@ -7827,6 +8487,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "删除所有数据？"
+          }
+        }
+      }
+    },
+    "Delete an activity": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除活动记录"
           }
         }
       }
@@ -7887,26 +8557,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "删除这条记录？"
-          }
-        }
-      }
-    },
-    "Delete this memory": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "删除这条回忆"
-          }
-        }
-      }
-    },
-    "Delete this memory?": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "删除这条回忆？"
           }
         }
       }
@@ -7987,6 +8637,146 @@
           "stringUnit": {
             "state": "translated",
             "value": "删除治疗及其历史记录"
+          }
+        }
+      }
+    },
+    "Deleted %@ and their records": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已删除%@及其记录"
+          }
+        }
+      }
+    },
+    "Deleted %@ for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已删除%2$@的%1$@"
+          }
+        }
+      }
+    },
+    "Deleted a document for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已删除%@的文件"
+          }
+        }
+      }
+    },
+    "Deleted a dose record for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已删除%@的用药记录"
+          }
+        }
+      }
+    },
+    "Deleted a memory of %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已删除%@的回忆"
+          }
+        }
+      }
+    },
+    "Deleted a note for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已删除%@的记录"
+          }
+        }
+      }
+    },
+    "Deleted a planned snack for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已删除%@的零食计划"
+          }
+        }
+      }
+    },
+    "Deleted a reminder for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已删除%@的提醒"
+          }
+        }
+      }
+    },
+    "Deleted a snack entry for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已删除%@的零食记录"
+          }
+        }
+      }
+    },
+    "Deleted a snack for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已删除%@的零食"
+          }
+        }
+      }
+    },
+    "Deleted a symptom check for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已删除%@的症状检查"
+          }
+        }
+      }
+    },
+    "Deleted a weight for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已删除%@的体重记录"
+          }
+        }
+      }
+    },
+    "Deleted all pet records": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已删除所有宠物记录"
+          }
+        }
+      }
+    },
+    "Deleted an activity for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已删除%@的活动记录"
           }
         }
       }
@@ -8955,12 +9745,72 @@
         }
       }
     },
-    "Edit memory": {
+    "Edit a dose record": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "编辑回忆"
+            "value": "修改用药记录"
+          }
+        }
+      }
+    },
+    "Edit a memory": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修改回忆"
+          }
+        }
+      }
+    },
+    "Edit a planned snack": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修改零食计划"
+          }
+        }
+      }
+    },
+    "Edit a reminder": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修改提醒"
+          }
+        }
+      }
+    },
+    "Edit a snack": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修改零食"
+          }
+        }
+      }
+    },
+    "Edit a treatment": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修改治疗"
+          }
+        }
+      }
+    },
+    "Edit a weight": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修改体重记录"
           }
         }
       }
@@ -9025,6 +9875,16 @@
         }
       }
     },
+    "Edit the profile": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修改档案"
+          }
+        }
+      }
+    },
     "Edit today’s note": {
       "localizations": {
         "zh-Hans": {
@@ -9071,6 +9931,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "结束%@的安宁照护？"
+          }
+        }
+      }
+    },
+    "Ended comfort care for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已结束%@的舒缓照护"
           }
         }
       }
@@ -9517,6 +10387,16 @@
         }
       }
     },
+    "Everything in Miago is powered by AI": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miago 的所有操作都由 AI 驱动"
+          }
+        }
+      }
+    },
     "Everything in this backup is already in Miago.": {
       "localizations": {
         "zh-Hans": {
@@ -9583,6 +10463,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "导出给宠物医生的摘要"
+          }
+        }
+      }
+    },
+    "Export data": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出数据"
           }
         }
       }
@@ -9787,6 +10677,26 @@
         }
       }
     },
+    "Finish welcome home": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成迎接回家"
+          }
+        }
+      }
+    },
+    "Finished welcoming %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已完成%@的迎接清单"
+          }
+        }
+      }
+    },
     "First %lld days": {
       "localizations": {
         "zh-Hans": {
@@ -9913,6 +10823,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "按疫苗计划进行"
+          }
+        }
+      }
+    },
+    "Follow-up reminder": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复查提醒"
+          }
+        }
+      }
+    },
+    "Follow-up reminder off for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已关闭%@的复查提醒"
+          }
+        }
+      }
+    },
+    "Follow-up reminder on for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开启%@的复查提醒"
           }
         }
       }
@@ -10308,7 +11248,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@已完成"
+            "value": "已给药 %@"
           }
         }
       }
@@ -11086,6 +12026,16 @@
         }
       }
     },
+    "Identify the breed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "识别品种"
+          }
+        }
+      }
+    },
     "If %@ may have eaten something toxic, don’t wait for signs to appear. Call a vet or a poison line now and follow their advice.": {
       "localizations": {
         "zh-Hans": {
@@ -11222,6 +12172,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "导入"
+          }
+        }
+      }
+    },
+    "Import data": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入数据"
           }
         }
       }
@@ -11628,6 +12588,16 @@
         }
       }
     },
+    "It played down a vet warning, so Miago removed it.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这段内容淡化了就医警示，喵狗已将其删除。"
+          }
+        }
+      }
+    },
     "It reflects only what’s been logged. If you’re worried about %@, see a vet.": {
       "localizations": {
         "zh-Hans": {
@@ -11674,6 +12644,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "频繁瘙痒或抓挠"
+          }
+        }
+      }
+    },
+    "Its dose records were deleted too.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相关的用药记录也已删除。"
           }
         }
       }
@@ -11888,6 +12868,16 @@
         }
       }
     },
+    "Keepsake book": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "纪念册"
+          }
+        }
+      }
+    },
     "Kept in this iPhone’s Keychain. Not synced or exported.": {
       "localizations": {
         "zh-Hans": {
@@ -11904,6 +12894,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "一切保持原样。这里的内容不会再发送提醒。"
+          }
+        }
+      }
+    },
+    "Kilograms": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "千克"
           }
         }
       }
@@ -12426,6 +13426,16 @@
         }
       }
     },
+    "Log a dose": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "记录用药"
+          }
+        }
+      }
+    },
     "Log a first weight": {
       "localizations": {
         "zh-Hans": {
@@ -12507,6 +13517,16 @@
       }
     },
     "Log activity": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "记录活动"
+          }
+        }
+      }
+    },
+    "Log an activity": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -12746,6 +13766,26 @@
         }
       }
     },
+    "Logged %@ as given to %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已记录%2$@服用了%1$@"
+          }
+        }
+      }
+    },
+    "Logged %@ as skipped for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已记录%2$@跳过了%1$@"
+          }
+        }
+      }
+    },
     "Logged %lld days late": {
       "localizations": {
         "en": {
@@ -12770,6 +13810,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "延迟%lld天记录"
+          }
+        }
+      }
+    },
+    "Logged a snack for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已记录%@吃了零食"
+          }
+        }
+      }
+    },
+    "Logged an activity for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已记录%@的活动"
           }
         }
       }
@@ -12848,6 +13908,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "记录的零食超过了每日零食额度。"
+          }
+        }
+      }
+    },
+    "Logged weight for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已记录%@的体重"
           }
         }
       }
@@ -13172,6 +14242,16 @@
         }
       }
     },
+    "Mark not done": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标记为未完成"
+          }
+        }
+      }
+    },
     "Mark that %@ has passed away?": {
       "localizations": {
         "zh-Hans": {
@@ -13204,6 +14284,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "已于%1$@标记为完成（%2$@）。"
+          }
+        }
+      }
+    },
+    "Marked done for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已标记%@的事项为完成"
+          }
+        }
+      }
+    },
+    "Marked not done for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已标记%@的事项为未完成"
           }
         }
       }
@@ -13364,32 +14464,32 @@
         }
       }
     },
-    "Memories": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "回忆"
-          }
-        }
-      }
-    },
-    "Memory": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "回忆"
-          }
-        }
-      }
-    },
     "Method": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "方法"
+          }
+        }
+      }
+    },
+    "Miago can log, change and delete things for you, and you can undo each one. Answers use %@’s record and published guidelines.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喵狗可以替你记录、修改和删除内容，每一步都可以撤销。回答基于%@的记录和公开发布的指南。"
+          }
+        }
+      }
+    },
+    "Miago can share the vet summary or the keepsake book.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喵狗可以分享兽医摘要或纪念册。"
           }
         }
       }
@@ -13454,12 +14554,142 @@
         }
       }
     },
+    "Miago couldn’t change that setting. Open Settings to do it.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喵狗无法修改该设置。请到设置中操作。"
+          }
+        }
+      }
+    },
+    "Miago couldn’t identify a breed from this photo.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喵狗无法从这张照片识别品种。"
+          }
+        }
+      }
+    },
+    "Miago couldn’t keep a way to undo this, so nothing changed.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喵狗无法保存撤销信息，所以没有做任何改动。"
+          }
+        }
+      }
+    },
+    "Miago couldn’t match these to its list of signs. Pick them in the symptom check.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喵狗无法对应到症状列表。请在症状检查中选择。"
+          }
+        }
+      }
+    },
+    "Miago couldn’t read that photo.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喵狗无法读取这张照片。"
+          }
+        }
+      }
+    },
+    "Miago couldn’t save that. Nothing changed.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喵狗未能保存，没有任何改动。"
+          }
+        }
+      }
+    },
+    "Miago couldn’t tell which activity this is.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喵狗分不清这是哪种活动。"
+          }
+        }
+      }
+    },
+    "Miago couldn’t tell which entry you mean.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喵狗分不清你指的是哪一条。"
+          }
+        }
+      }
+    },
+    "Miago couldn’t tell which pet you mean.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喵狗分不清你指的是哪只宠物。"
+          }
+        }
+      }
+    },
+    "Miago couldn’t tell which reminder this is.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喵狗分不清这是哪种提醒。"
+          }
+        }
+      }
+    },
+    "Miago couldn’t tell which screen you mean.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喵狗分不清你要打开哪个页面。"
+          }
+        }
+      }
+    },
+    "Miago couldn’t undo this.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喵狗无法撤销这一步。"
+          }
+        }
+      }
+    },
     "Miago does not recommend medicines or doses. It only reminds you about treatments your vet has prescribed or advised.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "Miago 不会推荐药物或剂量。它只会就宠物医生开具或建议的治疗提醒你。"
+          }
+        }
+      }
+    },
+    "Miago doesn’t know the breed “%@”. Choose it on the profile.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喵狗不认识品种“%@”。请在档案中选择。"
           }
         }
       }
@@ -13544,6 +14774,56 @@
         }
       }
     },
+    "Miago needs how the ribs, waist and tummy look.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喵狗需要知道肋骨、腰线和腹部的情况。"
+          }
+        }
+      }
+    },
+    "Miago only changes how often a medicine is given when you state it.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只有你明确说出频率时，喵狗才会修改给药次数。"
+          }
+        }
+      }
+    },
+    "Miago only does this when your own message asks for it. Say it directly, or do it yourself.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只有你自己的消息明确要求时，喵狗才会这样做。请直接说明，或自行操作。"
+          }
+        }
+      }
+    },
+    "Miago only records a medicine dose exactly as you state it, with its amount and unit.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喵狗只会按你说的原样记录药量（数值和单位）。"
+          }
+        }
+      }
+    },
+    "Miago only writes down a medicine dose exactly as you state it.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喵狗只会按你说的原样写下药量。"
+          }
+        }
+      }
+    },
     "Miago returns to everyday care and turns routine reminders back on.": {
       "localizations": {
         "zh-Hans": {
@@ -13594,6 +14874,16 @@
         }
       }
     },
+    "Miago still tracks health, checks it against guidelines and reminds you. To have AI carry out what you ask and give advice, add your own AI provider.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miago 仍会记录健康、对照指南检查并提醒你。若想让 AI 替你完成操作并给出建议，请添加你自己的 AI 服务商。"
+          }
+        }
+      }
+    },
     "Miago suggested %@; change it to suit %@.": {
       "localizations": {
         "en": {
@@ -13640,6 +14930,16 @@
         }
       }
     },
+    "Miago uses one AI model to carry out what you ask, judge health, give advice, give breed second opinions and write drafts.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miago 用同一个 AI 模型来完成你的请求、判断健康状况、给出建议、提供品种第二意见和撰写草稿。"
+          }
+        }
+      }
+    },
     "Miago uses one model for plain-language help, Ask Miago, breed second opinions and drafts.": {
       "localizations": {
         "zh-Hans": {
@@ -13676,6 +14976,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Miago 不会猜测。%@"
+          }
+        }
+      }
+    },
+    "Miago won’t write down a medicine or dose that isn’t in your own words.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "药名或药量如果不是你亲口说的，喵狗不会写进记录。"
           }
         }
       }
@@ -13856,6 +15166,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "照片里不止一只动物。"
+          }
+        }
+      }
+    },
+    "More than one pet has an entry like that. Say which pet you mean.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不止一只宠物有这样的记录。请说明是哪只宠物。"
           }
         }
       }
@@ -14469,6 +15789,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "还没有用药记录。"
+          }
+        }
+      }
+    },
+    "No dose of %@ is due, so nothing was logged.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@当前没有应给的剂量，未做记录。"
           }
         }
       }
@@ -15839,6 +17169,16 @@
         }
       }
     },
+    "Off. Logging, reminders and rule-based checks still work.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已关闭。记录、提醒和基于规则的检查照常可用。"
+          }
+        }
+      }
+    },
     "Off. Records stay on this iPhone.": {
       "localizations": {
         "zh-Hans": {
@@ -16167,6 +17507,16 @@
         }
       }
     },
+    "Open": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开"
+          }
+        }
+      }
+    },
     "Open Care": {
       "localizations": {
         "zh-Hans": {
@@ -16193,6 +17543,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "打开设置"
+          }
+        }
+      }
+    },
+    "Open a screen": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开页面"
           }
         }
       }
@@ -16263,6 +17623,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "开源许可"
+          }
+        }
+      }
+    },
+    "Opened Data and privacy": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已打开“数据与隐私”"
+          }
+        }
+      }
+    },
+    "Opened the screen": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已打开页面"
           }
         }
       }
@@ -16783,6 +18163,16 @@
         }
       }
     },
+    "Pet and settings": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宠物与设置"
+          }
+        }
+      }
+    },
     "Pet loss support": {
       "localizations": {
         "zh-Hans": {
@@ -16923,6 +18313,16 @@
         }
       }
     },
+    "Pick what you noticed in the senior check-in.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在老年回访中选择观察到的情况。"
+          }
+        }
+      }
+    },
     "Plain counts from your diary, not a score.": {
       "localizations": {
         "zh-Hans": {
@@ -16963,6 +18363,16 @@
         }
       }
     },
+    "Plan a snack": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "计划零食"
+          }
+        }
+      }
+    },
     "Plan steps due now": {
       "localizations": {
         "zh-Hans": {
@@ -16989,6 +18399,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "规划好第一周"
+          }
+        }
+      }
+    },
+    "Planned a snack for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已为%@安排零食"
           }
         }
       }
@@ -17079,6 +18499,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "有可能"
+          }
+        }
+      }
+    },
+    "Pounds": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "磅"
           }
         }
       }
@@ -17379,6 +18809,26 @@
         }
       }
     },
+    "Quiet hours end": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免打扰结束时间"
+          }
+        }
+      }
+    },
+    "Quiet hours start": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免打扰开始时间"
+          }
+        }
+      }
+    },
     "Quiet reminder": {
       "localizations": {
         "zh-Hans": {
@@ -17489,6 +18939,16 @@
         }
       }
     },
+    "Ran a health check for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已为%@做健康检查"
+          }
+        }
+      }
+    },
     "Ran out": {
       "localizations": {
         "zh-Hans": {
@@ -17505,6 +18965,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "时间范围"
+          }
+        }
+      }
+    },
+    "Rate the day": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "记录今天过得如何"
           }
         }
       }
@@ -17949,6 +19419,16 @@
         }
       }
     },
+    "Reminders for %@ have stopped.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@的提醒已停止。"
+          }
+        }
+      }
+    },
     "Reminders for it stop. The dose history stays in the record, and you can resume it later.": {
       "localizations": {
         "zh-Hans": {
@@ -18099,6 +19579,16 @@
         }
       }
     },
+    "Removed from the things %@ loves": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已从%@喜欢的事物中移除"
+          }
+        }
+      }
+    },
     "Repeat if not logged": {
       "localizations": {
         "zh-Hans": {
@@ -18205,6 +19695,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "坐立不安，静不下来"
+          }
+        }
+      }
+    },
+    "Restored %@’s record": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已恢复%@的记录"
           }
         }
       }
@@ -18369,6 +19869,16 @@
         }
       }
     },
+    "Rules written from published veterinary guidelines compare your log with normal ranges and raise urgent warnings. With AI on, the model also gives its own judgment and advice; it can’t override a warning.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "依据公开兽医指南编写的规则会将记录与正常范围对比，并发出紧急提醒。开启 AI 后，模型还会给出自己的判断和建议，但无法覆盖提醒。"
+          }
+        }
+      }
+    },
     "Rules written from published veterinary guidelines compare your log with normal ranges. It is not a chatbot and doesn't guess.": {
       "localizations": {
         "zh-Hans": {
@@ -18459,12 +19969,32 @@
         }
       }
     },
+    "Safety comes from fixed rules": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安全由固定规则把关"
+          }
+        }
+      }
+    },
     "Salt and very salty foods": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "盐和很咸的食物"
+          }
+        }
+      }
+    },
+    "Same as the iPhone": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跟随 iPhone"
           }
         }
       }
@@ -18529,6 +20059,56 @@
         }
       }
     },
+    "Saved a body condition check for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存%@的体况评估"
+          }
+        }
+      }
+    },
+    "Saved a letter to %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存写给%@的信"
+          }
+        }
+      }
+    },
+    "Saved a senior check-in for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存%@的老年回访"
+          }
+        }
+      }
+    },
+    "Saved a symptom check for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存%@的症状检查"
+          }
+        }
+      }
+    },
+    "Saved today’s rating for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存%@今天的状态"
+          }
+        }
+      }
+    },
     "Saved. Type to replace it": {
       "localizations": {
         "zh-Hans": {
@@ -18555,6 +20135,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "告诉他们这不是任何人的错，他们做过或想过的任何事都不是原因。"
+          }
+        }
+      }
+    },
+    "Say the name of the pet you want to delete.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请说出要删除的宠物的名字。"
+          }
+        }
+      }
+    },
+    "Say what happened or what you need. The model carries it out in the app, judges health from your pet’s record, gives advice and writes drafts.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "说出发生了什么或你需要什么。模型会在应用里完成操作，根据宠物记录判断健康状况、给出建议并撰写草稿。"
+          }
+        }
+      }
+    },
+    "Say what you need and AI carries it out in the app, judges health and gives advice. Urgent see-a-vet warnings and medicine dose limits come from fixed rules it can’t override.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "说出你的需要，AI 就在应用里替你完成，并判断健康状况、给出建议。紧急就医提醒和用药剂量上限由固定规则决定，AI 无法更改。"
           }
         }
       }
@@ -18605,6 +20215,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "安排在%@"
+          }
+        }
+      }
+    },
+    "Score %lld of 9": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "评分 %lld/9"
           }
         }
       }
@@ -18665,6 +20285,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "立即就医"
+          }
+        }
+      }
+    },
+    "See a vet now. Don’t wait.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请立即就医，不要等待。"
           }
         }
       }
@@ -18939,6 +20569,16 @@
         }
       }
     },
+    "Set up AI in Settings": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在设置中开启 AI"
+          }
+        }
+      }
+    },
     "Set up a provider": {
       "localizations": {
         "zh-Hans": {
@@ -19045,6 +20685,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "分享 PDF"
+          }
+        }
+      }
+    },
+    "Share a document": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享文件"
           }
         }
       }
@@ -19175,16 +20825,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "显示这个结果是如何得出的"
-          }
-        }
-      }
-    },
-    "Shows in memories as well as the health log": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "会同时显示在回忆和健康日志中"
           }
         }
       }
@@ -19325,6 +20965,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Siri AI 在这台 iPhone 上还没准备好"
+          }
+        }
+      }
+    },
+    "Skip AI for now": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂时跳过 AI"
           }
         }
       }
@@ -19539,6 +21189,16 @@
         }
       }
     },
+    "Snack reminders": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "零食提醒"
+          }
+        }
+      }
+    },
     "Snacks": {
       "localizations": {
         "zh-Hans": {
@@ -19555,6 +21215,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "稍后提醒"
+          }
+        }
+      }
+    },
+    "Snooze a reminder": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "稍后提醒"
+          }
+        }
+      }
+    },
+    "Snoozed a reminder for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已推迟%@的提醒"
           }
         }
       }
@@ -19585,6 +21265,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "有些猫在6分时也是健康的。宠物医生可以判断%@是否属于这种情况。"
+          }
+        }
+      }
+    },
+    "Some details were missing. Say it again with a bit more detail.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "信息不全。请再说得详细一些。"
           }
         }
       }
@@ -19665,6 +21355,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "物种和年龄"
+          }
+        }
+      }
+    },
+    "Species on the preparing checklist": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "准备清单的物种"
           }
         }
       }
@@ -19779,12 +21479,42 @@
         }
       }
     },
+    "Started comfort care for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开始%@的舒缓照护"
+          }
+        }
+      }
+    },
     "Starts": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "开始"
+          }
+        }
+      }
+    },
+    "State every time of day this medicine is given, or change it yourself.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请说出每次给药的时间，或自行修改。"
+          }
+        }
+      }
+    },
+    "State the time the dose was given, or change it yourself.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请说出给药时间，或自行修改。"
           }
         }
       }
@@ -19905,6 +21635,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "已停止"
+          }
+        }
+      }
+    },
+    "Stopped %@ for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已停用%2$@的%1$@"
           }
         }
       }
@@ -20054,7 +21794,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "给宠物医生的摘要"
+            "value": "给兽医的摘要"
           }
         }
       }
@@ -20085,6 +21825,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "切换宠物"
+          }
+        }
+      }
+    },
+    "Switched to %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已切换到%@"
           }
         }
       }
@@ -20395,6 +22145,96 @@
         }
       }
     },
+    "Tell Miago about your cat or dog, or add one yourself.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "告诉喵狗你的猫或狗的情况，或自行添加。"
+          }
+        }
+      }
+    },
+    "Tell me how often to give it, for example “twice a day”, or add it yourself.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请告诉我多久给一次，例如“每天两次”，或自行添加。"
+          }
+        }
+      }
+    },
+    "Tell me if the day was good, mixed or hard.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请告诉我今天是好、一般还是艰难。"
+          }
+        }
+      }
+    },
+    "Tell me if this is a medicine, parasite care, a vaccine or a vet visit.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请告诉我这是药物、驱虫、疫苗还是就诊。"
+          }
+        }
+      }
+    },
+    "Tell me the calories, or add the snack to the list first.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请告诉我热量，或先把零食加入列表。"
+          }
+        }
+      }
+    },
+    "Tell me the name and whether it’s a cat or a dog.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请告诉我名字，以及是猫还是狗。"
+          }
+        }
+      }
+    },
+    "Tell me the name of the treatment.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请告诉我治疗名称。"
+          }
+        }
+      }
+    },
+    "Tell me what time to plan it for.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请告诉我安排在几点。"
+          }
+        }
+      }
+    },
+    "Tell me what to do, for example “add a cat called Mochi”.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "告诉我要做什么，例如“添加一只叫麻糬的猫”。"
+          }
+        }
+      }
+    },
     "Tell someone who knew them. Saying it aloud often helps.": {
       "localizations": {
         "zh-Hans": {
@@ -20445,6 +22285,56 @@
         }
       }
     },
+    "That calorie figure doesn’t look right.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这个热量数值似乎不对。"
+          }
+        }
+      }
+    },
+    "That change doesn’t fit %@’s status now.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@目前的状态不适用这项修改。"
+          }
+        }
+      }
+    },
+    "That date doesn’t look right.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这个日期似乎不对。"
+          }
+        }
+      }
+    },
+    "That date is in the future.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这个日期在未来。"
+          }
+        }
+      }
+    },
+    "That dose has been logged again since.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这一剂之后又记录过了。"
+          }
+        }
+      }
+    },
     "That photo couldn’t be opened": {
       "localizations": {
         "zh-Hans": {
@@ -20461,6 +22351,56 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法打开这张照片。请换一张试试。"
+          }
+        }
+      }
+    },
+    "That screen has nothing to show yet.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这个页面暂时没有内容。"
+          }
+        }
+      }
+    },
+    "That setting already has this value.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该设置已经是这个值。"
+          }
+        }
+      }
+    },
+    "That sounds like a medicine. Ask to add it as a medicine, with its name and how often.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这听起来是药物。请让我按药物添加，并说明名称和频率。"
+          }
+        }
+      }
+    },
+    "That weight doesn’t look right.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这个体重似乎不对。"
+          }
+        }
+      }
+    },
+    "That’s already on the list.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "列表里已经有了。"
           }
         }
       }
@@ -20491,6 +22431,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "AI 模型也可以看看这张照片。使用 %1$@ 时，照片会发送到 %2$@。"
+          }
+        }
+      }
+    },
+    "The AI model you choose carries out what you ask, judges health and gives advice. Urgent see-a-vet warnings and medicine dose limits come from fixed rules it can’t override. There is no Miago account and nothing is sold or used for ads.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你选择的 AI 模型替你完成操作、判断健康状况并给出建议。紧急就医提醒和用药剂量上限由固定规则决定，AI 无法更改。Miago 没有账号，也不出售数据或用于广告。"
           }
         }
       }
@@ -20883,6 +22833,16 @@
         }
       }
     },
+    "The photo doesn’t look like %@’s species, so nothing changed.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "照片看起来与%@不是同一物种，没有做任何改动。"
+          }
+        }
+      }
+    },
     "The photo is removed from Miago. Your own copy is not affected.": {
       "localizations": {
         "zh-Hans": {
@@ -21039,6 +22999,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "服务商回复超时了。"
+          }
+        }
+      }
+    },
+    "The record this belonged to has since been deleted. Undo that first.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "它所属的记录之后被删除了。请先撤销那一步。"
           }
         }
       }
@@ -21365,6 +23335,26 @@
         }
       }
     },
+    "There was nothing to change.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有需要改动的内容。"
+          }
+        }
+      }
+    },
+    "There’s no pet called %@.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有叫%@的宠物。"
+          }
+        }
+      }
+    },
     "These are the owner’s own notes and plain counts, not a clinical score.": {
       "localizations": {
         "zh-Hans": {
@@ -21441,6 +23431,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "可能有帮助的事"
+          }
+        }
+      }
+    },
+    "Things they love": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喜欢的事物"
           }
         }
       }
@@ -21525,6 +23525,26 @@
         }
       }
     },
+    "This check found an urgent warning, so Miago won’t delete it.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这次检查发现了紧急警示，喵狗不会删除它。"
+          }
+        }
+      }
+    },
+    "This check found an urgent warning, so Miago won’t turn its follow-up off for you.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这次检查发现了紧急警示，喵狗不会替你关闭复查。"
+          }
+        }
+      }
+    },
     "This check isn’t available": {
       "localizations": {
         "zh-Hans": {
@@ -21585,6 +23605,16 @@
         }
       }
     },
+    "This dose of %@ is already logged. Miago won’t log it twice.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@的这一剂已经记录过，喵狗不会重复记录。"
+          }
+        }
+      }
+    },
     "This evening": {
       "localizations": {
         "zh-Hans": {
@@ -21601,6 +23631,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "这个文件不是 Miago 的备份，或者已经损坏。"
+          }
+        }
+      }
+    },
+    "This has changed since, so nothing was undone. Undo the newer change first.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "之后内容又有改动，所以没有撤销。请先撤销较新的改动。"
           }
         }
       }
@@ -21715,6 +23755,16 @@
         }
       }
     },
+    "This item ticks itself once it is set up. Ask for that step, or open the guide.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这一项设置好后会自动勾选。请直接让我完成该步骤，或打开指南。"
+          }
+        }
+      }
+    },
     "This model can read photos": {
       "localizations": {
         "zh-Hans": {
@@ -21791,6 +23841,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "这个服务商已被移除"
+          }
+        }
+      }
+    },
+    "This record has since been deleted, so nothing was undone. Undo that first.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这条记录之后被删除了，所以没有撤销。请先撤销那次删除。"
           }
         }
       }
@@ -21975,6 +24035,26 @@
         }
       }
     },
+    "Ticked off for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已为%@勾选"
+          }
+        }
+      }
+    },
+    "Ticked off the preparing checklist": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已勾选准备清单"
+          }
+        }
+      }
+    },
     "Ticks": {
       "localizations": {
         "zh-Hans": {
@@ -22011,6 +24091,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "时效性提醒"
+          }
+        }
+      }
+    },
+    "Time-sensitive alerts": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "时效性通知"
           }
         }
       }
@@ -22493,6 +24583,16 @@
         }
       }
     },
+    "Turn AI on": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启 AI"
+          }
+        }
+      }
+    },
     "Turn it on, then come back.": {
       "localizations": {
         "zh-Hans": {
@@ -22583,6 +24683,16 @@
         }
       }
     },
+    "Turned off a reminder for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已关闭%@的提醒"
+          }
+        }
+      }
+    },
     "Two doses have the same time.": {
       "localizations": {
         "zh-Hans": {
@@ -22639,6 +24749,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "撤销——%@并没有离开"
+          }
+        }
+      }
+    },
+    "Undone": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已撤销"
           }
         }
       }
@@ -22723,6 +24843,26 @@
         }
       }
     },
+    "Unticked for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已为%@取消勾选"
+          }
+        }
+      }
+    },
+    "Unticked on the preparing checklist": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已取消勾选准备清单"
+          }
+        }
+      }
+    },
     "Until": {
       "localizations": {
         "zh-Hans": {
@@ -22771,6 +24911,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "按计划进行"
+          }
+        }
+      }
+    },
+    "Updated %@’s profile": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已更新%@的档案"
+          }
+        }
+      }
+    },
+    "Urgent see-a-vet warnings and medicine dose limits come from fixed rules the AI model can’t override.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "紧急就医提醒和用药剂量上限由固定规则决定，AI 模型无法更改。"
           }
         }
       }
@@ -22835,12 +24995,32 @@
         }
       }
     },
+    "Use AI": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 AI"
+          }
+        }
+      }
+    },
     "Use a different photo": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "换一张照片"
+          }
+        }
+      }
+    },
+    "Use another AI provider": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用其他 AI 服务商"
           }
         }
       }
@@ -23111,6 +25291,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "48小时内做一次检查"
+          }
+        }
+      }
+    },
+    "Vet phone": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "兽医电话"
           }
         }
       }
@@ -23707,6 +25897,16 @@
         }
       }
     },
+    "Weight unit": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "体重单位"
+          }
+        }
+      }
+    },
     "Weights logged": {
       "localizations": {
         "zh-Hans": {
@@ -23993,6 +26193,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "你可以做什么"
+          }
+        }
+      }
+    },
+    "What you type and your pets’ records": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你输入的内容和宠物记录"
           }
         }
       }
@@ -24411,6 +26621,36 @@
         }
       }
     },
+    "Write the medicine’s name yourself, exactly as on its label.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请按标签原样写出药名。"
+          }
+        }
+      }
+    },
+    "Written by AI and it can be wrong. The vet warning above comes from the rules and always applies.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "由 AI 撰写，可能有误。上方的就医警示来自规则，始终有效。"
+          }
+        }
+      }
+    },
+    "Written by AI and it can be wrong. The vet warnings and findings come from the guideline rules, with their sources.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "由 AI 撰写，可能有误。就医警示和检查结论来自指南规则，并附出处。"
+          }
+        }
+      }
+    },
     "Xylitol": {
       "localizations": {
         "zh-Hans": {
@@ -24507,6 +26747,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "你仍然可以把摘要复制为文本。请检查存储空间后重试。"
+          }
+        }
+      }
+    },
+    "You can still log, set reminders and run the rule-based health checks by hand. Turn AI on in Settings at any time.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你仍可手动记录、设置提醒、运行基于规则的健康检查。随时可以在设置中开启 AI。"
           }
         }
       }
@@ -24645,6 +26895,16 @@
         }
       }
     },
+    "Your AI provider settings were kept.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 服务商设置已保留。"
+          }
+        }
+      }
+    },
     "Your current photo is unchanged. Try a different one.": {
       "localizations": {
         "zh-Hans": {
@@ -24721,6 +26981,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "你的密钥保留在这台 iPhone 上"
+          }
+        }
+      }
+    },
+    "Your messages, and the profiles, logs, medicines and doses, reminders, notes and settings a request needs": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的消息，以及请求所需的档案、日志、药物与剂量、提醒、笔记和设置"
           }
         }
       }
@@ -24805,6 +27075,16 @@
         }
       }
     },
+    "Your pet’s records stay on your devices. A provider you add gets only what you agree to send.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宠物的记录保存在你自己的设备上。你添加的服务商只会收到你同意发送的内容。"
+          }
+        }
+      }
+    },
     "Your providers": {
       "localizations": {
         "zh-Hans": {
@@ -24821,6 +27101,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "你的记录保存在这台 iPhone 上。开启 iCloud 同步后，它们也会保存在你的私人 iCloud 和你的其他设备上。"
+          }
+        }
+      }
+    },
+    "Your records hold vet warnings, so Miago won’t delete them for you. You can do it yourself in Settings.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "记录里有就医警示，喵狗不会代为删除。你可以在设置中自行操作。"
           }
         }
       }
@@ -24881,6 +27171,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "你现在处于离线状态。%@ 需要联网。Miago 自己的检查和提醒照常可用。"
+          }
+        }
+      }
+    },
+    "You’ve added to this since, so undoing it would remove your entries too.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你之后又在这里添加了内容，撤销会把它们一起删掉。"
           }
         }
       }
@@ -26211,6 +28511,16 @@
         }
       }
     },
+    "not neutered": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未绝育"
+          }
+        }
+      }
+    },
     "of %@ kcal": {
       "localizations": {
         "zh-Hans": {
@@ -26954,6 +29264,2806 @@
           "stringUnit": {
             "state": "translated",
             "value": "%2$@内 −%1$@"
+          }
+        }
+      }
+    },
+    "%@ blinks slowly at you": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@对你慢慢眨了眨眼"
+          }
+        }
+      }
+    },
+    "%@ came over and ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@走过来，"
+          }
+        }
+      }
+    },
+    "%@ closes both eyes and leans in": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@闭上双眼，靠了过来"
+          }
+        }
+      }
+    },
+    "%@ couldn’t stop looking at ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@一直盯着"
+          }
+        }
+      }
+    },
+    "%@ fell asleep ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@睡着的时候"
+          }
+        }
+      }
+    },
+    "%@ had a treat today. What was the reaction?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@今天吃了零食，它是什么反应？"
+          }
+        }
+      }
+    },
+    "%@ has just been to the vet. How did it go?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@刚去看过兽医，情况怎么样？"
+          }
+        }
+      }
+    },
+    "%@ in 3D, asleep with %@ head on %@ paws": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ in 3D, asleep with %2$@ head on %3$@ paws"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@的 3D 形象，正把%2$@头枕在%3$@爪子上睡觉"
+          }
+        }
+      }
+    },
+    "%@ in 3D, lying down and resting": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@的 3D 形象，正趴着休息"
+          }
+        }
+      }
+    },
+    "%@ in 3D, sitting and looking around": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@的 3D 形象，正坐着四处张望"
+          }
+        }
+      }
+    },
+    "%@ insisted on ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@非要"
+          }
+        }
+      }
+    },
+    "%@ is asleep": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@睡着了"
+          }
+        }
+      }
+    },
+    "%@ is happy with you": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@和你一样开心"
+          }
+        }
+      }
+    },
+    "%@ is keeping you company": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@正陪着你"
+          }
+        }
+      }
+    },
+    "%@ is saved as a %@. Choose another photo, or correct the profile.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ is saved as a %2$@. Choose another photo, or correct the profile."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@的档案里写的是%2$@。请换一张照片，或更正档案。"
+          }
+        }
+      }
+    },
+    "%@ is the kind of pet who ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@是那种"
+          }
+        }
+      }
+    },
+    "%@ is too small in this photo": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@在这张照片里太小了"
+          }
+        }
+      }
+    },
+    "%@ is up and ready for the day": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@醒了，准备好开始新的一天"
+          }
+        }
+      }
+    },
+    "%@ is winding down": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@正慢慢安静下来"
+          }
+        }
+      }
+    },
+    "%@ leans in to keep you company": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@靠过来陪着你"
+          }
+        }
+      }
+    },
+    "%@ likes it when ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@喜欢"
+          }
+        }
+      }
+    },
+    "%@ looked innocent, but ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@一脸无辜，可是"
+          }
+        }
+      }
+    },
+    "%@ opens one eye": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@睁开了一只眼睛"
+          }
+        }
+      }
+    },
+    "%@ put up with it until ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@一直忍着，直到"
+          }
+        }
+      }
+    },
+    "%@ relaxes with you": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@和你一起放松下来"
+          }
+        }
+      }
+    },
+    "%@ seemed comfortable when ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@看起来很舒服，当时"
+          }
+        }
+      }
+    },
+    "%@ sleeps on, a little closer to your hand": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@继续睡，往你手边靠了靠"
+          }
+        }
+      }
+    },
+    "%@ still enjoys ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@还是很喜欢"
+          }
+        }
+      }
+    },
+    "%@ stirs and settles again": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@动了动，又安稳地睡了"
+          }
+        }
+      }
+    },
+    "%@ tilts %@ head to listen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ tilts %2$@ head to listen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@歪着%2$@小脑袋听你说"
+          }
+        }
+      }
+    },
+    "%@ turns %lld today. How are you celebrating?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ turns %2$lld today. How are you celebrating?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@今天%2$lld岁了，你们怎么庆祝？"
+          }
+        }
+      }
+    },
+    "%@ turns to look at you": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@转过头来看你"
+          }
+        }
+      }
+    },
+    "%@ was lying ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@躺着，"
+          }
+        }
+      }
+    },
+    "%@ went wild when ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@最疯的时候是"
+          }
+        }
+      }
+    },
+    "%@’s ear flicks": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@的耳朵抖了一下"
+          }
+        }
+      }
+    },
+    "%@’s face said ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@的表情像在说"
+          }
+        }
+      }
+    },
+    "%@’s spot today was ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@今天的专属位置是"
+          }
+        }
+      }
+    },
+    "%@’s tail swishes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@摆了摆尾巴"
+          }
+        }
+      }
+    },
+    "%lld months ago": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld month ago"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld months ago"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld个月前"
+          }
+        }
+      }
+    },
+    "%lld years ago": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld year ago"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld years ago"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld年前"
+          }
+        }
+      }
+    },
+    "%lld years ago today, %@ came home. What do you remember of that day?": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld year ago today, %2$@ came home. What do you remember of that day?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld years ago today, %2$@ came home. What do you remember of that day?"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld年前的今天，%2$@回家了。那天你还记得什么？"
+          }
+        }
+      }
+    },
+    "3D pet": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3D 宠物"
+          }
+        }
+      }
+    },
+    "3D pet options": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3D 宠物选项"
+          }
+        }
+      }
+    },
+    "A good sign was ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有个好迹象："
+          }
+        }
+      }
+    },
+    "A small thing that helped: ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有件小事让它好受一些："
+          }
+        }
+      }
+    },
+    "Add a pet first, then bring them to life here.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先添加宠物，再在这里让它活起来。"
+          }
+        }
+      }
+    },
+    "Add another moment": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再记一个瞬间"
+          }
+        }
+      }
+    },
+    "Adding the eyes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在点亮眼睛"
+          }
+        }
+      }
+    },
+    "Afterwards, ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "结束以后，"
+          }
+        }
+      }
+    },
+    "Also add to %@’s diary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同时写进%@的日记"
+          }
+        }
+      }
+    },
+    "Also add to the diary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同时写进日记"
+          }
+        }
+      }
+    },
+    "An ear flicks. %@ is still asleep": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "耳朵抖了一下，%@还在睡"
+          }
+        }
+      }
+    },
+    "Any mischief from %@ today?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@今天捣蛋了吗？"
+          }
+        }
+      }
+    },
+    "Around this day": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "往年今日"
+          }
+        }
+      }
+    },
+    "As soon as the packet opened, ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "零食袋刚打开，"
+          }
+        }
+      }
+    },
+    "At the vet, %@ ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在医院里，%@"
+          }
+        }
+      }
+    },
+    "Back home, ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回到家以后，"
+          }
+        }
+      }
+    },
+    "Bath time for %@. How brave was everyone?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@洗澡了，大家都勇敢吗？"
+          }
+        }
+      }
+    },
+    "Both eyes and the nose are visible": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "能看清双眼和鼻子"
+          }
+        }
+      }
+    },
+    "Both eyes and the nose need to be visible. Take one at your pet’s eye level.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要看清双眼和鼻子。请蹲下来，在和宠物平视的高度拍一张。"
+          }
+        }
+      }
+    },
+    "Bring %@ to life": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "让%@活起来"
+          }
+        }
+      }
+    },
+    "Check storage space and try again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请检查存储空间，然后重试。"
+          }
+        }
+      }
+    },
+    "Choose a photo": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择照片"
+          }
+        }
+      }
+    },
+    "Choose a photo of %@ alone, or crop the others out first.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请选一张只有%@的照片，或先把其他宠物裁掉。"
+          }
+        }
+      }
+    },
+    "Choose a photo taken in daylight or plain white light.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请选一张在日光或普通白光下拍的照片。"
+          }
+        }
+      }
+    },
+    "Choose a photo that shows the face": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选一张能看清脸的照片"
+          }
+        }
+      }
+    },
+    "Choose a photo where your pet fills most of the frame.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请选一张宠物占画面大部分的照片。"
+          }
+        }
+      }
+    },
+    "Choose a photo where your pet looks towards the camera.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请选一张宠物看向镜头的照片。"
+          }
+        }
+      }
+    },
+    "Choose another photo": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择其他照片"
+          }
+        }
+      }
+    },
+    "Coat length": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "毛发长度"
+          }
+        }
+      }
+    },
+    "Coloured light hides the real coat": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "彩色灯光盖住了真实的毛色"
+          }
+        }
+      }
+    },
+    "Day %lld at home with %@. What was new today?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Day %1$lld at home with %2$@. What was new today?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@到家的第%1$lld天，今天有什么新鲜事？"
+          }
+        }
+      }
+    },
+    "Daylight shows the real coat colour": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日光下毛色最真实"
+          }
+        }
+      }
+    },
+    "Delete this page": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除这一页"
+          }
+        }
+      }
+    },
+    "Delete this page?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要删除这一页吗？"
+          }
+        }
+      }
+    },
+    "Diary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日记"
+          }
+        }
+      }
+    },
+    "Diary page": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日记"
+          }
+        }
+      }
+    },
+    "Dictation stopped": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语音输入已停止"
+          }
+        }
+      }
+    },
+    "Did %@ do anything for the first time today?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@今天有什么第一次吗？"
+          }
+        }
+      }
+    },
+    "Edit diary page": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "编辑日记"
+          }
+        }
+      }
+    },
+    "Every day, %@ ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每天，%@"
+          }
+        }
+      }
+    },
+    "Everything happens on this iPhone. The photo is not uploaded.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部在这台 iPhone 上完成，照片不会上传。"
+          }
+        }
+      }
+    },
+    "Finding the face": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在找到脸部"
+          }
+        }
+      }
+    },
+    "First thing this morning, ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天一早，"
+          }
+        }
+      }
+    },
+    "For a little while, ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有那么一会儿，"
+          }
+        }
+      }
+    },
+    "For a while, we just ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有一会儿，我们只是"
+          }
+        }
+      }
+    },
+    "For the first time, %@ ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@第一次"
+          }
+        }
+      }
+    },
+    "Halfway round, ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "走到一半，"
+          }
+        }
+      }
+    },
+    "How did %@ greet you today?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@今天是怎么迎接你的？"
+          }
+        }
+      }
+    },
+    "How is %@ feeling today compared with the last few days?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "和前几天相比，%@今天感觉怎么样？"
+          }
+        }
+      }
+    },
+    "I found %@ ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我发现%@"
+          }
+        }
+      }
+    },
+    "I had never seen %@ ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我从没见过%@"
+          }
+        }
+      }
+    },
+    "I had to laugh when ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "让我忍不住笑的是"
+          }
+        }
+      }
+    },
+    "I still listen for ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我还是会留意"
+          }
+        }
+      }
+    },
+    "I think it meant ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我猜它的意思是"
+          }
+        }
+      }
+    },
+    "I want you to know ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我想让你知道"
+          }
+        }
+      }
+    },
+    "I was surprised that ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "让我意外的是"
+          }
+        }
+      }
+    },
+    "In a dream, %@ ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "梦里，%@"
+          }
+        }
+      }
+    },
+    "In progress": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进行中"
+          }
+        }
+      }
+    },
+    "In the water, %@ ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在水里，%@"
+          }
+        }
+      }
+    },
+    "It has been %lld days since the last page. What has %@ been up to?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "It has been %1$lld days since the last page. What has %2$@ been up to?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "距离上一页已经%1$lld天了，%2$@最近在忙什么？"
+          }
+        }
+      }
+    },
+    "It sounded like ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "听起来像"
+          }
+        }
+      }
+    },
+    "It took ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我们花了"
+          }
+        }
+      }
+    },
+    "Keep": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保留"
+          }
+        }
+      }
+    },
+    "Keep this 3D pet": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保留这只 3D 宠物"
+          }
+        }
+      }
+    },
+    "Kept in the health log": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存在健康记录里"
+          }
+        }
+      }
+    },
+    "Lately, %@ ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近，%@"
+          }
+        }
+      }
+    },
+    "Loading": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在载入"
+          }
+        }
+      }
+    },
+    "Long": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "长"
+          }
+        }
+      }
+    },
+    "Made from a photo, on this iPhone": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用照片生成，在这台 iPhone 上完成"
+          }
+        }
+      }
+    },
+    "Make": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生成"
+          }
+        }
+      }
+    },
+    "Make a 3D pet": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生成 3D 宠物"
+          }
+        }
+      }
+    },
+    "Make a 3D pet from a photo": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用一张照片生成 3D 宠物"
+          }
+        }
+      }
+    },
+    "Make again from a photo": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用照片重新生成"
+          }
+        }
+      }
+    },
+    "Miago can’t find a pet in this photo": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miago 在这张照片里找不到宠物"
+          }
+        }
+      }
+    },
+    "Miago makes a 3D pet from one photo, with the same coat, markings and eyes. It is made on this iPhone and the photo is not uploaded.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miago 用一张照片生成 3D 宠物，毛色、花纹和眼睛都来自照片。全程在这台 iPhone 上完成，照片不会上传。"
+          }
+        }
+      }
+    },
+    "Microphone access is off": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "麦克风权限已关闭"
+          }
+        }
+      }
+    },
+    "More of the body in view gives a closer match": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "露出的身体越多，生成的样子越接近"
+          }
+        }
+      }
+    },
+    "Move closer, or crop the photo so your pet fills it.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请靠近一些拍，或裁剪照片，让宠物占满画面。"
+          }
+        }
+      }
+    },
+    "No photo yet": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还没有照片"
+          }
+        }
+      }
+    },
+    "Nobody else knows that ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "别人都不知道，"
+          }
+        }
+      }
+    },
+    "Nothing was changed. The photo stays in use.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有任何改动，会继续显示照片。"
+          }
+        }
+      }
+    },
+    "Nothing was changed. Try again, or use a different photo.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有任何改动。请重试，或换一张照片。"
+          }
+        }
+      }
+    },
+    "On the scale, %@ ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在秤上，%@"
+          }
+        }
+      }
+    },
+    "On the way, %@ stopped at ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "路上，%@停在了"
+          }
+        }
+      }
+    },
+    "One thing I love about %@ is ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我最喜欢%@的一点是"
+          }
+        }
+      }
+    },
+    "Open %@ in 3D": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开%@的 3D 形象"
+          }
+        }
+      }
+    },
+    "Outside the window there was ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "窗外有"
+          }
+        }
+      }
+    },
+    "Painting the coat": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在绘制毛色"
+          }
+        }
+      }
+    },
+    "Photo analysis isn’t available on this device": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这台设备无法分析照片"
+          }
+        }
+      }
+    },
+    "Picture this: ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "想象一下："
+          }
+        }
+      }
+    },
+    "Puts these words in the page": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把这几个字放进日记"
+          }
+        }
+      }
+    },
+    "Ready": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已就绪"
+          }
+        }
+      }
+    },
+    "Remove the 3D pet": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除 3D 宠物"
+          }
+        }
+      }
+    },
+    "Remove the 3D pet?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要移除 3D 宠物吗？"
+          }
+        }
+      }
+    },
+    "Saved in %@’s diary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已写进%@的日记"
+          }
+        }
+      }
+    },
+    "Say hello to %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "和%@打个招呼"
+          }
+        }
+      }
+    },
+    "Scratch an ear": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "挠挠耳朵"
+          }
+        }
+      }
+    },
+    "See all diary pages": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看全部日记"
+          }
+        }
+      }
+    },
+    "Shaping the body": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在塑造身形"
+          }
+        }
+      }
+    },
+    "Short": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "短"
+          }
+        }
+      }
+    },
+    "Shows in the diary as well as the health log": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在日记和健康记录里都会显示"
+          }
+        }
+      }
+    },
+    "Since then, ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从那以后，"
+          }
+        }
+      }
+    },
+    "Something new: ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新鲜事："
+          }
+        }
+      }
+    },
+    "Speak": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语音输入"
+          }
+        }
+      }
+    },
+    "Speak instead of typing": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用说话代替打字"
+          }
+        }
+      }
+    },
+    "Speaking to the diary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用语音写日记"
+          }
+        }
+      }
+    },
+    "Speech is turned into text on this iPhone when the language is supported here. Otherwise Apple’s speech service does it. The sound is never saved.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果这台 iPhone 支持该语言，语音会在本机转成文字；否则由 Apple 的语音服务完成。声音不会被保存。"
+          }
+        }
+      }
+    },
+    "Speech recognition is off": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语音识别权限已关闭"
+          }
+        }
+      }
+    },
+    "Speech recognition isn’t available right now": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语音识别暂时不可用"
+          }
+        }
+      }
+    },
+    "Spoken language": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "说话的语言"
+          }
+        }
+      }
+    },
+    "Start with": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可以这样开头"
+          }
+        }
+      }
+    },
+    "Stop dictation": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止语音输入"
+          }
+        }
+      }
+    },
+    "Stroke the back": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "摸摸后背"
+          }
+        }
+      }
+    },
+    "Stroke the head": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "摸摸头"
+          }
+        }
+      }
+    },
+    "Take one near a window in daylight, without flash.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在白天靠近窗边拍，不要开闪光灯。"
+          }
+        }
+      }
+    },
+    "Tap or stroke your pet. Drag beside them to look around.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点一点或摸一摸宠物。在旁边拖动可以换个角度看。"
+          }
+        }
+      }
+    },
+    "Tap to stroke. Reduce Motion is on, so your pet keeps still.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点一下就能抚摸。已开启“减弱动态效果”，宠物会保持安静。"
+          }
+        }
+      }
+    },
+    "Thank you for ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "谢谢你"
+          }
+        }
+      }
+    },
+    "That corner by ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "那个角落，就在"
+          }
+        }
+      }
+    },
+    "The 3D pet couldn’t be made": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没能生成 3D 宠物"
+          }
+        }
+      }
+    },
+    "The 3D pet couldn’t be saved": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没能保存 3D 宠物"
+          }
+        }
+      }
+    },
+    "The biggest change is ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最大的变化是"
+          }
+        }
+      }
+    },
+    "The evidence was ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "证据是"
+          }
+        }
+      }
+    },
+    "The face can’t be seen clearly": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "看不清脸"
+          }
+        }
+      }
+    },
+    "The face is turned away": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "脸没有朝向镜头"
+          }
+        }
+      }
+    },
+    "The first thing %@ did was ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@做的第一件事是"
+          }
+        }
+      }
+    },
+    "The game was ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我们玩的是"
+          }
+        }
+      }
+    },
+    "The photo is shown again. You can make a new 3D pet at any time.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "会重新显示照片。你可以随时再生成一只。"
+          }
+        }
+      }
+    },
+    "The words appear as you speak. You can change them before saving. The sound is not kept.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你说话时文字会同步出现，保存前可以修改。声音不会保留。"
+          }
+        }
+      }
+    },
+    "There is more than one pet here": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这里不止一只宠物"
+          }
+        }
+      }
+    },
+    "This is the first page of %@’s diary. What are you like together?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这是%@日记的第一页。你们在一起时是什么样子？"
+          }
+        }
+      }
+    },
+    "This looks like a cat": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这看起来是一只猫"
+          }
+        }
+      }
+    },
+    "This looks like a dog": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这看起来是一只狗"
+          }
+        }
+      }
+    },
+    "This photo is blurry": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这张照片有些模糊"
+          }
+        }
+      }
+    },
+    "This photo is too dark": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这张照片太暗了"
+          }
+        }
+      }
+    },
+    "Today %@ ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天%@"
+          }
+        }
+      }
+    },
+    "Today %@ seems ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天%@看起来"
+          }
+        }
+      }
+    },
+    "Today was better because ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天更好了，因为"
+          }
+        }
+      }
+    },
+    "Today we celebrated by ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天我们这样庆祝："
+          }
+        }
+      }
+    },
+    "Today we sat ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天我们坐在"
+          }
+        }
+      }
+    },
+    "Today’s page": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天的日记"
+          }
+        }
+      }
+    },
+    "Touch the tail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "碰碰尾巴"
+          }
+        }
+      }
+    },
+    "Turn it on in Settings, or choose a photo from your library.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在“设置”中开启，或从相册选择照片。"
+          }
+        }
+      }
+    },
+    "Use this photo": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用这张照片"
+          }
+        }
+      }
+    },
+    "Wait until your pet is still, then take it again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等宠物不动了再拍一次。"
+          }
+        }
+      }
+    },
+    "Was there a quiet good moment with %@ today?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天和%@有过安静又美好的片刻吗？"
+          }
+        }
+      }
+    },
+    "We met ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我们遇见了"
+          }
+        }
+      }
+    },
+    "What caught %@’s nose outside today?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天在外面，什么气味吸引了%@？"
+          }
+        }
+      }
+    },
+    "What did %@ do today that made you smile?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@今天做了什么让你笑出来的事？"
+          }
+        }
+      }
+    },
+    "What did %@ still enjoy today?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天还有什么让%@觉得开心？"
+          }
+        }
+      }
+    },
+    "What did %@ watch from the window today?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@今天在窗边看了什么？"
+          }
+        }
+      }
+    },
+    "What sound did %@ make today, and what did it mean?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@今天发出了什么声音，是什么意思？"
+          }
+        }
+      }
+    },
+    "What the photo doesn’t show, such as the other side, is filled in from the coat you can see.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "照片里看不到的部分（例如另一侧），会根据看得到的毛色补全。"
+          }
+        }
+      }
+    },
+    "What was %@’s best pose today?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@今天最棒的姿势是什么？"
+          }
+        }
+      }
+    },
+    "What was the softest moment with %@ today?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天和%@最温柔的瞬间是什么？"
+          }
+        }
+      }
+    },
+    "What would you like to tell %@ today?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天你想对%@说什么？"
+          }
+        }
+      }
+    },
+    "What would you like to thank %@ for today?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天你想谢谢%@什么？"
+          }
+        }
+      }
+    },
+    "When I opened the door, ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我打开门的时候，"
+          }
+        }
+      }
+    },
+    "When I walk past ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每次经过"
+          }
+        }
+      }
+    },
+    "Whenever I hear ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每当听到"
+          }
+        }
+      }
+    },
+    "Where and how did %@ fall asleep today?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@今天在哪里、怎么睡着的？"
+          }
+        }
+      }
+    },
+    "Where did %@ spend most of today?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@今天大部分时间待在哪里？"
+          }
+        }
+      }
+    },
+    "Where does %@ like to be touched these days?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近%@喜欢被摸哪里？"
+          }
+        }
+      }
+    },
+    "Which place still belongs to %@?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "哪个地方还是属于%@的？"
+          }
+        }
+      }
+    },
+    "Which small habit of %@’s would you miss most?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@的哪个小习惯最让你舍不得？"
+          }
+        }
+      }
+    },
+    "Which sound still makes you think of %@?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "什么声音还会让你想起%@？"
+          }
+        }
+      }
+    },
+    "Write a first page or add a photo.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写下第一页，或添加一张照片。"
+          }
+        }
+      }
+    },
+    "Write a first page or add a photo. Milestones like the first day home are saved for you.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写下第一页，或添加一张照片。到家第一天这样的里程碑会自动保存。"
+          }
+        }
+      }
+    },
+    "Write in the diary": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写日记"
+          }
+        }
+      }
+    },
+    "Write or speak": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写下来或说出来"
+          }
+        }
+      }
+    },
+    "You can keep typing.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你可以继续打字。"
+          }
+        }
+      }
+    },
+    "You can keep typing. To speak instead, turn on speech recognition for Miago in Settings.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你可以继续打字。想用语音输入，请在“设置”中为 Miago 开启语音识别。"
+          }
+        }
+      }
+    },
+    "You can keep typing. To speak instead, turn on the microphone for Miago in Settings.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你可以继续打字。想用语音输入，请在“设置”中为 Miago 开启麦克风。"
+          }
+        }
+      }
+    },
+    "You groomed %@. Patient, or plotting an escape?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你给%@做了护理，它是乖乖配合，还是计划逃跑？"
+          }
+        }
+      }
+    },
+    "You played with %@. Who won?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你和%@玩了一场，谁赢了？"
+          }
+        }
+      }
+    },
+    "You weighed %@ today. Was it easy, or a small comedy?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你今天给%@称了体重，是很顺利，还是闹了笑话？"
+          }
+        }
+      }
+    },
+    "You went for a walk with %@. What was the best part?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你和%@去散步了，最开心的是哪一段？"
+          }
+        }
+      }
+    },
+    "Your words so far are kept. Tap Speak to go on, or keep typing.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已经说的内容都保留着。点“语音输入”继续，或直接打字。"
+          }
+        }
+      }
+    },
+    "All measured": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部测量完成"
+          }
+        }
+      }
+    },
+    "Approximate, with the coat included. They only shape the 3D pet and are not used for health.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这些是包含毛发的近似值，只用来塑造 3D 宠物，不用于健康判断。"
+          }
+        }
+      }
+    },
+    "Body scan": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "体型扫描"
+          }
+        }
+      }
+    },
+    "Body shape measured": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "体型已测量"
+          }
+        }
+      }
+    },
+    "Body, top to bottom": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "躯干，从背到腹"
+          }
+        }
+      }
+    },
+    "Camera view": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相机画面"
+          }
+        }
+      }
+    },
+    "Fit all of %@ in the picture": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "让%@完整出现在画面里"
+          }
+        }
+      }
+    },
+    "From the nose to the tail, with the paws on the floor.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从鼻子到尾巴都要看到，爪子踩在地上。"
+          }
+        }
+      }
+    },
+    "Front leg": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前腿"
+          }
+        }
+      }
+    },
+    "Fullness of the body": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "身体胖瘦"
+          }
+        }
+      }
+    },
+    "Good, keep going": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "很好，继续"
+          }
+        }
+      }
+    },
+    "Hold the phone at your pet’s height, one to two metres away.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把手机放到和宠物差不多的高度，距离一到两米。"
+          }
+        }
+      }
+    },
+    "It goes on when the camera is available again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相机恢复可用后会继续扫描。"
+          }
+        }
+      }
+    },
+    "It is too dark here": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这里太暗了"
+          }
+        }
+      }
+    },
+    "Kneel down, so the front paws and elbows are in view.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蹲下来，让前爪和前腿上部都在画面里。"
+          }
+        }
+      }
+    },
+    "Length of the back": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "背部长度"
+          }
+        }
+      }
+    },
+    "Length of the legs": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "腿部长度"
+          }
+        }
+      }
+    },
+    "Lower the phone to see the legs": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把手机放低，拍到腿部"
+          }
+        }
+      }
+    },
+    "Made from one photo with Apple’s photo analysis and Miago’s own shapes. It is a likeness, not a scan: what the photo doesn’t show is filled in. On iPhones with a LiDAR scanner you can also measure the body.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用一张照片生成，依靠 Apple 的照片分析和 Miago 自己的造型。它是相似的形象，不是扫描件：照片里看不到的部分会自动补全。在配备激光雷达扫描仪的 iPhone 上，还可以测量体型。"
+          }
+        }
+      }
+    },
+    "Match the real body": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还原真实体型"
+          }
+        }
+      }
+    },
+    "Measured on this iPhone. No picture or video is saved.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在这台 iPhone 上测量，不保存照片或视频。"
+          }
+        }
+      }
+    },
+    "Move a little closer": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再靠近一点"
+          }
+        }
+      }
+    },
+    "Neck to tail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "颈部到尾根"
+          }
+        }
+      }
+    },
+    "Not enough was measured": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测量的数据还不够"
+          }
+        }
+      }
+    },
+    "Nothing was changed. Try again in a moment.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有改动任何内容，请稍后再试。"
+          }
+        }
+      }
+    },
+    "Now show %@’s face": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "现在拍一下%@的脸"
+          }
+        }
+      }
+    },
+    "One to two metres away works best.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一到两米的距离效果最好。"
+          }
+        }
+      }
+    },
+    "Point the camera at %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把相机对准%@"
+          }
+        }
+      }
+    },
+    "Scan again": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新扫描"
+          }
+        }
+      }
+    },
+    "Scan paused": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扫描已暂停"
+          }
+        }
+      }
+    },
+    "Scan progress": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扫描进度"
+          }
+        }
+      }
+    },
+    "Scan the body": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扫描体型"
+          }
+        }
+      }
+    },
+    "Scan the body again": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新扫描体型"
+          }
+        }
+      }
+    },
+    "Size of the head": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "头部大小"
+          }
+        }
+      }
+    },
+    "Step back a little": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "往后退一点"
+          }
+        }
+      }
+    },
+    "The body can only be measured while your pet stands. A treat held up often helps.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宠物站着时才能测量身体，举起一块零食通常很管用。"
+          }
+        }
+      }
+    },
+    "The face shows how large the head is next to the body.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拍到脸部，才能知道头和身体的比例。"
+          }
+        }
+      }
+    },
+    "The measurements don’t agree": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测量结果前后不一致"
+          }
+        }
+      }
+    },
+    "The scan needs the camera and the LiDAR scanner. Nothing is recorded.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扫描需要使用相机和激光雷达扫描仪，不会录制任何内容。"
+          }
+        }
+      }
+    },
+    "The scan stopped": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扫描已停止"
+          }
+        }
+      }
+    },
+    "Turn on a light. The scanner sees in the dark, but Miago also needs to recognise your pet.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请开灯。扫描仪在暗处也能测距，但 Miago 还需要认出你的宠物。"
+          }
+        }
+      }
+    },
+    "Use the photo only": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只用照片"
+          }
+        }
+      }
+    },
+    "Use this body shape": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用这个体型"
+          }
+        }
+      }
+    },
+    "Use what is measured": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用已测量的数据"
+          }
+        }
+      }
+    },
+    "Wait until %@ stands": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等%@站起来"
+          }
+        }
+      }
+    },
+    "Walk around your pet with this iPhone. Its LiDAR scanner measures the back, the legs and how full the body is.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拿着这台 iPhone 绕宠物走一圈，激光雷达扫描仪会测量背长、腿长和身体胖瘦。"
+          }
+        }
+      }
+    },
+    "Walk slowly around %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "绕着%@慢慢走"
+          }
+        }
+      }
+    },
+    "Walk slowly around your pet while they stand, with the whole body in view.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "趁宠物站着，绕着它慢慢走，让整个身体都在画面里。"
+          }
+        }
+      }
+    },
+    "You can put the phone down.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可以放下手机了。"
+          }
+        }
+      }
+    },
+    "Your pet may have been running or partly hidden. Wait until they stand still, then scan again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宠物可能在跑动或被挡住了一部分。等它站稳后再扫描一次。"
+          }
+        }
+      }
+    },
+    "Your pet may move. Keep the whole body in view.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宠物可以走动，让整个身体保持在画面里就好。"
+          }
+        }
+      }
+    },
+    "The 3D shapes, fur, light and movement are Miago’s own work. Apple’s Vision, ARKit and Metal frameworks analyse the photo, measure the body and draw the pet. No third-party 3D model or AI model is used.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3D 造型、毛发、光照和动作都是 Miago 自己的作品。照片分析、体型测量和绘制使用 Apple 的 Vision、ARKit 与 Metal 框架，没有使用第三方 3D 模型或 AI 模型。"
           }
         }
       }

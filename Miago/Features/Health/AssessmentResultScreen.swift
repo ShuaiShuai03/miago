@@ -134,9 +134,6 @@ private struct AssessmentResultContent: View {
                     tone: .neutral
                 )
                 .accessibilityIdentifier("assessment.guidance")
-                if !plainFindings.isEmpty {
-                    PlainWordsCard(pet: pet, recordID: record.id, findings: plainFindings)
-                }
             }
         } leading: {
             if isSparse {
@@ -144,6 +141,9 @@ private struct AssessmentResultContent: View {
                 section(title: Text("What we can say"), flagged + onTrack)
             } else {
                 section(title: Text("See a vet"), findings(.urgent))
+                if !plainFindings.isEmpty {
+                    PlainWordsCard(pet: pet, recordID: record.id, findings: plainFindings, urgency: findings(.urgent).isEmpty ? nil : .sameDay)
+                }
                 section(title: Text("To watch"), findings(.watch))
                 if flagged.isEmpty {
                     section(title: Text("On track"), onTrack)

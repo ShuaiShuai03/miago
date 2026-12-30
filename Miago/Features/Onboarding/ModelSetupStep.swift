@@ -17,7 +17,7 @@ struct ModelSetupStep: View {
                 .padding(.top, Space.s8)
             StepHeader(
                 title: title,
-                message: Text("Miago still tracks health, checks it against guidelines and reminds you. For plain-language explanations, answers and drafts, you can add your own AI provider.")
+                message: Text("Miago still tracks health, checks it against guidelines and reminds you. To have AI carry out what you ask and give advice, add your own AI provider.")
             )
         } aside: {
             GuidanceCard {
@@ -44,7 +44,7 @@ struct ModelSetupStep: View {
             Button("Add a provider", action: onAddProvider)
                 .buttonStyle(.miagoPrimary)
                 .accessibilityIdentifier("onboarding.addProvider")
-            Button("Not now", action: onSkip)
+            Button("Skip AI for now", action: onSkip)
                 .buttonStyle(.miagoPlain)
                 .accessibilityIdentifier("onboarding.modelNotNow")
         }

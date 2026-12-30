@@ -32,7 +32,11 @@
 	<key>MiagoICloudContainer</key>
 	<string>$(MIAGO_ICLOUD_CONTAINER)</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Miago uses the camera to take a photo of your pet. Photos are analysed on this iPhone and are not uploaded.</string>
+	<string>Miago uses the camera to take a photo of your pet and, on iPhones with a LiDAR scanner, to measure your pet’s body for the 3D pet. This happens on this iPhone and nothing is uploaded.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Miago uses the microphone while you dictate a diary entry. The sound is turned into text and is never saved.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Miago turns what you say into diary text. This happens on this iPhone when it can. Otherwise Apple’s speech service does it. Miago never keeps the recording.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

@@ -35,7 +35,11 @@ struct IconTile: View {
             .font(.system(size: size * 0.45, weight: .semibold))
             .foregroundStyle(tone.foreground)
             .frame(width: size, height: size)
-            .background(tone.background, in: RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
+            .background(tone.background.gradient, in: RoundedRectangle(cornerRadius: size * 0.34, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: size * 0.34, style: .continuous)
+                    .strokeBorder(tone.foreground.opacity(0.18), lineWidth: 1)
+            }
             .accessibilityHidden(true)
     }
 }
@@ -94,7 +98,11 @@ enum Banner {
             }
             .padding(Space.s16)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(tone.background, in: RoundedRectangle(cornerRadius: Radius.r16, style: .continuous))
+            .background(tone.background, in: RoundedRectangle(cornerRadius: Radius.r20, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: Radius.r20, style: .continuous)
+                    .strokeBorder(tone.foreground.opacity(0.2), lineWidth: 1)
+            }
             .accessibilityElement(children: .combine)
         }
     }
@@ -189,8 +197,7 @@ struct RowGroup<Content: View>: View {
         VStack(spacing: 0) {
             _VariadicDivided { content() }
         }
-        .background(.mCard, in: RoundedRectangle(cornerRadius: Radius.r20, style: .continuous))
-        .miagoCardShadow()
+        .miagoSurface()
     }
 }
 

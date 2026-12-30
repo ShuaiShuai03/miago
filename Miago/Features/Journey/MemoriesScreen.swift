@@ -37,6 +37,7 @@ private struct MemoriesContent: View {
 
     var body: some View {
         let years = MemoryYear.grouped(pet.memories ?? [])
+        let lookbacks = Array(pet.lookbacks().prefix(4))
         Group {
             if years.isEmpty {
                 ScreenScroll {
@@ -44,7 +45,7 @@ private struct MemoriesContent: View {
                         icon: "photo.on.rectangle.angled",
                         tone: tone,
                         title: "Their story starts here",
-                        message: "Add a first photo. Milestones like the first day home are saved for you."
+                        message: "Write a first page or add a photo. Milestones like the first day home are saved for you."
                     ) {
                         addButton
                     }
@@ -61,6 +62,24 @@ private struct MemoriesContent: View {
                             tone: .neutral,
                             icon: "exclamationmark.circle.fill"
                         )
+                    }
+                    if !lookbacks.isEmpty {
+                        VStack(alignment: .leading, spacing: LayoutMetrics.cardSpacing) {
+                            Text("Around this day")
+                                .font(.mTitle3)
+                                .foregroundStyle(.mTextPrimary)
+                                .padding(.horizontal, Space.s4)
+                                .accessibilityAddTraits(.isHeader)
+                            ForEach(lookbacks, id: \.memory.id) { item in
+                                Button {
+                                    selected = item.memory
+                                } label: {
+                                    DiaryLookbackRow(memory: item.memory, kind: item.kind, tone: tone)
+                                }
+                                .buttonStyle(.miagoPressable)
+                                .accessibilityIdentifier("memories.lookback")
+                            }
+                        }
                     }
                     ForEach(years) { year in
                         VStack(alignment: .leading, spacing: LayoutMetrics.cardSpacing) {
@@ -114,7 +133,7 @@ private struct MemoriesContent: View {
         Button {
             router.present(.addMemory(isLetter: false))
         } label: {
-            Label("Add a memory", systemImage: "photo.badge.plus")
+            Label("Write in the diary", systemImage: "square.and.pencil")
         }
         .buttonStyle(.miagoPrimary)
         .accessibilityIdentifier("memories.add")
@@ -216,7 +235,7 @@ private struct MemoryDetailSheet: View {
         if memory.isDeleted || memory.modelContext == nil {
             Color.clear.miagoScreenBackground()
         } else if isEditing {
-            MemoryForm(pet: pet, existing: memory, isLetter: memory.isLetter) {
+            MemoryForm(pet: pet, existing: memory, isLetter: memory.isLetter) { _ in
                 isEditing = false
             }
         } else {
@@ -261,13 +280,13 @@ private struct MemoryDetailSheet: View {
                 }
                 .buttonStyle(.miagoSecondary)
                 .accessibilityIdentifier("memory.edit")
-                Button(memory.isLetter ? "Delete this note" : "Delete this memory") {
+                Button(memory.isLetter ? "Delete this note" : "Delete this page") {
                     confirmsDelete = true
                 }
                 .buttonStyle(.miagoPlain)
                 .accessibilityIdentifier("memory.delete")
             }
-            .navigationTitle(memory.isLetter ? Text("Note") : Text("Memory"))
+            .navigationTitle(memory.isLetter ? Text("Note") : Text("Diary page"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -280,7 +299,7 @@ private struct MemoryDetailSheet: View {
                 }
             }
             .confirmationDialog(
-                memory.isLetter ? Text("Delete this note?") : Text("Delete this memory?"),
+                memory.isLetter ? Text("Delete this note?") : Text("Delete this page?"),
                 isPresented: $confirmsDelete,
                 titleVisibility: .visible
             ) {

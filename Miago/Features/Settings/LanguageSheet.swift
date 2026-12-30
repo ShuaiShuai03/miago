@@ -44,6 +44,7 @@ struct LanguageButton: View {
 
 struct LanguageSheet: View {
     @Environment(AppSettings.self) private var settings
+    @Environment(AppRouter.self) private var router
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -92,10 +93,11 @@ struct LanguageSheet: View {
     }
 
     private func choose(_ language: AppLanguage) {
-        dismiss()
-        guard language != settings.language else { return }
-        Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(350))
+        guard language != settings.language else {
+            dismiss()
+            return
+        }
+        router.closeSheet {
             settings.language = language
             NotificationCenter.default.post(name: .miagoNotificationSettingsChanged, object: nil)
         }

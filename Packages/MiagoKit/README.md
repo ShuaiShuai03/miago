@@ -174,3 +174,12 @@ Not used at all: the WSAVA dog treat table (2.9), vital-sign ranges and threshol
 - Extra urgency for puppies, kittens or seniors, apart from the cat not-eating rule and the senior seizure rule.
 - Vital-sign and water-volume rules.
 - Grooming, nail and exercise frequencies as guideline facts (they exist only as product defaults).
+
+### AI operation (`AgentCatalog.swift`, `AgentPlan.swift`, `AgentPrompts.swift`, `AgentGuards.swift`)
+
+- `AgentActionKind` is the catalogue of app actions, grouped by `AgentCategory`, each with typed `parameters`.
+- `AgentParser.plan(from:)` and `categories(from:)` read a model's JSON reply.
+- `AgentPromptBuilder.routing` and `planning` build the two requests; `contextSize` trims the record lines for the on-device model.
+- Guards: `DoseGuard` (a medicine amount, frequency or time must be in the owner's own words), `DoseLogGuard` (only a due dose, never twice), `UrgentProtection` and `AdviceScreen` (urgent warnings stay).
+
+The app performs actions in `Miago/Services/Agent`: `AgentExecutor` applies one action, `AgentUndo` records what it changed by comparing backup records before and after, and `AgentSession` holds the conversation.

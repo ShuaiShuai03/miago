@@ -163,6 +163,7 @@ struct ProviderSheet: View {
         showsIssues = true
         let provider = draft
         guard provider.isComplete, model.settings.save(provider, key: typedKey) else { return }
+        key = ""
         if model.settings.hasConsent(provider) {
             dismiss()
         } else {
@@ -194,7 +195,7 @@ struct ProviderConsentSheet: View {
                     .foregroundStyle(.mTextPrimary)
                     .accessibilityAddTraits(.isHeader)
                 RowGroup {
-                    DetailRow(icon: "doc.text.fill", title: Text("Text from your pet’s record"), subtitle: Text("The profile and log entries a request needs"), showsChevron: false)
+                    DetailRow(icon: "doc.text.fill", title: Text("What you type and your pets’ records"), subtitle: Text("Your messages, and the profiles, logs, medicines and doses, reminders, notes and settings a request needs"), showsChevron: false)
                     DetailRow(icon: "photo", title: Text("Your pet’s photo"), subtitle: Text(provider.readsPhotos ? "Only when you ask for a breed second opinion" : "Never: this model is set to text only"), showsChevron: false)
                 }
                 BannerView(

@@ -101,6 +101,17 @@
                ReferencedContainer = "container:Packages/MiagoKit">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "PetStudioTests"
+               BuildableName = "PetStudioTests"
+               BlueprintName = "PetStudioTests"
+               ReferencedContainer = "container:Packages/PetStudio">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>

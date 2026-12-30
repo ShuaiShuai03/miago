@@ -11,8 +11,8 @@ extension ShapeStyle where Self == Color {
     static var mOnAccent: Color { Color("OnAccent") }
     static var mBorder: Color { Color("BorderSubtle") }
     static var mBorderStrong: Color { Color("BorderStrong") }
-    static var mAccent: Color { Color("Accent") }
-    static var mAccentSubtle: Color { Color("AccentSubtle") }
+    static var mAccent: Color { PetTheme.shared.accent }
+    static var mAccentSubtle: Color { PetTheme.shared.accentSubtle }
     static var mScrim: Color { Color("Scrim") }
 }
 
@@ -28,7 +28,7 @@ enum Tone: String, CaseIterable, Sendable {
     var foreground: Color {
         switch self {
         case .neutral: Color("TextSecondary")
-        case .accent: Color("Accent")
+        case .accent: .mAccent
         case .ok: Color("OkFg")
         case .medical: Color("MedicalFg")
         case .caution: Color("CautionFg")
@@ -40,7 +40,7 @@ enum Tone: String, CaseIterable, Sendable {
     var background: Color {
         switch self {
         case .neutral: Color("Sunken")
-        case .accent: Color("AccentSubtle")
+        case .accent: .mAccentSubtle
         case .ok: Color("OkBg")
         case .medical: Color("MedicalBg")
         case .caution: Color("CautionBg")
@@ -90,7 +90,7 @@ extension Font {
 
 extension View {
     func miagoCardShadow() -> some View {
-        shadow(color: Color(red: 0.24, green: 0.16, blue: 0.08).opacity(0.07), radius: 6, x: 0, y: 2)
+        shadow(color: Color(red: 0.24, green: 0.16, blue: 0.08).opacity(0.08), radius: 10, x: 0, y: 4)
     }
 
     func miagoRaisedShadow() -> some View {
@@ -101,11 +101,10 @@ extension View {
         self
             .padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.mCard, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
-            .miagoCardShadow()
+            .miagoSurface(radius: radius)
     }
 
     func miagoScreenBackground() -> some View {
-        background(Color.mCanvas.ignoresSafeArea())
+        background { MiagoBackdrop() }
     }
 }

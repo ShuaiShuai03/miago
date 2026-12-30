@@ -11,6 +11,18 @@ struct StubModelClient: LanguageModelClient {
         if mode == "dose" { return .success("Brush her about once a week. You could give 5 mg of ibuprofen for the pain.\nUSED:\nSOURCES:") }
         let chinese = prompt.system.contains("简体中文")
         let system = prompt.system
+        if system.contains("You route requests inside Miago") {
+            let areas = Self.actions(for: prompt.user).isEmpty ? "" : "\"health_log\""
+            return .success("{\"categories\":[\(areas)]}")
+        }
+        if system.contains("You operate Miago") {
+            let actions = Self.actions(for: prompt.user)
+            let say = actions.isEmpty ? "" : (chinese ? "已经记下了。" : "I've written that down.")
+            return .success("{\"actions\":[\(actions.joined(separator: ","))],\"say\":\"\(say)\"}")
+        }
+        if system.contains("Give your view of the symptom check") {
+            return .success(chinese ? "我会密切留意，如果情况没有好转就联系兽医。" : "I would keep a close eye on this and call your vet if it doesn't improve.")
+        }
         if system.contains("single word OK") { return .success("OK") }
         if system.contains("Rewrite the health check findings") {
             return .success(chinese ? "最近两个月体重略有上升，零食也多次超过每日建议量。疫苗和驱虫都在按计划进行。" : "Weight has crept up a little over the last two months, and treats went over the daily allowance on most days. Vaccines and parasite care are up to date.")
@@ -28,6 +40,12 @@ struct StubModelClient: LanguageModelClient {
             return .success(chinese ? "今天早上开始在猫砂盆里用力排尿，不吃东西并且躲起来。12月26日呕吐过一次。体重稳定。" : "Straining in the litter box since this morning, not eating and hiding. Vomited once on 26 Dec. Weight is steady.")
         }
         return .success("OK")
+    }
+
+    static func actions(for user: String) -> [String] {
+        guard let message = user.components(separatedBy: "<MESSAGE>\n").last?.components(separatedBy: "\n</MESSAGE>").first?.lowercased() else { return [] }
+        guard message.hasPrefix("log "), let match = message.firstMatch(of: /([0-9]+(\.[0-9]+)?) ?kg/), let kilograms = Double(match.1) else { return [] }
+        return ["{\"do\":\"log_weight\",\"weight\":\(kilograms),\"unit\":\"kg\"}"]
     }
 }
 

@@ -10,6 +10,22 @@ enum DebugLaunch {
         return arguments[index + 1]
     }
 
+    static var keepsTodayAtLaunch: Bool {
+        let arguments = ProcessInfo.processInfo.arguments
+        return arguments.contains("-MiagoInMemory") && !arguments.contains("-MiagoLaunchDefault")
+    }
+
+    static func makeFigures(pets: [Pet], context: ModelContext) async {
+        guard ProcessInfo.processInfo.arguments.contains("-MiagoFigure") else { return }
+        for pet in pets where pet.figure == nil && pet.status != .remembered {
+            guard let photo = PhotoCodec.image(from: pet.photo) else { continue }
+            let studio = FigureStudio(pace: .zero)
+            studio.make(from: photo, for: pet)
+            await studio.waitUntilFinished()
+            if case .ready(let draft) = studio.state { await FigureStore.save(draft, for: pet, in: context) }
+        }
+    }
+
     static func apply(router: AppRouter, settings: AppSettings, pets: [Pet]) {
         if let name = value("-MiagoPet"), let pet = pets.first(where: { $0.name == name }) {
             settings.selectedPetID = pet.id
@@ -56,6 +72,7 @@ enum DebugLaunch {
         case "sayingGoodbye": return .sayingGoodbye
         case "remembrance": return .remembrance
         case "petProfile": return .petProfile
+        case "petFigure": return .petFigure
         case "inMemory": return .inMemory
         case "settings": return .settings
         case "settingsAI": return .settingsAI
@@ -87,6 +104,7 @@ enum DebugLaunch {
         case "logNote": return .logNote
         case "addMemory": return .addMemory(isLetter: false)
         case "addLetter": return .addMemory(isLetter: true)
+        case "makeFigure": return .makeFigure
         case "dayEntry": return .dayEntry
         case "addDocument": return .addDocument
         case "language": return .language
