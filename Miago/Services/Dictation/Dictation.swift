@@ -89,7 +89,8 @@ final class DictationController {
     var language: DictationLanguage
     @ObservationIgnored private let engine: any DictationEngine
     @ObservationIgnored private var task: Task<Void, Never>?
-    @ObservationIgnored private var onText: ((String) -> Void)?
+    @ObservationIgnored private var teardown: Task<Void, Never>?
+    @ObservationIgnored private var session: UUID?
 
     init(engine: any DictationEngine = DictationEngines.standard, language: DictationLanguage = .preferred(for: LanguageSwitch.locale)) {
         self.engine = engine
@@ -103,10 +104,14 @@ final class DictationController {
     func start(after existing: String, onText: @escaping (String) -> Void) {
         guard !isBusy else { return }
         state = .preparing
-        self.onText = onText
+        let session = UUID()
+        self.session = session
         let language = language
+        let previous = teardown
         task = Task {
+            await previous?.value
             do {
+                try Task.checkCancellation()
                 try await engine.prepare(language)
                 try Task.checkCancellation()
                 let updates = try await engine.start(language)
@@ -114,42 +119,50 @@ final class DictationController {
                     await engine.stop()
                     return
                 }
-                state = .listening
+                move(session, to: .listening)
                 var transcript = TranscriptBuilder()
                 for try await update in updates {
                     transcript.apply(update)
-                    if !transcript.text.isEmpty { self.onText?(TranscriptBuilder.join(existing, transcript.text)) }
+                    if !transcript.text.isEmpty, self.session == session { onText(TranscriptBuilder.join(existing, transcript.text)) }
                 }
-                if !Task.isCancelled { state = .idle }
+                move(session, to: .idle)
             } catch is CancellationError {
-                state = .idle
+                move(session, to: .idle)
             } catch let problem as DictationProblem {
                 await engine.stop()
-                state = .stopped(problem)
+                move(session, to: .stopped(problem))
             } catch {
                 await engine.stop()
-                state = .stopped(.failed)
+                move(session, to: .stopped(.failed))
             }
-            self.onText = nil
         }
+    }
+
+    private func move(_ session: UUID, to next: State) {
+        guard self.session == session else { return }
+        state = next
     }
 
     func finish() async {
-        guard isBusy else { return }
+        guard isBusy, let session, let task else { return }
         await engine.stop()
-        if state == .preparing {
-            task?.cancel()
+        if self.session == session, state == .preparing {
+            task.cancel()
         }
-        await task?.value
-        if isBusy { state = .idle }
+        await task.value
+        if self.session == session, isBusy { state = .idle }
     }
 
     func cancel() {
-        guard isBusy else { return }
-        onText = nil
-        task?.cancel()
+        guard isBusy, let task else { return }
+        session = nil
+        self.task = nil
+        task.cancel()
         state = .idle
-        Task { await engine.stop() }
+        teardown = Task {
+            await engine.stop()
+            await task.value
+        }
     }
 
     func clearProblem() {

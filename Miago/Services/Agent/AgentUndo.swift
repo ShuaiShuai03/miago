@@ -463,6 +463,10 @@ enum AgentSettings {
     }
 }
 
+final class AgentSubject {
+    var petID: UUID?
+}
+
 final class AgentBlobs {
     private(set) var before: [UUID: Data?] = [:]
 

@@ -250,6 +250,22 @@ final class ModelUITests: XCTestCase {
     }
 
     @MainActor
+    func testOpeningAnActivityShowsThePetItChanged() {
+        let app = launch(["-MiagoTab", "health", "-MiagoOpen", "askMiago"])
+        let field = app.textFields["ask.field"]
+        XCTAssertTrue(field.waitForExistence(timeout: 15))
+        field.tap()
+        field.typeText("Log 12.3 kg for Biscuit")
+        app.buttons["ask.send"].tap()
+        XCTAssertTrue(text("Logged weight for Biscuit", in: app).waitForExistence(timeout: 15))
+        let open = app.buttons["ask.open"]
+        scrollTo(open, in: app)
+        open.tap()
+        XCTAssertTrue(item("weight.latest", in: app).waitForExistence(timeout: 10))
+        XCTAssertTrue(textContaining("12.3 kg", in: app).waitForExistence(timeout: 10))
+    }
+
+    @MainActor
     func testSymptomResultShowsTheWarningAndAnAIViewBeneathIt() {
         let app = launch(["-MiagoTab", "health", "-MiagoOpen", "symptomCheck"])
         let sign = app.buttons["symptom.littleOrNoUrine"]

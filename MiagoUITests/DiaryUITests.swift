@@ -115,6 +115,23 @@ final class DiaryUITests: XCTestCase {
     }
 
     @MainActor
+    func testSpeakingAgainRightAfterTypingAddsTheNewWords() {
+        let app = launch(["-MiagoOpen", "sheet:addMemory", "-MiagoDictation", "granted"])
+        let speak = app.buttons["diary.speak"]
+        XCTAssertTrue(speak.waitForExistence(timeout: 20))
+        let field = app.textFields["memory.caption"]
+        speak.tap()
+        waitForValue(field, containing: "looked so happy")
+        field.tap()
+        field.typeText("!")
+        XCTAssertTrue(element("diary.dictationNote", in: app).waitForNonExistence(timeout: 10))
+        speak.tap()
+        let spokenTwice = expectation(for: NSPredicate(format: "value LIKE %@", "*looked so happy*looked so happy*"), evaluatedWith: field)
+        wait(for: [spokenTwice], timeout: 15)
+        XCTAssertTrue((field.value as? String)?.contains("!") == true)
+    }
+
+    @MainActor
     func testRefusedPermissionsStillAllowTyping() {
         for problem in ["microphoneDenied", "speechDenied", "unavailable"] {
             let app = launch(["-MiagoOpen", "sheet:addMemory", "-MiagoDictation", problem])

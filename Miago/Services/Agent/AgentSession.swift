@@ -84,6 +84,20 @@ struct AgentStage {
     var pets: [Pet] {
         (try? context.fetch(FetchDescriptor<Pet>(sortBy: [SortDescriptor(\.sortIndex)]))) ?? []
     }
+
+    func open(_ activity: AgentActivity, in session: AgentSession) {
+        guard let link = activity.link else { return }
+        if case .share(let document) = link {
+            session.share(document, stage: self)
+            return
+        }
+        if let id = activity.petID, pets.contains(where: { $0.id == id }) { settings.selectedPetID = id }
+        switch link {
+        case .route(let route): router.push(route)
+        case .sheet(let sheet): router.present(sheet)
+        case .share: break
+        }
+    }
 }
 
 @Observable
@@ -190,6 +204,10 @@ final class AgentSession {
         persist()
     }
 
+    private func isActive(_ id: UUID) -> Bool {
+        turns.contains { $0.id == id }
+    }
+
     private func update(_ id: UUID, _ change: (inout AgentTurn) -> Void) {
         guard let index = turns.firstIndex(where: { $0.id == id }) else { return }
         change(&turns[index])
@@ -242,14 +260,17 @@ final class AgentSession {
             $0.earlierWarningPetName = found == nil ? carried?.petName ?? "" : ""
         }
         defer {
-            update(id) { $0.isWorking = false }
-            persist()
+            if isActive(id) {
+                update(id) { $0.isWorking = false }
+                persist()
+            }
         }
         guard stage.model.isReady else {
             if found == nil { update(id) { $0.failure = .modelUnavailable } }
             return
         }
         var executor = AgentExecutor(context: stage.context, settings: stage.settings, router: stage.router, message: turn.question, attachment: turn.attachment)
+        executor.isActive = { self.isActive(id) }
         let request = AgentRequest(
             message: turn.question,
             now: AgentRecords.now(executor.now),
@@ -261,8 +282,9 @@ final class AgentSession {
         let focus = named + (current.map { pet in named.contains { $0.id == pet.id } ? [] : [pet] } ?? [])
         var records = AgentRecords()
         let planned = await stage.model.plan(request) { categories in
-            records.lines(categories: categories, pets: pets, focus: focus, settings: stage.settings)
+            isActive(id) ? records.lines(categories: categories, pets: pets, focus: focus, settings: stage.settings) : []
         }
+        guard isActive(id) else { return }
         let plan: AgentPlan
         switch planned {
         case .failure(let failure):
@@ -276,6 +298,7 @@ final class AgentSession {
         for action in actions {
             executor.now = .now
             let activity = await executor.perform(action)
+            guard isActive(id) else { return }
             update(id) { $0.activities.append(activity) }
             if !persist(), let undo = activity.undo, (try? undo.revert(context: stage.context, settings: stage.settings)) != nil {
                 update(id) {

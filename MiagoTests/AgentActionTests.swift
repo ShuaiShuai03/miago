@@ -9,11 +9,19 @@ private final class ScriptedAgentClient: LanguageModelClient {
     var plan = "{\"actions\":[]}"
     var failure: ModelFailure?
     var answer = "Fine."
+    var beforePlan: (() -> Void)?
+    var beforeCategories: (() -> Void)?
 
     func reply(to prompt: ModelPrompt, onPartial: (String) -> Void) async -> Result<String, ModelFailure> {
         if let failure { return .failure(failure) }
-        if prompt.system.contains("You route requests inside Miago") { return .success(categories) }
-        if prompt.system.contains("You operate Miago") { return .success(plan) }
+        if prompt.system.contains("You route requests inside Miago") {
+            beforeCategories?()
+            return .success(categories)
+        }
+        if prompt.system.contains("You operate Miago") {
+            beforePlan?()
+            return .success(plan)
+        }
         return .success("\(answer)\nUSED:\nSOURCES:")
     }
 }
@@ -431,6 +439,52 @@ private struct Fixture {
         #expect(both.status == .notDone)
         _ = await fixture.perform(.logWeight, ["weight": .number(12), "unit": .text("kg")], saying: "Biscuit is 12 kg")
         #expect(biscuit.weights?.count == 1)
+    }
+
+    @Test(arguments: [true, false])
+    func erasingEverythingStopsARequestInProgress(whileRouting: Bool) async throws {
+        let fixture = try Fixture()
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString).json")
+        defer { try? FileManager.default.removeItem(at: url) }
+        let session = AgentSession(history: AgentHistory(url: url))
+        fixture.client.categories = "{\"categories\":[\"pets\",\"health_log\"]}"
+        fixture.client.plan = "{\"actions\":[{\"do\":\"add_pet\",\"name\":\"Biscuit\",\"species\":\"dog\"}]}"
+        let erase = {
+            try? DataExport.eraseAll(in: fixture.context)
+            fixture.settings.selectedPetID = nil
+        }
+        if whileRouting { fixture.client.beforeCategories = erase } else { fixture.client.beforePlan = erase }
+        await session.send("Add a dog called Biscuit", stage: fixture.stage)
+        #expect(try fixture.count(Pet.self) == 0)
+        #expect(session.turns.isEmpty)
+        #expect(!session.isWorking)
+        #expect(!FileManager.default.fileExists(atPath: url.path))
+        fixture.client.beforeCategories = nil
+        fixture.client.beforePlan = nil
+        await session.send("Add a dog called Biscuit", stage: fixture.stage)
+        #expect(try fixture.count(Pet.self) == 1)
+    }
+
+    @Test func openingAnActivityShowsThePetItChanged() async throws {
+        let fixture = try Fixture()
+        let biscuit = Pet(name: "Biscuit", species: .dog)
+        fixture.context.insert(biscuit)
+        try fixture.context.save()
+        let session = AgentSession()
+        fixture.client.plan = "{\"actions\":[{\"do\":\"log_weight\",\"pet\":\"Biscuit\",\"weight\":12,\"unit\":\"kg\"}]}"
+        await session.send("Biscuit is 12 kg", stage: fixture.stage)
+        let activity = try #require(session.turns.first?.activities.first)
+        #expect(activity.link == .route(.weight))
+        #expect(activity.petID == biscuit.id)
+        #expect(fixture.settings.selectedPetID == fixture.pet.id)
+        fixture.stage.open(activity, in: session)
+        #expect(CurrentPet.resolve(fixture.stage.pets, settings: fixture.settings)?.id == biscuit.id)
+        #expect(biscuit.weights?.count == 1)
+        fixture.settings.selectedPetID = fixture.pet.id
+        fixture.context.delete(biscuit)
+        try fixture.context.save()
+        fixture.stage.open(activity, in: session)
+        #expect(fixture.settings.selectedPetID == fixture.pet.id)
     }
 
     @Test func aNameInsideAnotherWordDoesNotChangeTheFocus() async throws {
