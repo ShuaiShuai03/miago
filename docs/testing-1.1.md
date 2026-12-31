@@ -92,3 +92,23 @@ A first full run on iOS 26.2 found that legs were counted as part of the body fr
 **Not tested: a real scan.** No LiDAR iPhone was available, and the simulator has no camera. The ARKit connection has only been compiled. Depth images in the tests are computed from bodies of known shape. The owner will test on a supported iPhone.
 
 Archived as version 1.1, build 8, and uploaded on 2026-12-29 at 19:47 (UTC+8), for internal testing only. TestFlight's email "Miago 喵狗 1.1 (8) for iOS is now available to test." was sent at 19:50. The build was not installed on a phone and not submitted for any review.
+
+## Build 9: fixes from pull requests 2 and 3
+
+Run on 2026-12-31 on commit `eb4b307`, the code that was uploaded: `main` after pull requests 1, 2 and 3 (`8f61eea`), with only the build number raised.
+
+| Command or check | OS | Result |
+|---|---|---|
+| `xcodegen generate` | | Only the build number changed in the project |
+| `(cd Packages/MiagoKit && swift test)` | macOS | 163 passed |
+| `(cd Packages/PetStudio && swift test)` | macOS | 29 passed |
+| App unit tests | iOS 27.3 and iOS 26.2 (English) | 270 passed on each |
+| UI tests, split over five simulators, without the on-demand tools | iOS 26.2, 27.0 and 27.3, one of them the iPhone Duo | 134 passed, 1 skipped (live dictation) |
+
+Each UI test ran on one of the simulators, not on every system version.
+
+The iOS 26.2 simulator in the split is set to Chinese. The unit tests compare English sentences, so there they failed with 369 issues, the same number as for pull request 2, and `testShareButtonOffersTheVetSummaryPDF` failed because it expects an English file description. Both passed on the iOS 26.2 simulator set to English. No test was changed.
+
+The Duo audit was not repeated. The fixes were not tried on a physical iPhone; dictation was tested with a scripted recogniser and the body scan with computed depth images.
+
+Archived as version 1.1, build 9, and uploaded on 2026-12-31 at 10:15 (UTC+8), for internal testing only. Xcode reported "Upload succeeded". It was not submitted for any review, and the CloudKit production schema was not touched.
